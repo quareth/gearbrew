@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128" viewBox="0 0 128 128">
+  <title>Gearbrew • The brewer's seal</title>
+  <desc>A gilt G on a flask of ruby draught, set in a hand-cut brass cog.</desc>
+  <defs>
+    <linearGradient id="depth" x1="0" y1="0" x2=".28" y2="1">
+      <stop stop-color="#fff5bb"/><stop offset=".31" stop-color="#b7752d"/>
+      <stop offset=".55" stop-color="#673012"/><stop offset=".88" stop-color="#35160c"/>
+      <stop offset="1" stop-color="#874515"/>
+    </linearGradient>
+    <linearGradient id="brass" x1=".2" y1="0" x2=".75" y2="1">
+      <stop stop-color="#fff2a1"/><stop offset=".12" stop-color="#ffce65"/>
+      <stop offset=".28" stop-color="#b7661e"/><stop offset=".43" stop-color="#f8b442"/>
+      <stop offset=".65" stop-color="#a95317"/><stop offset=".83" stop-color="#713310"/>
+      <stop offset="1" stop-color="#fec35f"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".5" y2="1">
+      <stop stop-color="#7d3e1a"/><stop offset=".36" stop-color="#6e3011"/>
+      <stop offset=".58" stop-color="#fab34f"/><stop offset=".8" stop-color="#ffe38b"/>
+      <stop offset="1" stop-color="#a85218"/>
+    </linearGradient>
+    <radialGradient id="enamel" cx=".49" cy=".7" r=".7">
+      <stop stop-color="#33b6be"/><stop offset=".6" stop-color="#174e62"/>
+      <stop offset=".87" stop-color="#102137"/><stop offset="1" stop-color="#120c18"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1=".1" x2=".97" y2=".47">
+      <stop stop-color="#80dee9"/><stop offset=".15" stop-color="#f5ffdc"/>
+      <stop offset=".3" stop-color="#70b1cc"/><stop offset=".55" stop-color="#144562"/>
+      <stop offset=".83" stop-color="#5184a7"/><stop offset="1" stop-color="#c5ffff"/>
+    </linearGradient>
+    <linearGradient id="lip">
+      <stop stop-color="#bd651f"/><stop offset=".16" stop-color="#ffffba"/>
+      <stop offset=".36" stop-color="#fbae45"/><stop offset=".65" stop-color="#b45a14"/>
+      <stop offset=".87" stop-color="#ffd873"/><stop offset="1" stop-color="#8f410f"/>
+    </linearGradient>
+    <radialGradient id="draught" cx=".42" cy=".18" r=".88">
+      <stop stop-color="#ff7141"/><stop offset=".38" stop-color="#f62120"/>
+      <stop offset=".76" stop-color="#aa021b"/><stop offset="1" stop-color="#42092a"/>
+    </radialGradient>
+    <linearGradient id="gilt" x1=".5" y1="0" x2=".5" y2="1">
+      <stop stop-color="#ffffff"/><stop offset=".52" stop-color="#fff6c1"/>
+      <stop offset="1" stop-color="#ffd051"/>
+    </linearGradient>
+    <path id="cog" d="M53 4H75L78 15Q84 17 89 20L99 14 114 29 108 39Q111 44 113 50L124 53V75L113 78Q111 84 108 89L114 99 99 114 89 108Q84 111 78 113L75 124H53L50 113Q44 111 39 108L29 114 14 99 20 89Q17 84 15 78L4 75V53L15 50Q17 44 20 39L14 29 29 14 39 20Q44 17 50 15Z"/>
+    <g id="facet">
+      <path d="M54 5H74L71 10H57ZM51 16L54 5 57 10 55 17Z" fill="#ffffbf"/>
+      <path d="M74 5L77 17 71 15 71 10Z" fill="#6c2a13"/>
+      <path d="M40 21L50 16 55 17 45 21Z" fill="#ffa72b"/>
+    </g>
+    <path id="glint" d="M0 -12Q1 -2 9 0Q1 2 0 12Q-1 2 -9 0Q-1 -2 0 -12Z"/>
+    <path id="flask" d="M51 31H77V41C77 46 99 48 99 72C99 91 85 104 64 104S29 91 29 72C29 48 51 46 51 41Z"/>
+    <path id="letter" d="M78 56L78 67H75Q72 58 64 59C51 60 51 89 64 89Q68 89 70 87V78L64 76V73H83V76L78 78V90Q71 94 63 94C38 94 38 55 64 54Q70 54 74 56L77 54Z"/>
+  </defs>
+  <g stroke-linejoin="round">
+    <!-- A squared silhouette and broad bevels survive the minimap scale. -->
+    <use xlink:href="#cog" y="1" fill="#1e0e0a" stroke="#120b08" stroke-width="6"/>
+    <use xlink:href="#cog" fill="url(#depth)"/>
+    <use xlink:href="#cog" transform="translate(2.56 .56) scale(.96)" fill="url(#brass)" stroke="#623113" stroke-width="1.5"/>
+    <use xlink:href="#facet"/>
+    <use xlink:href="#facet" transform="rotate(45 64 64)" opacity=".8"/>
+    <use xlink:href="#facet" transform="rotate(90 64 64)" opacity=".48"/>
+    <use xlink:href="#facet" transform="rotate(135 64 64)" opacity=".34"/>
+    <use xlink:href="#facet" transform="rotate(180 64 64)" opacity=".54"/>
+    <use xlink:href="#facet" transform="rotate(225 64 64)" opacity=".68"/>
+    <use xlink:href="#facet" transform="rotate(270 64 64)" opacity=".95"/>
+    <use xlink:href="#facet" transform="rotate(315 64 64)"/>
+    <circle cx="64" cy="64" r="46" stroke="#6b3511" stroke-width="2.5" fill="url(#rim)"/>
+    <circle cx="64" cy="64" r="42" stroke="#2a1210" stroke-width="3.5" fill="url(#enamel)"/>
+    <path d="M19 54A46 46 0 0 1 54 19M93 100Q84 108 72 109" fill="none" stroke="#fff3a7" stroke-width="2.3" stroke-linecap="round"/>
+    <!-- Cut glass, red elixir and the brewer's mark. -->
+    <use xlink:href="#flask" fill="url(#glass)" stroke="#100c1b" stroke-width="6"/>
+    <path d="M53 34H75V42Q76 47 86 51L44 53Q53 46 53 42Z" fill="#214358"/>
+    <path d="M56 34H62L60 43 50 49 56 41Z" fill="#d3faf8"/>
+    <path d="M48 51C59 43 69 57 83 49C86 47 98 57 97 73C96 94 78 101 64 101C46 101 31 91 31 73C31 62 39 53 48 51Z" fill="url(#draught)" stroke="#5d0b1c" stroke-width="2"/>
+    <path d="M40 56C54 39 69 60 84 49Q84 55 73 56C56 55 55 48 40 56" fill="#ffb258"/>
+    <path d="M33 76Q41 96 63 99Q39 99 33 76M96 68Q97 86 82 92Q92 82 96 68" fill="#ff5953"/>
+    <path d="M51 46C34 52 28 66 32 80Q34 61 51 46M88 51Q96 56 97 70" fill="#ffffee"/>
+    <path d="M45 56Q38 60 37 69Q43 66 45 56" fill="white"/>
+    <circle cx="39" cy="76" r="2" fill="#ffa466"/>
+    <use xlink:href="#letter" y="1" fill="#63101c" stroke="#560816" stroke-width="4"/>
+    <use xlink:href="#letter" fill="url(#gilt)"/>
+    <!-- Broad brass lip around a tapered, split cork. -->
+    <path d="M49 13Q64 9 79 13L75 30H53Z" fill="#b96020" stroke="#291310" stroke-width="4"/>
+    <path d="M51 14Q60 11 76 14L74 17H52Z" fill="#ffd081"/>
+    <path d="M56 16L60 16 60 22 58 19 56 24ZM69 17L72 18 71 24Z" fill="#712711"/>
+    <path d="M46 26Q64 23 82 26L81 35Q64 38 47 35Z" fill="url(#lip)" stroke="#230e0a" stroke-width="4"/>
+    <path d="M48 27Q58 25 77 27L48 30Z" fill="#fff9bd"/>
+    <use xlink:href="#glint" transform="translate(35 43) scale(.92)" fill="#fffacc"/>
+    <use xlink:href="#glint" transform="translate(92 41) scale(.58)" fill="#8de6ff"/>
+    <circle cx="86" cy="63" r="2.4" fill="#ffb472"/>
+  </g>
+</svg>

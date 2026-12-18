@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.tga binary
+*.png binary
+*.webp binary
+*.zip binary
+Gearbrew_Catalog/Data.lua linguist-generated=true

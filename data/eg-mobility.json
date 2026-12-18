@@ -1,0 +1,676 @@
+{
+  "build": "1.60.1.71427",
+  "provenance": {
+    "owner": "Gearbrew contributors",
+    "version": "2",
+    "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
+    "date": "2026-12-15",
+    "license": "Original factual annotations. Efficient Games observations under CC BY 4.0.",
+    "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Reviewed against WoW Forever Simulator (https://github.com/wowsims/forever) and Zenial Gear Data (https://github.com/KennoBe/Zenial-Gear-Data).",
+    "transformations": "Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
+    "fields": "Item, spell, vendor, slot, armor and effect facts. No third-party tables, artwork or tooltip text included.",
+    "units": "Percent as printed, seconds for duration and cooldown. Stacking unresolved.",
+    "restrictions": "No live-client verification. Unknown set contributions and equipment restrictions must be checked in game."
+  },
+  "unsupported": [
+    "No confirmed permanent net speed or stacking values. PvP boots list the nominal aura amount and prerequisite. Their other properties and set interactions remain unresolved."
+  ],
+  "items": [
+    {
+      "key": "enchant:8737",
+      "id": 289560,
+      "spellID": 1328948,
+      "kind": "enchant",
+      "name": "Boot speed enchant",
+      "slot": 8,
+      "status": "verified",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "unknown": {
+        "speed": true
+      },
+      "sources": [
+        {
+          "kind": "Craft",
+          "label": "Enchanting → boots, recipe #1328948",
+          "recipeID": 1328948
+        }
+      ]
+    },
+    {
+      "key": "item:20054",
+      "id": 20054,
+      "name": "Cloth boots #20054",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Cloth",
+      "faction": "Alliance",
+      "unique": "unique:20054",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20052",
+      "id": 20052,
+      "name": "Leather boots #20052",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Leather",
+      "faction": "Alliance",
+      "unique": "unique:20052",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20053",
+      "id": 20053,
+      "name": "Leather boots #20053",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Leather",
+      "faction": "Alliance",
+      "unique": "unique:20053",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20050",
+      "id": 20050,
+      "name": "Mail boots #20050",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Mail",
+      "faction": "Alliance",
+      "unique": "unique:20050",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20051",
+      "id": 20051,
+      "name": "Mail boots #20051",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Mail",
+      "faction": "Alliance",
+      "unique": "unique:20051",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20048",
+      "id": 20048,
+      "name": "Plate boots #20048",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Plate",
+      "faction": "Alliance",
+      "unique": "unique:20048",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20049",
+      "id": 20049,
+      "name": "Plate boots #20049",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Plate",
+      "faction": "Alliance",
+      "unique": "unique:20049",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check League of Arathor reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → League of Arathor vendor #15127"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20159",
+      "id": 20159,
+      "name": "Cloth boots #20159",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Cloth",
+      "faction": "Horde",
+      "unique": "unique:20159",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20167",
+      "id": 20167,
+      "name": "Leather boots #20167",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Leather",
+      "faction": "Horde",
+      "unique": "unique:20167",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20186",
+      "id": 20186,
+      "name": "Leather boots #20186",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Leather",
+      "faction": "Horde",
+      "unique": "unique:20186",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20154",
+      "id": 20154,
+      "name": "Mail boots #20154",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Mail",
+      "faction": "Horde",
+      "unique": "unique:20154",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20199",
+      "id": 20199,
+      "name": "Mail boots #20199",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Mail",
+      "faction": "Horde",
+      "unique": "unique:20199",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20181",
+      "id": 20181,
+      "name": "Plate boots #20181",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Plate",
+      "faction": "Horde",
+      "unique": "unique:20181",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:20208",
+      "id": 20208,
+      "name": "Plate boots #20208",
+      "slot": 8,
+      "level": 58,
+      "status": "verified",
+      "armorType": "Plate",
+      "faction": "Horde",
+      "unique": "unique:20208",
+      "binding": "pickup",
+      "speedMeaning": "permanentOnFoot",
+      "stats": {
+        "speed": 8
+      },
+      "prerequisite": "Check The Defilers reputation and vendor access",
+      "sources": [
+        {
+          "kind": "PvP",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Reputation",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        },
+        {
+          "kind": "Vendor",
+          "label": "Arathi Basin → The Defilers vendor #15126"
+        }
+      ],
+      "unresolved": true,
+      "unknown": {
+        "speed": true
+      }
+    },
+    {
+      "key": "item:2820",
+      "id": 2820,
+      "name": "Sprint trinket #2820",
+      "slot": 13,
+      "status": "verified",
+      "binding": "pickup",
+      "unique": "unique:2820",
+      "effects": {
+        "sprint": true
+      },
+      "conditionals": [
+        {
+          "kind": "sprint",
+          "stat": "speed",
+          "effect": "sprint",
+          "duration": 10,
+          "cooldown": 360,
+          "label": "Use for 10s",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "key": "item:4984",
+      "id": 4984,
+      "name": "Off-hand sprint #4984",
+      "slot": 17,
+      "status": "verified",
+      "binding": "pickup",
+      "effects": {
+        "sprint": true
+      },
+      "stats": {
+        "intellect": 7
+      },
+      "conditionals": [
+        {
+          "kind": "sprint",
+          "stat": "speed",
+          "effect": "sprint",
+          "duration": 10,
+          "cooldown": 300,
+          "label": "Use for 10s at a health and mana cost",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "key": "item:18410",
+      "id": 18410,
+      "name": "Triggered sprint #18410",
+      "slot": 16,
+      "status": "verified",
+      "binding": "pickup",
+      "twoHand": true,
+      "proficiency": "Two-Handed Swords",
+      "conditionals": [
+        {
+          "kind": "proc",
+          "stat": "speed",
+          "duration": 10,
+          "label": "Triggered speed for 10s",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "key": "item:2042",
+      "id": 2042,
+      "name": "Zone speed staff #2042",
+      "slot": 16,
+      "status": "verified",
+      "binding": "pickup",
+      "twoHand": true,
+      "proficiency": "Staves",
+      "faction": "Alliance",
+      "stats": {
+        "intellect": 5,
+        "spirit": 6
+      },
+      "unknown": {
+        "healing": true,
+        "spellDamage": true
+      },
+      "conditionals": [
+        {
+          "kind": "zone",
+          "stat": "speed",
+          "label": "Speed in Westfall, Elwynn, Redridge and the Deadmines",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "key": "item:251533",
+      "id": 251533,
+      "name": "Zone speed axe #251533",
+      "slot": 16,
+      "status": "verified",
+      "binding": "pickup",
+      "twoHand": true,
+      "proficiency": "Two-Handed Axes",
+      "faction": "Horde",
+      "stats": {
+        "strength": 8,
+        "stamina": 4
+      },
+      "conditionals": [
+        {
+          "kind": "zone",
+          "stat": "speed",
+          "label": "Speed in Hillsbrad and Silverpine",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "key": "item:251534",
+      "id": 251534,
+      "name": "Zone speed staff #251534",
+      "slot": 16,
+      "status": "verified",
+      "binding": "pickup",
+      "twoHand": true,
+      "proficiency": "Staves",
+      "faction": "Horde",
+      "stats": {
+        "spirit": 10
+      },
+      "unknown": {
+        "healing": true,
+        "spellDamage": true
+      },
+      "conditionals": [
+        {
+          "kind": "zone",
+          "stat": "speed",
+          "label": "Speed in Hillsbrad and Silverpine",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

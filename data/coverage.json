@@ -1,0 +1,4973 @@
+{
+  "build": "1.60.1.71427",
+  "conflicts": [],
+  "contributors": {
+    "effect": {
+      "absorb": 3,
+      "areaDamage": 2,
+      "conditionalCrit": 3,
+      "extraAttacks": 2,
+      "lifeSteal": 4,
+      "manaRestore": 1,
+      "mounted": 2,
+      "periodic": 3,
+      "permanentSpeed": 22,
+      "pet": 2,
+      "poison": 1,
+      "reactive": 1,
+      "reflect": 6,
+      "selfHeal": 2,
+      "slowReduction": 2,
+      "sprint": 3
+    },
+    "situation": {
+      "Aquatic": 4,
+      "Autumn": 1,
+      "Beasts": 34,
+      "Caverns": 1,
+      "Cities / strongholds": 15,
+      "Day": 1,
+      "Demons": 22,
+      "Desert": 2,
+      "Dinosaurs": 1,
+      "Dragonkin": 11,
+      "Dwarves": 1,
+      "Earth elementals": 4,
+      "Elementals": 17,
+      "Elves": 1,
+      "Fire elementals": 1,
+      "Forest / grassland": 11,
+      "Furbolgs": 1,
+      "Giants": 1,
+      "Haunted": 10,
+      "Humanoids": 42,
+      "Mechanical": 3,
+      "Mountains": 3,
+      "Murlocs": 1,
+      "Naga": 1,
+      "Night": 5,
+      "Ogres": 1,
+      "Orcs": 4,
+      "Plants": 9,
+      "Satyrs": 1,
+      "Serpentine": 1,
+      "Snow": 5,
+      "Spring": 1,
+      "Summer": 1,
+      "Swamp": 7,
+      "Swine": 2,
+      "Trolls": 3,
+      "Undead": 45,
+      "Volcanic": 1,
+      "Wasteland": 8,
+      "Water": 1,
+      "Winter": 1,
+      "Wolves": 1,
+      "Worgen": 1
+    },
+    "source": {
+      "Craft": 881,
+      "Dungeon": 1405,
+      "PvP": 338,
+      "Quest": 1010,
+      "Raid": 424,
+      "Reputation": 235,
+      "Trade": 31,
+      "Vendor": 344,
+      "World": 22
+    },
+    "stat": {
+      "agility": 997,
+      "arcaneDamage": 32,
+      "arcaneResistance": 50,
+      "armor": 2855,
+      "attackPower": 287,
+      "block": 19,
+      "blockRating": 19,
+      "blockValue": 41,
+      "crit": 326,
+      "critRating": 322,
+      "defense": 229,
+      "defenseRating": 223,
+      "dodge": 63,
+      "dodgeRating": 62,
+      "expertise": 48,
+      "expertiseRating": 48,
+      "fireDamage": 53,
+      "fireResistance": 116,
+      "frostDamage": 43,
+      "frostResistance": 101,
+      "haste": 8,
+      "hasteRating": 8,
+      "healing": 1286,
+      "health": 2,
+      "hit": 271,
+      "hitRating": 259,
+      "holyDamage": 29,
+      "hp5": 57,
+      "intellect": 1575,
+      "mana": 2,
+      "mp5": 161,
+      "natureDamage": 13,
+      "natureResistance": 246,
+      "offHandExpertise": 48,
+      "offHandExpertiseRating": 48,
+      "offHandHit": 266,
+      "offHandHitRating": 259,
+      "parry": 18,
+      "parryRating": 17,
+      "rangedCrit": 323,
+      "rangedCritRating": 322,
+      "rangedExpertise": 48,
+      "rangedExpertiseRating": 48,
+      "rangedHaste": 8,
+      "rangedHasteRating": 8,
+      "rangedHit": 266,
+      "rangedHitRating": 259,
+      "rangedPower": 277,
+      "shadowDamage": 74,
+      "shadowResistance": 122,
+      "speed": 31,
+      "spellCrit": 324,
+      "spellCritRating": 322,
+      "spellDamage": 1294,
+      "spellHaste": 8,
+      "spellHasteRating": 8,
+      "spellHit": 266,
+      "spellHitRating": 259,
+      "spirit": 1066,
+      "stamina": 2923,
+      "strength": 1169
+    }
+  },
+  "corroboratedEquipmentRecords": 4434,
+  "enchants": 27,
+  "equipment": 4434,
+  "estimated": [],
+  "instanceItems": {
+    "109": 33,
+    "129": 20,
+    "189": 40,
+    "209": 33,
+    "229": 64,
+    "230": 93,
+    "249": 17,
+    "289": 62,
+    "2959": 14,
+    "2970": 25,
+    "2974": 28,
+    "2981": 222,
+    "2994": 15,
+    "2998": 14,
+    "2999": 12,
+    "3001": 34,
+    "3039": 20,
+    "3052": 71,
+    "3065": 4,
+    "329": 61,
+    "33": 19,
+    "34": 10,
+    "349": 23,
+    "36": 15,
+    "389": 2,
+    "429": 111,
+    "43": 9,
+    "47": 21,
+    "48": 19,
+    "70": 32,
+    "90": 17
+  },
+  "meanWeaponDamage": 500,
+  "missingRoutes": [
+    "item:10369",
+    "item:10372",
+    "item:11502",
+    "item:12056",
+    "item:12988",
+    "item:13019",
+    "item:13021",
+    "item:13024",
+    "item:13036",
+    "item:13044",
+    "item:13047",
+    "item:13089",
+    "item:13093",
+    "item:13102",
+    "item:13111",
+    "item:14432",
+    "item:14442",
+    "item:14652",
+    "item:14655",
+    "item:14668",
+    "item:14673",
+    "item:14677",
+    "item:14775",
+    "item:14800",
+    "item:14804",
+    "item:14839",
+    "item:14851",
+    "item:15204",
+    "item:15464",
+    "item:15930",
+    "item:1624",
+    "item:1714",
+    "item:1716",
+    "item:18337",
+    "item:226780",
+    "item:226784",
+    "item:226789",
+    "item:226793",
+    "item:226797",
+    "item:226802",
+    "item:2276",
+    "item:2277",
+    "item:246165",
+    "item:263404",
+    "item:263430",
+    "item:269027",
+    "item:269717",
+    "item:274929",
+    "item:276887",
+    "item:277247",
+    "item:277286",
+    "item:278002",
+    "item:278556",
+    "item:278665",
+    "item:278965",
+    "item:278966",
+    "item:278971",
+    "item:278976",
+    "item:278978",
+    "item:278979",
+    "item:278980",
+    "item:278981",
+    "item:279498",
+    "item:279499",
+    "item:279503",
+    "item:281296",
+    "item:281660",
+    "item:281666",
+    "item:285047",
+    "item:2878",
+    "item:2911",
+    "item:3567",
+    "item:4044",
+    "item:4047",
+    "item:4063",
+    "item:4068",
+    "item:4069",
+    "item:5246",
+    "item:5306",
+    "item:6215",
+    "item:6415",
+    "item:6423",
+    "item:6425",
+    "item:6431",
+    "item:8106",
+    "item:8110",
+    "item:8114",
+    "item:8140",
+    "item:8144",
+    "item:8160",
+    "item:8163",
+    "item:8249",
+    "item:8257",
+    "item:8261",
+    "item:8262",
+    "item:8265",
+    "item:8267",
+    "item:8268",
+    "item:8269",
+    "item:8270",
+    "item:8271",
+    "item:8272",
+    "item:8275",
+    "item:8278",
+    "item:8279",
+    "item:8284",
+    "item:8285",
+    "item:8292",
+    "item:8298",
+    "item:8299",
+    "item:8302",
+    "item:8306",
+    "item:8308",
+    "item:8310",
+    "item:8312",
+    "item:8313",
+    "item:8317",
+    "item:943",
+    "item:9435",
+    "item:9637",
+    "item:9643",
+    "item:9646",
+    "item:9647"
+  ],
+  "observedItemIDs": 3674,
+  "partial": true,
+  "recordsBySource": {
+    "browse": 0,
+    "effects": 74,
+    "eg-link": 263,
+    "eg-mobility": 21,
+    "forever": 1812,
+    "observed": 2291,
+    "routes": 0
+  },
+  "referenceAudit": {
+    "forever": {
+      "missingTier1": [],
+      "outcomes": {
+        "already in catalog": 2489,
+        "identity conflict": 80,
+        "included": 1812,
+        "invalid or removed": 4,
+        "item level conflict": 1,
+        "missing or estimated comparison": 18,
+        "no supported route": 1570,
+        "outside release": 790,
+        "random variants": 996,
+        "unreviewed equip limit": 115
+      },
+      "reviewedUnplacedIDs": [
+        269027,
+        278556,
+        278665,
+        278965,
+        278966,
+        278971,
+        278976,
+        278978,
+        278979,
+        278980,
+        278981,
+        279498,
+        279499,
+        279503
+      ],
+      "simulatorIDs": 7875,
+      "spyglassFallbackIDs": [
+        266151,
+        278486,
+        278488,
+        278670,
+        278671,
+        278913,
+        278916,
+        278937,
+        278940,
+        278941,
+        278943,
+        278945,
+        278946,
+        278957,
+        278964,
+        278967,
+        278969,
+        278975,
+        278977,
+        278988,
+        280209
+      ],
+      "tier1IDs": 382
+    }
+  },
+  "reportedItemLevels": [
+    17064,
+    17067,
+    17068,
+    17075,
+    17078,
+    18202,
+    18203,
+    18205,
+    18813,
+    228162,
+    228165,
+    228166,
+    278202,
+    278209,
+    278216,
+    278217,
+    278218,
+    278219,
+    278220,
+    278221,
+    278222,
+    278223,
+    278224,
+    278226,
+    278227,
+    278228,
+    278229,
+    278254,
+    278255,
+    278256,
+    278257,
+    278258,
+    278259,
+    278260,
+    278263,
+    278264,
+    278266,
+    278267,
+    278268,
+    278269,
+    278272,
+    278273,
+    278274,
+    278275,
+    278277,
+    278278,
+    278280,
+    278294,
+    278295,
+    278296,
+    278297,
+    278298,
+    278305,
+    278312,
+    278313,
+    278314,
+    278315,
+    278316,
+    278317,
+    278318,
+    278319,
+    278320,
+    278321,
+    278322,
+    278323,
+    278389,
+    278390,
+    278392,
+    278393,
+    278394,
+    278395,
+    278405,
+    278407,
+    278408,
+    278409,
+    278410,
+    278411,
+    278412,
+    278427,
+    278428,
+    278429,
+    278430,
+    278431,
+    278432,
+    278433,
+    278434,
+    278435,
+    278436,
+    278438,
+    278439,
+    278440,
+    278441,
+    278442,
+    278443,
+    278444,
+    278445,
+    278446,
+    278447,
+    278448,
+    278449,
+    278450,
+    278451,
+    278452,
+    278453,
+    278454,
+    278455,
+    278456,
+    278457,
+    278458,
+    278459,
+    278460,
+    278461,
+    278463,
+    278464,
+    278473,
+    278474,
+    278475,
+    278476,
+    278477,
+    278478,
+    278480,
+    278481,
+    278486,
+    278487,
+    278495,
+    278520,
+    278522,
+    278526,
+    278537,
+    278539,
+    278540,
+    278541,
+    278542,
+    278544,
+    278545,
+    278546,
+    278547,
+    278548,
+    278549,
+    278550,
+    278551,
+    278552,
+    278553,
+    278555,
+    278614,
+    278658,
+    278659,
+    278660,
+    278661,
+    278664,
+    278666,
+    278667,
+    278668,
+    278669,
+    278927,
+    278928,
+    278929,
+    278930,
+    278931,
+    278932,
+    278933,
+    278934,
+    278935,
+    278936,
+    278938,
+    278939,
+    278942,
+    279482,
+    279488,
+    279489,
+    279490,
+    279491,
+    279492,
+    280205,
+    280206,
+    280208,
+    280209,
+    280210,
+    280211,
+    280213,
+    280450,
+    280451,
+    280452,
+    280453,
+    280454,
+    280455,
+    280872,
+    280875,
+    280876,
+    280877,
+    280878,
+    280879,
+    280882,
+    280883,
+    280886,
+    280887,
+    280888,
+    280889,
+    280893,
+    280894,
+    280895,
+    280896,
+    280897,
+    280898,
+    280899,
+    280900,
+    280901,
+    280902,
+    280903,
+    280904,
+    280905,
+    280906,
+    280907,
+    280908,
+    280909,
+    280910,
+    280912,
+    280913,
+    280914,
+    280915,
+    280917,
+    280918,
+    280919,
+    280920,
+    280921,
+    280922,
+    280923,
+    280924,
+    280925,
+    280926,
+    280927,
+    280928,
+    280929,
+    280930,
+    280931,
+    280932,
+    280933,
+    280934,
+    280935,
+    280936,
+    280937,
+    280938,
+    280939,
+    280940,
+    280941,
+    280942,
+    280944,
+    280945,
+    280947,
+    280949,
+    280950,
+    280951,
+    280952,
+    280953,
+    280954,
+    280955,
+    280956,
+    280957,
+    280958,
+    280959,
+    280960,
+    280961,
+    280962,
+    280963,
+    280965,
+    280967,
+    280971,
+    280974,
+    280976,
+    280977,
+    280986,
+    280987,
+    280988,
+    280989,
+    280990,
+    280991,
+    280992,
+    280993,
+    280994,
+    280995,
+    280996,
+    280997,
+    280998,
+    280999,
+    281000,
+    281001,
+    281002,
+    281003,
+    291869
+  ],
+  "searchableEquipment": 4434,
+  "sets": 4,
+  "situationalEquipment": 262,
+  "situationalUnknowns": [
+    278209,
+    278221,
+    278222,
+    278266,
+    278390,
+    278395,
+    278435,
+    278449,
+    278487,
+    278504,
+    278511,
+    278524,
+    278537,
+    278544,
+    278960,
+    280206
+  ],
+  "sources": {
+    "browse": {
+      "attribution": "WoW Forever Simulator (https://wowsims.com/forever). Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "date": "2026-12-16",
+      "fields": "Search terms and order, item level, base weapon interval and mean damage, target and area bonuses.",
+      "license": "WoWSims software MIT, EG Link observations CC BY 4.0. See docs/credits.md.",
+      "owner": "Gearbrew contributors, the wowsims team and Efficient Games",
+      "restrictions": "Use client display names and artwork. No tooltip prose or upstream tables.",
+      "transformations": "Normalized names, checked levels, isolated passive bonuses from triggered effects, withheld disputed quantities. See docs/situations.md.",
+      "units": "Base item level, seconds per swing, extra points or rating. Damage modifiers in percent.",
+      "url": "https://github.com/wowsims/forever/tree/30719d894e2140f8041bc0dbc976c8dfafbecade",
+      "version": "wowsims/forever/30719d894e2140f8041bc0dbc976c8dfafbecade, JIVESCORP/eg-link-output-wowf/10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad, KennoBe/Zenial-Gear-Data/516e03ad1c775226994972b71effb7327cefa791"
+    },
+    "effects": {
+      "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). References include https://github.com/wowsims/forever, https://github.com/KennoBe/Zenial-Gear-Data and https://github.com/Spotnick2/LibForeverRecipes.",
+      "date": "2026-12-15",
+      "fields": "Selected item, set and enchant IDs, effects, requirements, printed stats and source clues.",
+      "license": "Original annotations of individual facts. Efficient Games observations under CC BY 4.0.",
+      "owner": "Gearbrew contributors",
+      "restrictions": "Individual observations and cross-checks only. No upstream software, lists, art or game text. Net run-speed stacking remains unresolved.",
+      "transformations": "Selected game-mechanic facts, grouped by equipped slots, triggers and set sizes. Original explanatory and source clues. See docs/effects.md.",
+      "units": "Flat values, percentage points, raw ratings and seconds. No uptime forecasts.",
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
+      "version": "2026-12-15.4"
+    },
+    "eg-link": {
+      "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "date": "2026-12-16",
+      "fields": "Item identity, slot, requirements, selected printed properties and route IDs. See docs/evidence.md.",
+      "license": "CC BY 4.0",
+      "owner": "Efficient Games",
+      "restrictions": "CC BY covers contributor observations only. Blizzard owns game content. See docs/evidence.md.",
+      "transformations": "Selected numeric player observations from 71139 corroborated against 71427. Joined 71427 routes, added original labels. No copied tooltip text or names.",
+      "units": "Flat values, displayed percentage points, UI map coordinates in percent. Rates omitted.",
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/10a59951564df3202e9765eb305c0465c7966eb0/data/wowf",
+      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
+    },
+    "eg-mobility": {
+      "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Reviewed against WoW Forever Simulator (https://github.com/wowsims/forever) and Zenial Gear Data (https://github.com/KennoBe/Zenial-Gear-Data).",
+      "date": "2026-12-15",
+      "fields": "Item, spell, vendor, slot, armor and effect facts. No third-party tables, artwork or tooltip text included.",
+      "license": "Original factual annotations. Efficient Games observations under CC BY 4.0.",
+      "owner": "Gearbrew contributors",
+      "restrictions": "No live-client verification. Unknown set contributions and equipment restrictions must be checked in game.",
+      "transformations": "Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
+      "units": "Percent as printed, seconds for duration and cooldown. Stacking unresolved.",
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
+      "version": "2"
+    },
+    "forever": {
+      "attribution": "LibForeverLoot by Danpiel. Spyglass by Karl-HeinzSchneider. Tier associations checked against Forever Gear Database by Rothirr. Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). WoW Forever Simulator (https://wowsims.com/forever).",
+      "date": "2026-12-16",
+      "fields": "Released item IDs, slot, quality, restrictions, stat presence and agreed values, loot associations.",
+      "license": "LibForeverLoot, Spyglass and Forever Gear Database MIT, EG Link observations CC BY 4.0, WoWSims software MIT. See docs/credits.md.",
+      "owner": "Gearbrew contributors, Danpiel, Karl-HeinzSchneider, Rothirr, Efficient Games and the wowsims team",
+      "restrictions": "No art, localized names, descriptions, estimates, scoring or raw upstream tables. See docs/credits.md.",
+      "transformations": "Reconciled phase 1 item identities and build-specific loot. Authored short clues, omitted rates and withheld disputed quantities.",
+      "units": "Flat amounts, raw ratings, regeneration per five seconds. No percentages inferred.",
+      "url": "https://github.com/Danpiel/LibForeverLoot/tree/cb424b66751cbef48a3e5ad8b0df72f93f21f058",
+      "version": "wowsims/forever/30719d894e2140f8041bc0dbc976c8dfafbecade, Danpiel/LibForeverLoot/cb424b66751cbef48a3e5ad8b0df72f93f21f058, Karl-HeinzSchneider/WoW-Spyglass/d71af821afa7935829f5b4de035d5412e17ab32e, Marantle/ForeverGearDatabase/7e7f6e34c4707af39c8c497ecc6109a4693880c6, JIVESCORP/eg-link-output-wowf/10a59951564df3202e9765eb305c0465c7966eb0, KennoBe/Zenial-Gear-Data/516e03ad1c775226994972b71effb7327cefa791"
+    },
+    "observed": {
+      "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). WoW Forever Simulator (https://wowsims.com/forever), LibForeverRecipes (https://github.com/Spotnick2/LibForeverRecipes).",
+      "date": "2026-12-16",
+      "fields": "Slot, proficiency, class, level, unique restriction, numeric item properties, crafting associations.",
+      "license": "CC BY 4.0 for EG player observations. MIT for simulator and recipe software. See docs/credits.md.",
+      "owner": "Gearbrew contributors, Efficient Games, wowsims team and Spotnick2",
+      "restrictions": "Only matched facts. No upstream game content license implied. See docs/credits.md.",
+      "transformations": "Matched observed IDs and recipe outputs to corroborated numeric simulation inputs. Original source clues. No names, art or tooltip text.",
+      "units": "Flat values, raw ratings, mana or health per five seconds. No rating-to-percentage conversion exported.",
+      "url": "https://github.com/wowsims/forever/tree/958a29775e6d7964f329f4f13c4669b814796a5b",
+      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad, wowsims/forever/958a29775e6d7964f329f4f13c4669b814796a5b, Spotnick2/LibForeverRecipes/12986f758ed879e1117b11ca5842502467039c95"
+    },
+    "routes": {
+      "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+      "date": "2026-12-16",
+      "fields": "Item, NPC, encounter, recipe, quest, faction, map, route, coordinates and observed Forever build.",
+      "license": "CC BY 4.0 for EG observations. Additional factual recipe annotations.",
+      "owner": "Efficient Games",
+      "restrictions": "CC BY covers contributed observations. Game content belongs to Blizzard.",
+      "transformations": "Selected earlier vendor offers and confirmed drops with 71427 agreement. Original labels, 15 craft associations checked with LibForeverRecipes and faction-specific quest rewards checked against Zenial Gear Data or WoW Forever Simulator. See docs/routes.md.",
+      "units": "Map positions as rounded percentages. No prices or drop chances.",
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/10a59951564df3202e9765eb305c0465c7966eb0/data/wowf",
+      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
+    }
+  },
+  "statHints": 422,
+  "thresholds": 7,
+  "unknownFields": {
+    "enchant:1483": [
+      "mana"
+    ],
+    "enchant:1483:7": [
+      "mana"
+    ],
+    "enchant:8737": [
+      "speed"
+    ],
+    "enchant:911": [
+      "speed"
+    ],
+    "item:10039": [
+      "natureDamage",
+      "spellDamage"
+    ],
+    "item:10686": [
+      "blockValue"
+    ],
+    "item:10767": [
+      "blockValue"
+    ],
+    "item:10826": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:10835": [
+      "blockValue"
+    ],
+    "item:10844": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:1155": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11631": [
+      "blockValue"
+    ],
+    "item:1168": [
+      "blockValue"
+    ],
+    "item:11750": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11784": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11785": [
+      "blockValue"
+    ],
+    "item:11857": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11915": [
+      "blockValue"
+    ],
+    "item:11922": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11923": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:11932": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:12532": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:12602": [
+      "blockValue"
+    ],
+    "item:12930": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:13161": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:13205": [
+      "blockValue"
+    ],
+    "item:13243": [
+      "blockValue"
+    ],
+    "item:13245": [
+      "blockValue"
+    ],
+    "item:13249": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:13255": [
+      "hit",
+      "hitRating"
+    ],
+    "item:13359": [
+      "spirit"
+    ],
+    "item:13360": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:13375": [
+      "blockValue"
+    ],
+    "item:13505": [
+      "speed"
+    ],
+    "item:13529": [
+      "blockValue"
+    ],
+    "item:13937": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:13964": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:14002": [
+      "blockValue"
+    ],
+    "item:14528": [
+      "blockValue"
+    ],
+    "item:14800": [
+      "blockValue"
+    ],
+    "item:15397": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:15443": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:15444": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:15801": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:15854": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:15863": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:16889": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:16998": [
+      "blockValue"
+    ],
+    "item:17004": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17039": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17064": [
+      "mp5"
+    ],
+    "item:17067": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17078": [
+      "armor",
+      "healing",
+      "spellDamage"
+    ],
+    "item:17508": [
+      "blockValue"
+    ],
+    "item:17710": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17718": [
+      "blockValue"
+    ],
+    "item:17719": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17721": [
+      "natureDamage",
+      "spellDamage"
+    ],
+    "item:17743": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:17754": [
+      "hit",
+      "hitRating"
+    ],
+    "item:18048": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18082": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18202": [
+      "agility"
+    ],
+    "item:18204": [
+      "attackPower",
+      "rangedPower",
+      "stamina"
+    ],
+    "item:18205": [
+      "attackPower",
+      "dodge",
+      "dodgeRating",
+      "rangedPower",
+      "stamina"
+    ],
+    "item:18296": [
+      "hit",
+      "hitRating"
+    ],
+    "item:18303": [
+      "blockValue"
+    ],
+    "item:18311": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18321": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18352": [
+      "blockValue"
+    ],
+    "item:18353": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18388": [
+      "hit",
+      "hitRating"
+    ],
+    "item:18396": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18425": [
+      "intellect"
+    ],
+    "item:18467": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18469": [
+      "spirit"
+    ],
+    "item:18470": [
+      "spirit"
+    ],
+    "item:18471": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18472": [
+      "mp5"
+    ],
+    "item:18485": [
+      "blockValue"
+    ],
+    "item:18491": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18499": [
+      "blockValue"
+    ],
+    "item:18534": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18535": [
+      "blockValue"
+    ],
+    "item:18537": [
+      "attackPower",
+      "rangedPower"
+    ],
+    "item:18696": [
+      "blockValue"
+    ],
+    "item:18717": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:18756": [
+      "blockValue"
+    ],
+    "item:18813": [
+      "armor",
+      "defenseRating",
+      "expertiseRating"
+    ],
+    "item:19120": [
+      "attackPower"
+    ],
+    "item:19321": [
+      "blockValue"
+    ],
+    "item:20048": [
+      "speed"
+    ],
+    "item:20049": [
+      "speed"
+    ],
+    "item:20050": [
+      "speed"
+    ],
+    "item:20051": [
+      "speed"
+    ],
+    "item:20052": [
+      "speed"
+    ],
+    "item:20053": [
+      "speed"
+    ],
+    "item:20054": [
+      "speed"
+    ],
+    "item:20069": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:20070": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:20154": [
+      "speed"
+    ],
+    "item:20159": [
+      "speed"
+    ],
+    "item:20167": [
+      "speed"
+    ],
+    "item:20181": [
+      "speed"
+    ],
+    "item:20186": [
+      "speed"
+    ],
+    "item:20199": [
+      "speed"
+    ],
+    "item:20208": [
+      "speed"
+    ],
+    "item:2040": [
+      "blockValue"
+    ],
+    "item:2042": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:2169": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22207": [
+      "hit",
+      "hitRating"
+    ],
+    "item:22315": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22332": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22333": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22335": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22336": [
+      "blockValue"
+    ],
+    "item:22379": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22380": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22394": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:22406": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:2271": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:2280": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:228162": [
+      "stamina"
+    ],
+    "item:228165": [
+      "stamina"
+    ],
+    "item:228166": [
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:248008": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:251534": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:260210": [
+      "blockValue"
+    ],
+    "item:260214": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:266151": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:266153": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:269027": [
+      "stamina"
+    ],
+    "item:270069": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:270070": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:270088": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:270225": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:270228": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:270275": [
+      "attackPower"
+    ],
+    "item:270276": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271095": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271213": [
+      "blockValue"
+    ],
+    "item:271216": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271767": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271797": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271799": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271803": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271804": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271928": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271929": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:271930": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272083": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272084": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272085": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272181": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272996": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:273040": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:273053": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:273055": [
+      "blockValue"
+    ],
+    "item:273637": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:273811": [
+      "blockValue"
+    ],
+    "item:273817": [
+      "attackPower",
+      "rangedPower"
+    ],
+    "item:273827": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274043": [
+      "blockValue",
+      "stamina"
+    ],
+    "item:274158": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274290": [
+      "blockValue"
+    ],
+    "item:274380": [
+      "spirit",
+      "stamina"
+    ],
+    "item:274430": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274432": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274606": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274608": [
+      "blockValue"
+    ],
+    "item:274647": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274652": [
+      "blockValue"
+    ],
+    "item:274658": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274753": [
+      "intellect"
+    ],
+    "item:274948": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:274998": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:275049": [
+      "blockValue"
+    ],
+    "item:275051": [
+      "blockValue"
+    ],
+    "item:275291": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:275293": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:275649": [
+      "blockValue"
+    ],
+    "item:275836": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:275864": [
+      "blockValue"
+    ],
+    "item:276069": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:276204": [
+      "blockValue"
+    ],
+    "item:276334": [
+      "blockValue"
+    ],
+    "item:276397": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:276404": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:276456": [
+      "blockValue"
+    ],
+    "item:276631": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:276754": [
+      "blockValue"
+    ],
+    "item:276879": [
+      "blockValue"
+    ],
+    "item:277247": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:277258": [
+      "blockValue"
+    ],
+    "item:278202": [
+      "spirit",
+      "stamina",
+      "strength"
+    ],
+    "item:278203": [
+      "healing"
+    ],
+    "item:278204": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278207": [
+      "stamina"
+    ],
+    "item:278209": [
+      "healing",
+      "hitRating",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278210": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278211": [
+      "hitRating",
+      "strength"
+    ],
+    "item:278212": [
+      "defenseRating",
+      "spirit",
+      "strength"
+    ],
+    "item:278213": [
+      "intellect",
+      "spirit"
+    ],
+    "item:278214": [
+      "agility",
+      "natureResistance"
+    ],
+    "item:278215": [
+      "attackPower",
+      "rangedPower",
+      "stamina"
+    ],
+    "item:278216": [
+      "armor",
+      "blockValue",
+      "defenseRating",
+      "stamina"
+    ],
+    "item:278217": [
+      "stamina",
+      "strength"
+    ],
+    "item:278218": [
+      "attackPower",
+      "rangedPower"
+    ],
+    "item:278220": [
+      "expertiseRating",
+      "stamina"
+    ],
+    "item:278221": [
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278223": [
+      "healing",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278224": [
+      "agility",
+      "hitRating",
+      "stamina"
+    ],
+    "item:278226": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278227": [
+      "stamina",
+      "strength"
+    ],
+    "item:278228": [
+      "defenseRating",
+      "shadowResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:278229": [
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278236": [
+      "hit",
+      "intellect",
+      "stamina"
+    ],
+    "item:278237": [
+      "attackPower",
+      "rangedPower",
+      "stamina"
+    ],
+    "item:278238": [
+      "intellect",
+      "stamina"
+    ],
+    "item:278239": [
+      "stamina"
+    ],
+    "item:278247": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:278248": [
+      "stamina",
+      "strength"
+    ],
+    "item:278250": [
+      "hp5",
+      "intellect",
+      "stamina"
+    ],
+    "item:278251": [
+      "hitRating",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278253": [
+      "intellect",
+      "mp5",
+      "stamina"
+    ],
+    "item:278254": [
+      "armor",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278255": [
+      "armor",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278256": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:278257": [
+      "armor",
+      "intellect",
+      "spirit"
+    ],
+    "item:278258": [
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:278259": [
+      "agility",
+      "armor"
+    ],
+    "item:278260": [
+      "hitRating"
+    ],
+    "item:278263": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278264": [
+      "armor",
+      "hit",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278266": [
+      "armor",
+      "attackPower",
+      "intellect",
+      "rangedPower",
+      "stamina"
+    ],
+    "item:278267": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278268": [
+      "armor",
+      "healing",
+      "spellDamage"
+    ],
+    "item:278269": [
+      "blockValue",
+      "stamina",
+      "strength"
+    ],
+    "item:278270": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278271": [
+      "intellect",
+      "spirit"
+    ],
+    "item:278272": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:278273": [
+      "armor",
+      "defenseRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278274": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278275": [
+      "agility",
+      "armor",
+      "critRating",
+      "intellect",
+      "stamina"
+    ],
+    "item:278277": [
+      "agility",
+      "armor",
+      "expertiseRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:278280": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278294": [
+      "agility",
+      "armor",
+      "expertiseRating",
+      "shadowResistance",
+      "stamina"
+    ],
+    "item:278295": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278296": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278297": [
+      "agility",
+      "armor",
+      "defenseRating",
+      "expertiseRating",
+      "hit",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278298": [
+      "critRating",
+      "stamina"
+    ],
+    "item:278300": [
+      "attackPower",
+      "strength"
+    ],
+    "item:278302": [
+      "hitRating",
+      "spirit"
+    ],
+    "item:278305": [
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278306": [
+      "intellect",
+      "stamina"
+    ],
+    "item:278307": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278308": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278309": [
+      "intellect",
+      "stamina"
+    ],
+    "item:278311": [
+      "hitRating",
+      "strength"
+    ],
+    "item:278312": [
+      "armor",
+      "frostDamage",
+      "frostResistance",
+      "intellect"
+    ],
+    "item:278313": [
+      "armor",
+      "frostResistance",
+      "healing",
+      "spellDamage"
+    ],
+    "item:278314": [
+      "armor",
+      "strength"
+    ],
+    "item:278315": [
+      "armor",
+      "stamina"
+    ],
+    "item:278316": [
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:278317": [
+      "armor",
+      "healing",
+      "spirit"
+    ],
+    "item:278318": [
+      "armor",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278319": [
+      "armor",
+      "frostResistance",
+      "hitRating",
+      "stamina"
+    ],
+    "item:278320": [
+      "armor",
+      "stamina"
+    ],
+    "item:278321": [
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:278322": [
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:278323": [
+      "stamina"
+    ],
+    "item:278389": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278390": [
+      "agility",
+      "armor",
+      "hitRating",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:278392": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278393": [
+      "armor",
+      "defenseRating",
+      "holyDamage",
+      "intellect",
+      "stamina"
+    ],
+    "item:278394": [
+      "agility",
+      "armor",
+      "parry",
+      "parryRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278395": [
+      "healing",
+      "hitRating",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278405": [
+      "stamina"
+    ],
+    "item:278407": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278408": [
+      "armor",
+      "healing",
+      "intellect",
+      "mp5",
+      "spellDamage"
+    ],
+    "item:278409": [
+      "armor",
+      "defenseRating",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278410": [
+      "agility",
+      "armor",
+      "hitRating",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278411": [
+      "armor",
+      "hitRating",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:278412": [
+      "armor",
+      "strength"
+    ],
+    "item:278413": [
+      "hitRating",
+      "stamina"
+    ],
+    "item:278414": [
+      "critRating",
+      "intellect"
+    ],
+    "item:278416": [
+      "stamina",
+      "strength"
+    ],
+    "item:278417": [
+      "hitRating",
+      "spirit"
+    ],
+    "item:278420": [
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278421": [
+      "dodge",
+      "dodgeRating"
+    ],
+    "item:278422": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:278425": [
+      "critRating",
+      "intellect",
+      "spirit"
+    ],
+    "item:278427": [
+      "healing",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:278428": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278429": [
+      "agility",
+      "armor",
+      "defenseRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278430": [
+      "armor",
+      "stamina"
+    ],
+    "item:278431": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278432": [
+      "agility",
+      "armor",
+      "expertiseRating"
+    ],
+    "item:278433": [
+      "attackPower",
+      "intellect",
+      "rangedPower"
+    ],
+    "item:278434": [
+      "armor",
+      "intellect",
+      "spirit"
+    ],
+    "item:278435": [
+      "agility",
+      "armor",
+      "stamina"
+    ],
+    "item:278436": [
+      "agility",
+      "armor",
+      "rangedPower",
+      "spirit"
+    ],
+    "item:278438": [
+      "armor",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:278439": [
+      "armor",
+      "hitRating",
+      "strength"
+    ],
+    "item:278441": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278442": [
+      "armor",
+      "intellect",
+      "spirit"
+    ],
+    "item:278443": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278444": [
+      "agility",
+      "armor",
+      "hitRating",
+      "intellect",
+      "stamina"
+    ],
+    "item:278445": [
+      "armor",
+      "stamina"
+    ],
+    "item:278446": [
+      "armor",
+      "expertiseRating",
+      "stamina"
+    ],
+    "item:278447": [
+      "strength"
+    ],
+    "item:278448": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278449": [
+      "agility",
+      "armor",
+      "hitRating",
+      "shadowResistance",
+      "stamina"
+    ],
+    "item:278450": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278451": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278452": [
+      "agility",
+      "armor",
+      "spirit",
+      "strength"
+    ],
+    "item:278453": [
+      "healing",
+      "shadowResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278454": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278455": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278456": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278457": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278458": [
+      "agility",
+      "armor",
+      "healing",
+      "spellDamage",
+      "strength"
+    ],
+    "item:278459": [
+      "armor",
+      "holyDamage",
+      "strength"
+    ],
+    "item:278461": [
+      "hitRating"
+    ],
+    "item:278463": [
+      "armor",
+      "hitRating",
+      "intellect",
+      "shadowDamage",
+      "spirit"
+    ],
+    "item:278464": [
+      "armor",
+      "defenseRating",
+      "expertiseRating",
+      "hitRating",
+      "spirit",
+      "stamina",
+      "strength"
+    ],
+    "item:278473": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:278474": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278475": [
+      "expertiseRating",
+      "spirit",
+      "stamina",
+      "strength"
+    ],
+    "item:278476": [
+      "hp5",
+      "natureResistance"
+    ],
+    "item:278477": [
+      "agility",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:278478": [
+      "agility",
+      "stamina",
+      "strength"
+    ],
+    "item:278480": [
+      "agility",
+      "armor",
+      "stamina"
+    ],
+    "item:278481": [
+      "armor",
+      "healing",
+      "intellect",
+      "stamina"
+    ],
+    "item:278486": [
+      "agility",
+      "armor",
+      "expertiseRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278488": [
+      "agility",
+      "stamina"
+    ],
+    "item:278495": [
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage"
+    ],
+    "item:278496": [
+      "intellect",
+      "stamina"
+    ],
+    "item:278497": [
+      "agility",
+      "stamina"
+    ],
+    "item:278498": [
+      "intellect",
+      "spirit"
+    ],
+    "item:278499": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278500": [
+      "agility",
+      "expertiseRating"
+    ],
+    "item:278502": [
+      "agility",
+      "stamina"
+    ],
+    "item:278503": [
+      "agility",
+      "stamina"
+    ],
+    "item:278506": [
+      "agility",
+      "expertiseRating",
+      "strength"
+    ],
+    "item:278509": [
+      "critRating",
+      "hitRating",
+      "stamina"
+    ],
+    "item:278510": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278511": [
+      "agility",
+      "stamina"
+    ],
+    "item:278520": [
+      "armor",
+      "hitRating",
+      "intellect",
+      "spirit"
+    ],
+    "item:278522": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278524": [
+      "critRating"
+    ],
+    "item:278526": [
+      "armor",
+      "expertiseRating",
+      "strength"
+    ],
+    "item:278537": [
+      "armor",
+      "critRating",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:278539": [
+      "armor",
+      "healing",
+      "spellDamage"
+    ],
+    "item:278540": [
+      "strength"
+    ],
+    "item:278541": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278542": [
+      "armor"
+    ],
+    "item:278544": [
+      "armor",
+      "stamina"
+    ],
+    "item:278545": [
+      "armor",
+      "healing",
+      "intellect"
+    ],
+    "item:278546": [
+      "healing",
+      "intellect",
+      "spellDamage"
+    ],
+    "item:278547": [
+      "healing",
+      "intellect",
+      "spellDamage"
+    ],
+    "item:278548": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:278549": [
+      "armor",
+      "hitRating",
+      "spirit",
+      "strength"
+    ],
+    "item:278550": [
+      "armor",
+      "hitRating",
+      "hp5",
+      "stamina"
+    ],
+    "item:278551": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278552": [
+      "armor",
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278553": [
+      "agility",
+      "armor",
+      "fireResistance",
+      "hitRating"
+    ],
+    "item:278555": [
+      "stamina"
+    ],
+    "item:278607": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278614": [
+      "agility",
+      "intellect",
+      "stamina"
+    ],
+    "item:278615": [
+      "hitRating",
+      "stamina"
+    ],
+    "item:278616": [
+      "agility",
+      "critRating",
+      "strength"
+    ],
+    "item:278656": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278657": [
+      "hasteRating",
+      "mp5"
+    ],
+    "item:278658": [
+      "armor",
+      "blockValue",
+      "healing",
+      "hitRating",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278659": [
+      "armor",
+      "intellect",
+      "spirit"
+    ],
+    "item:278660": [
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:278661": [
+      "holyDamage",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:278662": [
+      "arcaneResistance",
+      "intellect",
+      "spirit"
+    ],
+    "item:278663": [
+      "healing",
+      "intellect",
+      "spellDamage"
+    ],
+    "item:278664": [
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:278666": [
+      "hitRating"
+    ],
+    "item:278667": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278668": [
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278669": [
+      "agility",
+      "hitRating",
+      "intellect",
+      "stamina"
+    ],
+    "item:278671": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278918": [
+      "stamina"
+    ],
+    "item:278919": [
+      "stamina"
+    ],
+    "item:278920": [
+      "blockRating",
+      "blockValue",
+      "stamina"
+    ],
+    "item:278921": [
+      "intellect",
+      "strength"
+    ],
+    "item:278927": [
+      "holyDamage"
+    ],
+    "item:278928": [
+      "armor",
+      "frostDamage",
+      "mp5",
+      "stamina"
+    ],
+    "item:278929": [
+      "armor",
+      "intellect",
+      "spirit"
+    ],
+    "item:278930": [
+      "agility",
+      "armor",
+      "critRating"
+    ],
+    "item:278931": [
+      "armor",
+      "critRating",
+      "stamina"
+    ],
+    "item:278932": [
+      "armor",
+      "strength"
+    ],
+    "item:278933": [
+      "frostResistance",
+      "strength"
+    ],
+    "item:278934": [
+      "armor",
+      "hitRating",
+      "intellect",
+      "spirit"
+    ],
+    "item:278935": [
+      "agility",
+      "armor",
+      "expertiseRating"
+    ],
+    "item:278936": [
+      "armor",
+      "stamina"
+    ],
+    "item:278938": [
+      "armor",
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:278939": [
+      "shadowResistance",
+      "stamina"
+    ],
+    "item:278942": [
+      "armor",
+      "stamina"
+    ],
+    "item:278959": [
+      "hitRating",
+      "intellect"
+    ],
+    "item:278960": [
+      "parry",
+      "parryRating"
+    ],
+    "item:278961": [
+      "expertiseRating",
+      "fireResistance",
+      "natureResistance"
+    ],
+    "item:278962": [
+      "hitRating",
+      "stamina"
+    ],
+    "item:278992": [
+      "blockValue"
+    ],
+    "item:279262": [
+      "blockValue"
+    ],
+    "item:279482": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:279485": [
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:279486": [
+      "hitRating",
+      "stamina"
+    ],
+    "item:279487": [
+      "intellect",
+      "stamina"
+    ],
+    "item:279488": [
+      "agility",
+      "armor",
+      "stamina"
+    ],
+    "item:279489": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage"
+    ],
+    "item:279490": [
+      "armor",
+      "healing",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:279491": [
+      "armor",
+      "spirit"
+    ],
+    "item:279492": [
+      "armor"
+    ],
+    "item:279494": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:279495": [
+      "hitRating",
+      "stamina"
+    ],
+    "item:279497": [
+      "agility",
+      "hitRating",
+      "intellect"
+    ],
+    "item:279513": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:279517": [
+      "critRating",
+      "frostResistance",
+      "stamina"
+    ],
+    "item:279831": [
+      "blockValue"
+    ],
+    "item:279853": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:279886": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:279892": [
+      "mp5"
+    ],
+    "item:280014": [
+      "blockValue"
+    ],
+    "item:280023": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:280063": [
+      "blockValue"
+    ],
+    "item:280077": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:280082": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:280205": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280206": [
+      "stamina",
+      "strength"
+    ],
+    "item:280208": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280209": [
+      "agility",
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:280210": [
+      "agility",
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280211": [
+      "agility",
+      "armor",
+      "holyDamage",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:280213": [
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280450": [
+      "armor",
+      "critRating",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280451": [
+      "armor",
+      "healing",
+      "hitRating",
+      "natureResistance",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280452": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280453": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280454": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280455": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280872": [
+      "agility",
+      "armor",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280875": [
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280876": [
+      "agility",
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280877": [
+      "agility",
+      "armor",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280878": [
+      "agility",
+      "armor",
+      "hitRating",
+      "natureResistance"
+    ],
+    "item:280879": [
+      "agility",
+      "armor",
+      "hitRating",
+      "stamina"
+    ],
+    "item:280882": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280883": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280886": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280887": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280888": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280889": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280893": [
+      "armor",
+      "intellect",
+      "natureResistance"
+    ],
+    "item:280894": [
+      "agility",
+      "armor",
+      "critRating",
+      "hitRating",
+      "intellect",
+      "natureResistance",
+      "spirit",
+      "stamina"
+    ],
+    "item:280895": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:280896": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina"
+    ],
+    "item:280897": [
+      "agility",
+      "armor",
+      "intellect",
+      "natureResistance",
+      "stamina"
+    ],
+    "item:280898": [
+      "agility",
+      "armor",
+      "critRating",
+      "intellect",
+      "stamina"
+    ],
+    "item:280899": [
+      "agility",
+      "armor",
+      "natureResistance",
+      "strength"
+    ],
+    "item:280900": [
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280901": [
+      "agility",
+      "armor",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280902": [
+      "armor",
+      "expertiseRating",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280903": [
+      "agility",
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280904": [
+      "armor",
+      "critRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280905": [
+      "armor",
+      "defenseRating",
+      "natureResistance",
+      "stamina"
+    ],
+    "item:280906": [
+      "armor",
+      "defenseRating",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280907": [
+      "armor",
+      "parryRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280908": [
+      "armor",
+      "defenseRating",
+      "hitRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280909": [
+      "armor",
+      "expertiseRating",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280910": [
+      "armor",
+      "expertiseRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280912": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280913": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:280914": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280915": [
+      "armor",
+      "healing",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:280917": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spirit",
+      "stamina"
+    ],
+    "item:280918": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280919": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280920": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280921": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:280922": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280923": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280924": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280925": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "strength"
+    ],
+    "item:280926": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280927": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280928": [
+      "armor",
+      "expertiseRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280929": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280930": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280931": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280932": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280933": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280934": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "stamina"
+    ],
+    "item:280935": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280936": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280937": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280938": [
+      "armor",
+      "defenseRating",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280939": [
+      "armor",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280940": [
+      "armor",
+      "defenseRating",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280941": [
+      "armor",
+      "blockRating",
+      "defenseRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280942": [
+      "armor",
+      "defenseRating",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280944": [
+      "armor",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280945": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:280947": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280949": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280950": [
+      "armor",
+      "healing",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:280951": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280952": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280953": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280954": [
+      "agility",
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280955": [
+      "armor",
+      "critRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280956": [
+      "armor",
+      "expertiseRating",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280957": [
+      "agility",
+      "armor",
+      "expertiseRating",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina",
+      "strength"
+    ],
+    "item:280958": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:280959": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280960": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280961": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280962": [
+      "armor",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280963": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280965": [
+      "armor",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:280967": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:280971": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280974": [
+      "armor",
+      "healing",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:280976": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:280977": [
+      "armor",
+      "healing",
+      "intellect",
+      "spirit",
+      "stamina"
+    ],
+    "item:280986": [
+      "armor",
+      "dodgeRating",
+      "stamina",
+      "strength"
+    ],
+    "item:280987": [
+      "agility",
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280988": [
+      "agility",
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:280989": [
+      "agility",
+      "armor",
+      "stamina",
+      "strength"
+    ],
+    "item:280990": [
+      "armor",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280991": [
+      "armor",
+      "defenseRating",
+      "expertiseRating",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280992": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:280993": [
+      "agility",
+      "armor",
+      "intellect",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280994": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:280995": [
+      "agility",
+      "armor",
+      "intellect",
+      "stamina",
+      "strength"
+    ],
+    "item:280996": [
+      "agility",
+      "armor",
+      "natureResistance",
+      "strength"
+    ],
+    "item:280997": [
+      "armor",
+      "intellect",
+      "natureResistance",
+      "stamina",
+      "strength"
+    ],
+    "item:280998": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:280999": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage"
+    ],
+    "item:281000": [
+      "armor",
+      "healing",
+      "hitRating",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:281001": [
+      "armor",
+      "healing",
+      "intellect",
+      "spellDamage",
+      "spirit",
+      "stamina"
+    ],
+    "item:281002": [
+      "armor",
+      "healing",
+      "intellect",
+      "natureResistance",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:281003": [
+      "armor",
+      "healing",
+      "natureResistance",
+      "spellDamage",
+      "stamina"
+    ],
+    "item:281274": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:281637": [
+      "blockValue"
+    ],
+    "item:286982": [
+      "blockValue"
+    ],
+    "item:287025": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:287034": [
+      "healing",
+      "spellDamage",
+      "spirit"
+    ],
+    "item:2950": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:3414": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:3415": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:3446": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:3452": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:3763": [
+      "blockValue"
+    ],
+    "item:4068": [
+      "blockValue"
+    ],
+    "item:4069": [
+      "blockValue"
+    ],
+    "item:4122": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:4129": [
+      "blockValue"
+    ],
+    "item:4134": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:4507": [
+      "blockValue"
+    ],
+    "item:4652": [
+      "blockValue"
+    ],
+    "item:4746": [
+      "stamina"
+    ],
+    "item:5194": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:5201": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:5306": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:5340": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:5443": [
+      "blockValue"
+    ],
+    "item:5587": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6318": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6320": [
+      "blockValue"
+    ],
+    "item:6323": [
+      "hp5"
+    ],
+    "item:6440": [
+      "stamina"
+    ],
+    "item:6447": [
+      "blockValue"
+    ],
+    "item:6505": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6630": [
+      "blockValue"
+    ],
+    "item:6631": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6689": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6691": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:6694": [
+      "blockValue"
+    ],
+    "item:6725": [
+      "blockValue"
+    ],
+    "item:6746": [
+      "blockValue"
+    ],
+    "item:7002": [
+      "blockValue"
+    ],
+    "item:7713": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:7714": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:7721": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:7726": [
+      "blockValue"
+    ],
+    "item:7747": [
+      "blockValue"
+    ],
+    "item:7787": [
+      "blockValue"
+    ],
+    "item:8275": [
+      "blockValue"
+    ],
+    "item:8313": [
+      "blockValue"
+    ],
+    "item:9243": [
+      "spirit",
+      "strength"
+    ],
+    "item:9403": [
+      "blockValue"
+    ],
+    "item:9404": [
+      "blockValue"
+    ],
+    "item:9419": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9452": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9457": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9458": [
+      "blockValue"
+    ],
+    "item:9527": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9603": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9643": [
+      "blockValue"
+    ],
+    "item:9646": [
+      "agility"
+    ],
+    "item:9661": [
+      "blockValue"
+    ],
+    "item:9683": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:9706": [
+      "blockValue"
+    ]
+  },
+  "unresolvedInteractions": [
+    "item:10010",
+    "item:10011",
+    "item:10020",
+    "item:10030",
+    "item:10032",
+    "item:10038",
+    "item:10039",
+    "item:10328",
+    "item:10329",
+    "item:10330",
+    "item:10331",
+    "item:10332",
+    "item:10333",
+    "item:10399",
+    "item:10400",
+    "item:10401",
+    "item:10402",
+    "item:10403",
+    "item:10410",
+    "item:10411",
+    "item:10412",
+    "item:10413",
+    "item:10418",
+    "item:10455",
+    "item:10501",
+    "item:10506",
+    "item:10518",
+    "item:10542",
+    "item:10543",
+    "item:10567",
+    "item:10570",
+    "item:10573",
+    "item:10588",
+    "item:10623",
+    "item:10625",
+    "item:10626",
+    "item:10627",
+    "item:10628",
+    "item:10659",
+    "item:10721",
+    "item:10724",
+    "item:10725",
+    "item:10726",
+    "item:10750",
+    "item:10758",
+    "item:10760",
+    "item:10761",
+    "item:10772",
+    "item:10797",
+    "item:10803",
+    "item:10805",
+    "item:10806",
+    "item:10837",
+    "item:10844",
+    "item:10847",
+    "item:11086",
+    "item:11121",
+    "item:11122",
+    "item:1155",
+    "item:11607",
+    "item:11608",
+    "item:11625",
+    "item:11628",
+    "item:11629",
+    "item:11635",
+    "item:11669",
+    "item:11684",
+    "item:11702",
+    "item:11726",
+    "item:11728",
+    "item:11729",
+    "item:11730",
+    "item:11731",
+    "item:11744",
+    "item:11745",
+    "item:11750",
+    "item:11803",
+    "item:11808",
+    "item:11809",
+    "item:11810",
+    "item:11811",
+    "item:11816",
+    "item:11817",
+    "item:11832",
+    "item:11861",
+    "item:11902",
+    "item:11905",
+    "item:11920",
+    "item:11923",
+    "item:11924",
+    "item:12061",
+    "item:12062",
+    "item:12082",
+    "item:12243",
+    "item:12344",
+    "item:12422",
+    "item:12424",
+    "item:12425",
+    "item:12426",
+    "item:12427",
+    "item:12428",
+    "item:12429",
+    "item:12463",
+    "item:12469",
+    "item:12528",
+    "item:12531",
+    "item:12532",
+    "item:12543",
+    "item:12545",
+    "item:12556",
+    "item:12582",
+    "item:12583",
+    "item:12589",
+    "item:12590",
+    "item:12592",
+    "item:12605",
+    "item:12621",
+    "item:12628",
+    "item:12631",
+    "item:12632",
+    "item:12639",
+    "item:12641",
+    "item:12709",
+    "item:12769",
+    "item:12775",
+    "item:12777",
+    "item:12781",
+    "item:12790",
+    "item:12791",
+    "item:12792",
+    "item:12794",
+    "item:12795",
+    "item:12796",
+    "item:12797",
+    "item:12798",
+    "item:12802",
+    "item:12930",
+    "item:12969",
+    "item:13019",
+    "item:13044",
+    "item:13053",
+    "item:13054",
+    "item:13057",
+    "item:13143",
+    "item:13164",
+    "item:13171",
+    "item:1318",
+    "item:13183",
+    "item:13185",
+    "item:13198",
+    "item:13204",
+    "item:13209",
+    "item:13213",
+    "item:13218",
+    "item:13243",
+    "item:13246",
+    "item:13249",
+    "item:13255",
+    "item:13285",
+    "item:13286",
+    "item:13314",
+    "item:13348",
+    "item:13353",
+    "item:13361",
+    "item:13375",
+    "item:13382",
+    "item:13385",
+    "item:13393",
+    "item:13398",
+    "item:13399",
+    "item:13503",
+    "item:13515",
+    "item:13530",
+    "item:13534",
+    "item:13544",
+    "item:13937",
+    "item:13952",
+    "item:13953",
+    "item:13954",
+    "item:13955",
+    "item:13957",
+    "item:13959",
+    "item:13964",
+    "item:13966",
+    "item:13982",
+    "item:13983",
+    "item:13984",
+    "item:14022",
+    "item:14023",
+    "item:14024",
+    "item:14134",
+    "item:14145",
+    "item:14152",
+    "item:14154",
+    "item:14487",
+    "item:14531",
+    "item:14537",
+    "item:14541",
+    "item:14557",
+    "item:14576",
+    "item:14611",
+    "item:14612",
+    "item:14614",
+    "item:14615",
+    "item:14616",
+    "item:14620",
+    "item:14621",
+    "item:14622",
+    "item:14623",
+    "item:14624",
+    "item:14626",
+    "item:14629",
+    "item:14631",
+    "item:14632",
+    "item:14633",
+    "item:14636",
+    "item:14637",
+    "item:14638",
+    "item:14640",
+    "item:14641",
+    "item:1481",
+    "item:1482",
+    "item:1489",
+    "item:1490",
+    "item:15045",
+    "item:15046",
+    "item:15048",
+    "item:15049",
+    "item:15050",
+    "item:15051",
+    "item:15052",
+    "item:15053",
+    "item:15054",
+    "item:15055",
+    "item:15056",
+    "item:15057",
+    "item:15058",
+    "item:15107",
+    "item:15108",
+    "item:15138",
+    "item:15418",
+    "item:15814",
+    "item:15853",
+    "item:15860",
+    "item:15867",
+    "item:15873",
+    "item:16004",
+    "item:16009",
+    "item:16022",
+    "item:16391",
+    "item:16392",
+    "item:16397",
+    "item:16403",
+    "item:16406",
+    "item:16410",
+    "item:16496",
+    "item:16510",
+    "item:16518",
+    "item:16530",
+    "item:16666",
+    "item:16667",
+    "item:16668",
+    "item:16669",
+    "item:16670",
+    "item:16671",
+    "item:16672",
+    "item:16673",
+    "item:16674",
+    "item:16675",
+    "item:16676",
+    "item:16677",
+    "item:16678",
+    "item:16679",
+    "item:16680",
+    "item:16681",
+    "item:16682",
+    "item:16683",
+    "item:16684",
+    "item:16685",
+    "item:16686",
+    "item:16687",
+    "item:16688",
+    "item:16689",
+    "item:16690",
+    "item:16691",
+    "item:16692",
+    "item:16693",
+    "item:16694",
+    "item:16695",
+    "item:16696",
+    "item:16697",
+    "item:16698",
+    "item:16699",
+    "item:16700",
+    "item:16701",
+    "item:16702",
+    "item:16703",
+    "item:16704",
+    "item:16705",
+    "item:16706",
+    "item:16707",
+    "item:16708",
+    "item:16709",
+    "item:16710",
+    "item:16711",
+    "item:16712",
+    "item:16713",
+    "item:16714",
+    "item:16715",
+    "item:16716",
+    "item:16717",
+    "item:16718",
+    "item:16719",
+    "item:16720",
+    "item:16721",
+    "item:16722",
+    "item:16723",
+    "item:16724",
+    "item:16725",
+    "item:16726",
+    "item:16727",
+    "item:16728",
+    "item:16729",
+    "item:16730",
+    "item:16731",
+    "item:16732",
+    "item:16733",
+    "item:16734",
+    "item:16735",
+    "item:16736",
+    "item:16737",
+    "item:16768",
+    "item:17002",
+    "item:17064",
+    "item:17067",
+    "item:17068",
+    "item:17075",
+    "item:1727",
+    "item:17564",
+    "item:17577",
+    "item:17596",
+    "item:17690",
+    "item:17691",
+    "item:17730",
+    "item:17738",
+    "item:17739",
+    "item:17744",
+    "item:17752",
+    "item:17753",
+    "item:17754",
+    "item:17759",
+    "item:17766",
+    "item:17774",
+    "item:17780",
+    "item:17900",
+    "item:17901",
+    "item:17902",
+    "item:17903",
+    "item:17904",
+    "item:17905",
+    "item:17906",
+    "item:17907",
+    "item:17908",
+    "item:17909",
+    "item:17943",
+    "item:18047",
+    "item:18082",
+    "item:18202",
+    "item:18203",
+    "item:18204",
+    "item:18205",
+    "item:18296",
+    "item:18308",
+    "item:18310",
+    "item:18313",
+    "item:18321",
+    "item:18323",
+    "item:18324",
+    "item:18326",
+    "item:18340",
+    "item:18345",
+    "item:18346",
+    "item:18351",
+    "item:18354",
+    "item:18370",
+    "item:18371",
+    "item:18378",
+    "item:18383",
+    "item:18388",
+    "item:18392",
+    "item:18394",
+    "item:18396",
+    "item:18411",
+    "item:18420",
+    "item:18425",
+    "item:18463",
+    "item:18465",
+    "item:18467",
+    "item:18469",
+    "item:18470",
+    "item:18471",
+    "item:18472",
+    "item:18473",
+    "item:18481",
+    "item:18483",
+    "item:18484",
+    "item:18498",
+    "item:18502",
+    "item:18505",
+    "item:18520",
+    "item:18526",
+    "item:18537",
+    "item:18538",
+    "item:18634",
+    "item:18637",
+    "item:18638",
+    "item:18694",
+    "item:18695",
+    "item:18722",
+    "item:18728",
+    "item:18737",
+    "item:18755",
+    "item:18834",
+    "item:18845",
+    "item:18846",
+    "item:18849",
+    "item:18850",
+    "item:18851",
+    "item:18852",
+    "item:18853",
+    "item:18854",
+    "item:18856",
+    "item:18857",
+    "item:18858",
+    "item:18859",
+    "item:18862",
+    "item:18863",
+    "item:18864",
+    "item:18951",
+    "item:19099",
+    "item:19100",
+    "item:19141",
+    "item:19287",
+    "item:19288",
+    "item:19289",
+    "item:19290",
+    "item:19323",
+    "item:19324",
+    "item:19812",
+    "item:19969",
+    "item:19972",
+    "item:19979",
+    "item:19990",
+    "item:19991",
+    "item:20036",
+    "item:20041",
+    "item:20042",
+    "item:20043",
+    "item:20044",
+    "item:20045",
+    "item:20046",
+    "item:20047",
+    "item:20048",
+    "item:20049",
+    "item:20050",
+    "item:20051",
+    "item:20052",
+    "item:20053",
+    "item:20054",
+    "item:20055",
+    "item:20056",
+    "item:20057",
+    "item:20058",
+    "item:20059",
+    "item:20060",
+    "item:20061",
+    "item:20091",
+    "item:20092",
+    "item:20093",
+    "item:20094",
+    "item:20095",
+    "item:20096",
+    "item:20100",
+    "item:20101",
+    "item:20102",
+    "item:20109",
+    "item:20110",
+    "item:20111",
+    "item:20112",
+    "item:20113",
+    "item:20114",
+    "item:20121",
+    "item:20122",
+    "item:20123",
+    "item:20127",
+    "item:20128",
+    "item:20129",
+    "item:20130",
+    "item:20150",
+    "item:20154",
+    "item:20155",
+    "item:20156",
+    "item:20157",
+    "item:20158",
+    "item:20159",
+    "item:20160",
+    "item:20161",
+    "item:20162",
+    "item:20163",
+    "item:20167",
+    "item:20168",
+    "item:20169",
+    "item:20170",
+    "item:20171",
+    "item:20175",
+    "item:20176",
+    "item:20181",
+    "item:20182",
+    "item:20183",
+    "item:20185",
+    "item:20186",
+    "item:20187",
+    "item:20188",
+    "item:20189",
+    "item:20190",
+    "item:20194",
+    "item:20195",
+    "item:20199",
+    "item:20200",
+    "item:20201",
+    "item:20202",
+    "item:20203",
+    "item:20204",
+    "item:20208",
+    "item:20209",
+    "item:20210",
+    "item:20211",
+    "item:20212",
+    "item:20295",
+    "item:20296",
+    "item:20503",
+    "item:20512",
+    "item:20534",
+    "item:21278",
+    "item:213105",
+    "item:21326",
+    "item:2169",
+    "item:219326",
+    "item:219345",
+    "item:2205",
+    "item:220606",
+    "item:22207",
+    "item:22257",
+    "item:22268",
+    "item:22301",
+    "item:22302",
+    "item:22303",
+    "item:22304",
+    "item:22305",
+    "item:22306",
+    "item:22311",
+    "item:22313",
+    "item:22314",
+    "item:22322",
+    "item:22330",
+    "item:22332",
+    "item:22336",
+    "item:22345",
+    "item:22395",
+    "item:22397",
+    "item:22398",
+    "item:22400",
+    "item:22401",
+    "item:226775",
+    "item:226780",
+    "item:226782",
+    "item:226784",
+    "item:226788",
+    "item:226789",
+    "item:226793",
+    "item:226796",
+    "item:226797",
+    "item:226802",
+    "item:226830",
+    "item:226863",
+    "item:226865",
+    "item:226885",
+    "item:226907",
+    "item:226929",
+    "item:226949",
+    "item:226953",
+    "item:226970",
+    "item:226977",
+    "item:226985",
+    "item:228162",
+    "item:228165",
+    "item:228166",
+    "item:228175",
+    "item:228176",
+    "item:23198",
+    "item:23200",
+    "item:23201",
+    "item:249396",
+    "item:249397",
+    "item:249398",
+    "item:249441",
+    "item:249442",
+    "item:249443",
+    "item:249469",
+    "item:249470",
+    "item:249473",
+    "item:2505",
+    "item:250586",
+    "item:250587",
+    "item:250588",
+    "item:250589",
+    "item:250590",
+    "item:250591",
+    "item:250592",
+    "item:250593",
+    "item:250594",
+    "item:260186",
+    "item:260205",
+    "item:260308",
+    "item:260819",
+    "item:260820",
+    "item:260821",
+    "item:260824",
+    "item:263412",
+    "item:266151",
+    "item:266153",
+    "item:267369",
+    "item:269027",
+    "item:269741",
+    "item:270095",
+    "item:270225",
+    "item:270226",
+    "item:270276",
+    "item:271207",
+    "item:271214",
+    "item:271217",
+    "item:271718",
+    "item:272998",
+    "item:272999",
+    "item:273003",
+    "item:273033",
+    "item:273040",
+    "item:273041",
+    "item:273044",
+    "item:273046",
+    "item:273049",
+    "item:273051",
+    "item:273054",
+    "item:273084",
+    "item:273089",
+    "item:273137",
+    "item:273293",
+    "item:273298",
+    "item:273456",
+    "item:273457",
+    "item:273643",
+    "item:273645",
+    "item:273809",
+    "item:273817",
+    "item:273819",
+    "item:273820",
+    "item:273824",
+    "item:273827",
+    "item:273839",
+    "item:273840",
+    "item:273841",
+    "item:273842",
+    "item:274042",
+    "item:274092",
+    "item:274152",
+    "item:274159",
+    "item:274265",
+    "item:274270",
+    "item:274271",
+    "item:274290",
+    "item:274292",
+    "item:274293",
+    "item:274295",
+    "item:274385",
+    "item:274386",
+    "item:274425",
+    "item:274430",
+    "item:274484",
+    "item:274603",
+    "item:274608",
+    "item:274609",
+    "item:274614",
+    "item:274615",
+    "item:274641",
+    "item:274647",
+    "item:274648",
+    "item:274651",
+    "item:274952",
+    "item:274963",
+    "item:275005",
+    "item:275006",
+    "item:275007",
+    "item:275008",
+    "item:275009",
+    "item:275028",
+    "item:275040",
+    "item:275347",
+    "item:275439",
+    "item:275441",
+    "item:275630",
+    "item:275647",
+    "item:275649",
+    "item:275669",
+    "item:275671",
+    "item:275729",
+    "item:275742",
+    "item:275833",
+    "item:276337",
+    "item:276395",
+    "item:276398",
+    "item:276403",
+    "item:276419",
+    "item:276455",
+    "item:276631",
+    "item:276736",
+    "item:276738",
+    "item:276741",
+    "item:276742",
+    "item:276743",
+    "item:276744",
+    "item:276745",
+    "item:276746",
+    "item:276877",
+    "item:277117",
+    "item:277844",
+    "item:278202",
+    "item:278203",
+    "item:278208",
+    "item:278209",
+    "item:278211",
+    "item:278214",
+    "item:278216",
+    "item:278217",
+    "item:278218",
+    "item:278219",
+    "item:278221",
+    "item:278222",
+    "item:278223",
+    "item:278224",
+    "item:278227",
+    "item:278229",
+    "item:278237",
+    "item:278238",
+    "item:278250",
+    "item:278251",
+    "item:278253",
+    "item:278254",
+    "item:278258",
+    "item:278259",
+    "item:278260",
+    "item:278264",
+    "item:278266",
+    "item:278268",
+    "item:278270",
+    "item:278272",
+    "item:278274",
+    "item:278275",
+    "item:278277",
+    "item:278278",
+    "item:278296",
+    "item:278297",
+    "item:278298",
+    "item:278299",
+    "item:278301",
+    "item:278304",
+    "item:278305",
+    "item:278308",
+    "item:278316",
+    "item:278390",
+    "item:278393",
+    "item:278394",
+    "item:278395",
+    "item:278408",
+    "item:278409",
+    "item:278410",
+    "item:278419",
+    "item:278421",
+    "item:278428",
+    "item:278429",
+    "item:278433",
+    "item:278435",
+    "item:278436",
+    "item:278440",
+    "item:278441",
+    "item:278444",
+    "item:278448",
+    "item:278449",
+    "item:278450",
+    "item:278451",
+    "item:278452",
+    "item:278454",
+    "item:278456",
+    "item:278457",
+    "item:278460",
+    "item:278461",
+    "item:278463",
+    "item:278464",
+    "item:278473",
+    "item:278476",
+    "item:278477",
+    "item:278478",
+    "item:278480",
+    "item:278487",
+    "item:278495",
+    "item:278501",
+    "item:278503",
+    "item:278504",
+    "item:278506",
+    "item:278511",
+    "item:278522",
+    "item:278524",
+    "item:278537",
+    "item:278540",
+    "item:278541",
+    "item:278544",
+    "item:278545",
+    "item:278546",
+    "item:278547",
+    "item:278551",
+    "item:278552",
+    "item:278553",
+    "item:278555",
+    "item:278611",
+    "item:278614",
+    "item:278615",
+    "item:278656",
+    "item:278659",
+    "item:278661",
+    "item:278664",
+    "item:278665",
+    "item:278668",
+    "item:278669",
+    "item:278670",
+    "item:278918",
+    "item:278919",
+    "item:278920",
+    "item:278929",
+    "item:278930",
+    "item:278935",
+    "item:278936",
+    "item:278937",
+    "item:278938",
+    "item:278939",
+    "item:278943",
+    "item:278957",
+    "item:278959",
+    "item:278960",
+    "item:278963",
+    "item:278964",
+    "item:278965",
+    "item:278969",
+    "item:278975",
+    "item:278976",
+    "item:278980",
+    "item:278981",
+    "item:278988",
+    "item:279247",
+    "item:279248",
+    "item:279249",
+    "item:279250",
+    "item:279251",
+    "item:279480",
+    "item:279488",
+    "item:279489",
+    "item:279493",
+    "item:279833",
+    "item:279852",
+    "item:279880",
+    "item:279885",
+    "item:279888",
+    "item:279891",
+    "item:279892",
+    "item:279893",
+    "item:279895",
+    "item:279910",
+    "item:280012",
+    "item:280016",
+    "item:280023",
+    "item:280032",
+    "item:280060",
+    "item:280065",
+    "item:280068",
+    "item:280071",
+    "item:280079",
+    "item:280080",
+    "item:280081",
+    "item:280206",
+    "item:280207",
+    "item:280208",
+    "item:280209",
+    "item:280210",
+    "item:280211",
+    "item:280213",
+    "item:280450",
+    "item:280451",
+    "item:280452",
+    "item:280453",
+    "item:280454",
+    "item:280455",
+    "item:280872",
+    "item:280875",
+    "item:280876",
+    "item:280877",
+    "item:280878",
+    "item:280879",
+    "item:280882",
+    "item:280883",
+    "item:280886",
+    "item:280887",
+    "item:280888",
+    "item:280889",
+    "item:280893",
+    "item:280894",
+    "item:280895",
+    "item:280896",
+    "item:280897",
+    "item:280898",
+    "item:280899",
+    "item:280900",
+    "item:280901",
+    "item:280902",
+    "item:280903",
+    "item:280904",
+    "item:280905",
+    "item:280906",
+    "item:280907",
+    "item:280908",
+    "item:280909",
+    "item:280910",
+    "item:280912",
+    "item:280913",
+    "item:280914",
+    "item:280915",
+    "item:280917",
+    "item:280918",
+    "item:280919",
+    "item:280920",
+    "item:280921",
+    "item:280922",
+    "item:280923",
+    "item:280924",
+    "item:280925",
+    "item:280926",
+    "item:280927",
+    "item:280928",
+    "item:280929",
+    "item:280930",
+    "item:280931",
+    "item:280932",
+    "item:280933",
+    "item:280934",
+    "item:280935",
+    "item:280936",
+    "item:280937",
+    "item:280938",
+    "item:280939",
+    "item:280940",
+    "item:280941",
+    "item:280942",
+    "item:280944",
+    "item:280945",
+    "item:280947",
+    "item:280949",
+    "item:280950",
+    "item:280951",
+    "item:280952",
+    "item:280953",
+    "item:280954",
+    "item:280955",
+    "item:280956",
+    "item:280957",
+    "item:280958",
+    "item:280959",
+    "item:280960",
+    "item:280961",
+    "item:280962",
+    "item:280963",
+    "item:280965",
+    "item:280967",
+    "item:280971",
+    "item:280974",
+    "item:280976",
+    "item:280977",
+    "item:280986",
+    "item:280987",
+    "item:280988",
+    "item:280989",
+    "item:280990",
+    "item:280991",
+    "item:280992",
+    "item:280993",
+    "item:280994",
+    "item:280995",
+    "item:280996",
+    "item:280997",
+    "item:280998",
+    "item:280999",
+    "item:281000",
+    "item:281001",
+    "item:281002",
+    "item:281003",
+    "item:2824",
+    "item:284042",
+    "item:284587",
+    "item:284715",
+    "item:285277",
+    "item:285278",
+    "item:285281",
+    "item:286430",
+    "item:286646",
+    "item:286978",
+    "item:286979",
+    "item:286980",
+    "item:286982",
+    "item:286986",
+    "item:286987",
+    "item:286988",
+    "item:286989",
+    "item:286997",
+    "item:286998",
+    "item:287000",
+    "item:287005",
+    "item:287006",
+    "item:287012",
+    "item:287013",
+    "item:287014",
+    "item:287019",
+    "item:287020",
+    "item:287021",
+    "item:287025",
+    "item:287026",
+    "item:287031",
+    "item:287035",
+    "item:287037",
+    "item:287043",
+    "item:287045",
+    "item:287071",
+    "item:287072",
+    "item:287077",
+    "item:291869",
+    "item:2942",
+    "item:3078",
+    "item:3194",
+    "item:3416",
+    "item:3456",
+    "item:3748",
+    "item:3822",
+    "item:4262",
+    "item:4264",
+    "item:4548",
+    "item:5192",
+    "item:5197",
+    "item:5198",
+    "item:5199",
+    "item:5243",
+    "item:5443",
+    "item:5444",
+    "item:5616",
+    "item:6220",
+    "item:6314",
+    "item:6319",
+    "item:6321",
+    "item:6463",
+    "item:6469",
+    "item:647",
+    "item:6472",
+    "item:6473",
+    "item:6629",
+    "item:6681",
+    "item:6693",
+    "item:6695",
+    "item:6723",
+    "item:6831",
+    "item:6898",
+    "item:6904",
+    "item:6907",
+    "item:6909",
+    "item:6953",
+    "item:6972",
+    "item:7133",
+    "item:7189",
+    "item:7284",
+    "item:7391",
+    "item:744",
+    "item:7515",
+    "item:7682",
+    "item:7710",
+    "item:7720",
+    "item:7726",
+    "item:7730",
+    "item:7731",
+    "item:7736",
+    "item:7747",
+    "item:7753",
+    "item:7756",
+    "item:7757",
+    "item:7936",
+    "item:7939",
+    "item:7954",
+    "item:7959",
+    "item:7960",
+    "item:7961",
+    "item:8197",
+    "item:8225",
+    "item:8345",
+    "item:8346",
+    "item:8348",
+    "item:8367",
+    "item:872",
+    "item:9379",
+    "item:9386",
+    "item:9391",
+    "item:9394",
+    "item:9397",
+    "item:940",
+    "item:9404",
+    "item:9412",
+    "item:9418",
+    "item:9419",
+    "item:9423",
+    "item:9425",
+    "item:9446",
+    "item:9449",
+    "item:9452",
+    "item:9453",
+    "item:9458",
+    "item:9465",
+    "item:9467",
+    "item:9475",
+    "item:9477",
+    "item:9478",
+    "item:9483",
+    "item:9485",
+    "item:9486",
+    "item:9492",
+    "item:9509",
+    "item:9511",
+    "item:9639",
+    "item:9651"
+  ],
+  "unsupported": [
+    "Conditional and triggered effects are searchable facts only. Apply no temporary contribution to a permanent target. No live measurements or verified interaction between run-speed bonuses.",
+    "Limited observations only. Missing items, class restrictions, variants, effects, sets, enchants and routes. No live-client validation.",
+    "Quest and vendor clues do not establish availability to the current character. Verify prerequisites in game.",
+    "Equipment stats require matching earlier observed and current build values. No inferred speed or rating conversion.",
+    "No confirmed permanent net speed or stacking values. PvP boots list the nominal aura amount and prerequisite. Their other properties and set interactions remain unresolved.",
+    "Partial phase 1 sample. Missing routes, random suffixes, unconfirmed equip limits and unsupported sets and effects remain.",
+    "Observed subset excludes unsupported variants and unmatched facts. Some effects, set thresholds, bindings and equip requirements are unknown.",
+    "Earlier source observations show the build last seen. Check current supply, faction, reputation and prerequisites in game."
+  ],
+  "weaponIntervals": 793
+}

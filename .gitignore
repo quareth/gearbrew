@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+*.log
+WTF/
+*.local.*
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.pytest_cache/
+SavedVariables/
+*.lua.bak
+*.prof
