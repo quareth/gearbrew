@@ -1,4 +1,10 @@
-# Gearbrew 1.13.3 beta
+# Gearbrew 1.14.0 beta
+
+- Click **Spell damage**, **Spell crit**, **Spell hit** or **Healing** on Overview for any role. Choose **Overview → Spell** for damage by school, spell haste, penetration and mana regeneration.
+- Filter by **Cloth**, **Leather**, **Mail** or **Plate** in Equipment and Discover. Your choice follows you between armor slots and pauses on other slots.
+- Spell crit, hit and haste sort correctly when gear grants a shared rating. If the percentage change is unknown, the item list can show its raw rating.
+
+## Also included from 1.13.3
 
 - Keep browsing gear, previewing swaps and sharing builds across routine Forever 1.60.x updates.
 - When the game build differs from the bundled data, the footer identifies the item data in use. Gearbrew checks selected pieces against the client and marks estimated changes with **~**.

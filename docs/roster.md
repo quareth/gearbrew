@@ -1,4 +1,4 @@
-# Role checks for Gearbrew 1.13.3
+# Role checks for Gearbrew 1.14.0
 
 **S1–S3, C1–C5, R1–R5, I1–I5, L3, Q1.** These are starting searches. Every role also has melee crit, run speed and hit shortcuts, with duplicates removed. Choose **Role** to change the shortcut list or return to **Automatic**. A tied or unavailable tree can be corrected manually. Switching a temporary form should leave the selected role intact.
 

@@ -108,6 +108,8 @@ function G.exportBuild(s,p,c,r,name)
     local effect=(q.effect or "")..(q.situation and "~"..q.situation or "")
     local filter=table.concat({q.stat or "",q.slot or "",effect,q.sort or "default",
         q.allGoals and "1" or "0"},",")
+    -- Preserve the five-field GB1 encoding for plans without a material.
+    if q.armorType then filter=filter..","..q.armorType end
     local body=table.concat({"GB1",s.class,(p.role or ""):gsub(" ","_"),encodeName(name),p.activity,
         table.concat(gear,","),p.primary or "",table.concat(goals,","),names(p.required),filter,
         q.sources and names(q.sources) or "*"},":")
@@ -133,8 +135,9 @@ local function readPlan(f,class)
         end
     end
     p.required=readNames(f[9])
-    local q=split(f[10],",",5)
-    if not q or #q~=5 or not q[5]:match("^[01]$") then return end
+    local q=split(f[10],",",6)
+    if not q or #q<5 or not q[5]:match("^[01]$") then return end
+    p.query.armorType=q[6]
     if q[1]~="" then p.query.stat=q[1] end
     if q[2]~="" then
         if not q[2]:match("^%d%d?$") then return end

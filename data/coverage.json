@@ -2,6 +2,12 @@
   "build": "1.60.1.71427",
   "conflicts": [],
   "contributors": {
+    "armorType": {
+      "Cloth": 742,
+      "Leather": 751,
+      "Mail": 629,
+      "Plate": 465
+    },
     "effect": {
       "absorb": 3,
       "areaDamage": 2,

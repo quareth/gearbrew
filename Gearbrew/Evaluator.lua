@@ -2,7 +2,7 @@
 -- authority for current totals, training and verified unit conversions.
 local _, G = ...
 local empty = {}
-local armor = {Cloth=1, Leather=2, Mail=3, Plate=4}
+local armor = G.armorRank
 local ceiling = {
     MAGE=1, PRIEST=1, WARLOCK=1, ROGUE=2, DRUID=2,
     HUNTER=3, SHAMAN=3, WARRIOR=4, PALADIN=4

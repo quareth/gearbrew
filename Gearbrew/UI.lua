@@ -57,7 +57,7 @@ end
 -- Fit the original list once. Keep the search field and results still as
 -- the player types. Simple choices such as a lock need no search field.
 local function fitPicker(count)
-    local search,paged=count>4,count>N
+    local search,paged=count>5,count>N
     local top=search and 79 or 50
     local foot=top+math.min(count,N)*28+9
     local height=foot+43
@@ -78,7 +78,9 @@ local function choose(title,options,fn)
     local function draw()
         local found = {}
         for _,pair in ipairs(options) do
-            if string.find(string.lower(pair[1]),query,1,true) then found[#found+1] = pair end
+            if string.find(string.lower(pair[1]),query,1,true) or pair.alias and pair.alias:find(query,1,true) then
+                found[#found+1] = pair
+            end
         end
         for i,b in ipairs(choices) do
             local pair = found[start+i-1]
@@ -114,6 +116,25 @@ local function options(list,fmt,first)
     for _,k in ipairs(list) do out[#out+1] = {fmt and fmt(k) or k,k} end
     return out
 end
+-- Both pickers show the common spell stats on the first page. Leave the
+-- canonical stat order alone for saved plans, change summaries and exports.
+local function statOptions(first)
+    local choices,seen=first and {{first}} or {},{}
+    local function add(key)
+        if seen[key] then return end
+        seen[key]=true
+        local alias=key=="spellDamage" and "spell power spell dmg" or key=="mp5" and "mp5"
+        choices[#choices+1]={label(key),key,alias=alias}
+    end
+    for _,key in ipairs({"crit","hit","speed","spellDamage","spellCrit","spellHit","healing","spellHaste","mp5","attackPower"}) do
+        add(key)
+    end
+    for _,key in ipairs(G.statKeys) do add(key) end
+    return choices
+end
+local function armorMenu(run)
+    choose("Armor type",options(G.armorTypes,nil,"All armor types"),run)
+end
 local function situationMenu(run)
     local s=G.Situations
     local list={{"Any creature or area"}}
@@ -133,7 +154,7 @@ local function selectStat(key)
     G.action("filter","stat",key)
 end
 local function chooseStat()
-    choose("Find a stat",options(G.statKeys,label,"Any stat"),selectStat)
+    choose("Find a stat",statOptions("Any stat"),selectStat)
 end
 local function selectView(name)
     if not ready() then return end
@@ -566,17 +587,9 @@ local function rowDifference(entry)
     if q.effect and item.effects and item.effects[q.effect] then return effect(q.effect) end
     if key=="speed" and r and r.groundDelta then return changes(r,key,true) end
     if key and r and r.unknown[key] then
-        local raw = stats[key] and key or key.."Rating"
-        if not stats[raw] and not item.attackTypeSpecific then
-            for rating,aliases in pairs(G.ratingAliases or {}) do
-                if stats[rating] then
-                    for _,alias in ipairs(aliases) do
-                        if alias==raw or alias==key then raw=rating break end
-                    end
-                end
-            end
-        end
-        if stats[raw] then return "Listed "..amount(raw,stats[raw]).." "..label(raw).." • net unknown" end
+        local value,group=G.listedAmount(item,key)
+        local raw=group==1 and not key:match("Rating$") and key.."Rating" or key
+        if value then return "Listed "..amount(raw,value).." "..label(raw).." • net unknown" end
     end
     return changes(r,key,true)
 end
@@ -632,6 +645,10 @@ local function itemRow(i,entry)
         if state.fit.sort=="gain" then
             local gain,estimated=G.equipmentGain(state.s,entry.result,state.fit.stat)
             metric=amount(state.fit.stat,gain,true,estimated)
+            if not gain and entry.result then
+                local value,group=G.listedAmount(item,state.fit.stat)
+                if group==1 then metric=value.." rating" end
+            end
             if gain and #metric>10 then
                 metric=amount(state.fit.stat,tonumber(string.format("%.3g",gain)),true,estimated)
             end
@@ -666,6 +683,11 @@ local function itemRow(i,entry)
     local slotHint=q.terms and not q.slot and slotName(trying or entry.slot) or nil
     local plainSearch=q.terms and not (q.stat or q.effect or q.allGoals or state.p.primary or entry.reason)
     local metric=bonus and G.Situations.describe(bonus) or plainSearch and level or compact or diff
+    if q.sort=="stat" and (q.stat or state.p.primary) then
+        local stat=q.stat or state.p.primary
+        local value,kind=G.listedAmount(item,stat)
+        if value then metric=label(stat).."  "..(kind==1 and value.." rating" or amount(stat,value)) end
+    end
     row(i,nil,metric,clue,slotHint,item,function(button)
         local function try(slot)
             if button=="RightButton" or state.p.locks[slot] then return lockChoice(slot) end
@@ -805,6 +827,7 @@ local function filterSummary(p)
     if q.terms then search=(q.terms.id and "Item ID" or "Name").." • "..search end
     if q.effect then search = search .. " • " .. effect(q.effect) end
     if q.situation then search=search.." • "..q.situation end
+    if G.activeArmor(q) then search=search.." • "..q.armorType end
     return search .. " • " .. (q.slot and slotName(q.slot) or "All slots") .. " • " .. sourceSelection(q)
 end
 local function movementInfo()
@@ -983,9 +1006,15 @@ local function discover(p,q)
     local moreY = 108+count*24
     if moreY+(active and 27 or 0)<=213 then note(238,"Filters",true) end
     control(moreY,(not q.allGoals and q.stat) and label(q.stat).." • More…" or "Find more stats…", chooseStat)
+    local armor=G.armorSlot(q.slot)
     control(261,q.slot and slotName(q.slot) or "All slots",function()
         choose("Equipment slot",options(sorted(G.slots),slotName,"All slots"),function(k) filter("slot",k) end)
-    end)
+    end,armor and "left" or nil)
+    if armor then
+        control(261,(q.armorType or "Armor").."…",function()
+            armorMenu(function(kind) filter("armorType",kind) end)
+        end,"right",q.armorType~=nil)
+    end
     control(288,q.effect and effect(q.effect) or "Find an effect…",function()
         choose("Browse effects",options(sorted(G.effects),effect,"Any effect"),function(k) filter("effect",k) end)
     end)
@@ -1106,7 +1135,7 @@ end
 local function buildGoals()
     goals=position(CreateFrame("Frame",nil,equipment),itemsX,93,309,480)
     goals.stat=button(goals,6,0,297,"",function()
-        choose("Select a stat",options(G.statKeys,label),chooseGoal)
+        choose("Select a stat",statOptions(),chooseGoal)
     end)
     goals.values=text(goals,6,33,297,21,"GameFontHighlight","CENTER")
     text(goals,6,65,297,20,"GameFontNormalSmall","CENTER"):SetText("Enter a final total or an increase like +5")
@@ -1605,10 +1634,14 @@ local function buildEquipment()
     equipment.rule=widgets.fill(equipment,itemsX,118,309,1,.37,.15,.035,.54)
     equipment.comboNote=text(equipment,itemsX+7,89,297,24,"GameFontNormalSmall")
     equipment.slot=text(equipment,itemsX+7,59,135,26,"QuestTitleFont")
+    equipment.armor=button(equipment,itemsX+89,60,89,"Armor…",function()
+        equipment.find:ClearFocus()
+        armorMenu(function(kind) G.action("fitArmor",kind) end)
+    end)
     equipment.filter=button(equipment,itemsX+145,60,164,"All stats…",function()
         if state.panel=="combinations" then return openGoals(editStat) end
         if state.panel then return G.action("panel") end
-        local choices=options(G.statKeys,label,"All stats")
+        local choices=statOptions("All stats")
         table.insert(choices,2,{"Creatures & areas…","situation"})
         choose("Filter this slot",choices,function(key)
             if key=="situation" then
@@ -1692,6 +1725,19 @@ local function drawEquipment()
     local worn=(r and r.equipment or state.s.equipped)[slot]
     local editing,combining,wishing=state.panel=="goals",state.panel=="combinations",state.panel=="wishlist"
     local title=slotName(slot)
+    local armor=not state.panel and G.armorSlot(slot)
+    if equipment.hasArmor~=armor then
+        equipment.hasArmor=armor
+        equipment.slot:SetWidth(armor and 80 or 135)
+        equipment.slot:SetFontObject(armor and Fancy14Font or QuestTitleFont or GameFontHighlight)
+        position(equipment.filter,itemsX+(armor and 181 or 145),60,armor and 128 or 164,24)
+        equipment.armor:SetShown(armor)
+    end
+    if armor then
+        equipment.armor.primary=q.armorType~=nil
+        enabled(equipment.armor,true)
+        caption(equipment.armor,(q.armorType or "Armor").."…")
+    end
     equipment.slot:SetText(state.panel=="builds" and "My builds" or editing and "Stat goals" or combining and "Combinations" or wishing and "Wishlist" or title)
     goals:SetShown(editing)
     if state.panel then equipment.find:ClearFocus() end
@@ -1738,8 +1784,10 @@ local function drawEquipment()
         local searching=state.hasNext
         setRow(w,searching and "Checking this slot…" or "No matches for "..title,nil,
             searching and "Looking for more items…" or q.terms and "Click to clear the search." or
+                G.activeArmor(q) and "Click to show all armor types." or
                 (q.stat or q.situation) and "Click to clear the filter." or "Choose another slot or try /gc with an item ID.",
-            nil,nil,not searching and (q.terms and send("fitName","") or (q.stat or q.situation) and send("fitStat")) or nil)
+            nil,nil,not searching and (q.terms and send("fitName","") or G.activeArmor(q) and send("fitArmor")
+                or (q.stat or q.situation) and send("fitStat")) or nil)
     end
     enabled(prev,state.hasPrev)
     enabled(nextPage,state.hasNext)
@@ -1778,7 +1826,7 @@ local function paint()
     if view=="Items" then
         for i,entry in ipairs(state.rows) do if i<=N then itemRow(i,entry) end end
         local q = state.p.query
-        local filtered = q.stat or q.slot or q.effect or q.situation or q.allGoals or q.ownedOnly or q.sources
+        local filtered = q.stat or q.slot or G.activeArmor(q) or q.effect or q.situation or q.allGoals or q.ownedOnly or q.sources
         local searching = q.terms or filtered
         if #state.rows==0 then
             if state.hasNext then
@@ -1807,7 +1855,9 @@ local function paint()
                 row(1,"Find gear by stat or slot",nil,"Choose a shortcut or browse effects. No targets required.")
             else
                 row(1,"No matching items in this search",nil,filterSummary(state.p))
-                if q.ownedOnly then
+                if G.activeArmor(q) then
+                    offerSearch("Show all armor types",send("filter","armorType"))
+                elseif q.ownedOnly then
                     row(2,"Only confirmed items count",nil,"Visit the bank for current ownership or choose Show all.")
                 elseif state.c.partial or state.c.count==0 then
                     row(2,"Coverage is incomplete",nil,"Try Check bags, paste an item link after /gc, or change the filters.")
@@ -2103,7 +2153,7 @@ function UI.render(st,background,readings)
     end
     details = {}
     if state.message and state.message~="" then details[#details+1]=state.message end
-    local qActive = q.terms or q.stat or q.slot or q.effect or q.situation or q.allGoals
+    local qActive = q.terms or q.stat or q.slot or G.activeArmor(q) or q.effect or q.situation or q.allGoals
     if view=="Items" and not qActive and not q.sources and not q.ownedOnly then details[#details+1]="Choose a stat, effect or slot to begin." end
     if q.stat=="speed" or q.effect=="permanentSpeed" or p.goals.speed then
         local title,why = movementInfo()

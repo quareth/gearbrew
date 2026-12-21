@@ -436,7 +436,6 @@ function Client.portrait(target)
     return painted
 end
 
-local armorTypes = {"Cloth", "Leather", "Mail", "Plate"}
 -- Camelot PaperDollFrameStats maps these subclass IDs to the skill lines above.
 local weaponSkills = {
     [0]="Axes", [1]="Two-Handed Axes", [2]="Bows", [3]="Guns",
@@ -583,7 +582,7 @@ local function itemRecord(input, slot, catalog, where, copy, preferLive)
     if not record.sources or #record.sources == 0 then
         record.sources = catalog and catalog.sourcesById and catalog.sourcesById[id] or {}
     end
-    if class == 4 and target ~= 15 then record.armorType = armorTypes[sub] or record.armorType end
+    if class == 4 and G.armorSlot(target) then record.armorType = G.armorTypes[sub] or record.armorType end
     record.twoHand, record.eitherHand = kind == "2HWEAPON", kind == "WEAPON"
     record.requiresDualWield, record.shield = kind == "WEAPONOFFHAND", kind == "SHIELD"
     record.requiresWeapon = class == 2

@@ -12,7 +12,7 @@ local groups = {
     Melee={"mainRange","mainSpeed","offRange","offSpeed","attackPower","hit","offHandHit","crit",
         "haste","expertise","offHandExpertise"},
     Ranged={"rangedRange","rangedInterval","rangedPower","rangedHit","rangedCrit","rangedHaste","rangedExpertise"},
-    Spell={"spellDamage","healing","spellHit","spellCrit","spellHaste","arcaneDamage","fireDamage",
+    Spell={"spellDamage","healing","spellHit","spellCrit","spellHaste","mp5","arcaneDamage","fireDamage",
         "frostDamage","holyDamage","natureDamage","shadowDamage","spellPenetration"},
     Defense={"health","armor","defense","dodge","parry","block","blockValue","stamina","agility"},
     Recovery={"health","mana","hp5","mp5","spirit","intellect","stamina","speed"},
@@ -38,19 +38,18 @@ local short = {
 local weaponSlot = {mainRange=16,mainSpeed=16,offRange=17,offSpeed=17,rangedRange=18,rangedInterval=18}
 local panel,category,changes,more,heading
 local rows,group,page = {},"Overview",1
-local limit = 12
+local maxRows = 16
 
+local melee={"attackPower","crit","hit","spellDamage","spellCrit","spellHit","healing"}
+local ranged={"rangedPower","rangedCrit","rangedHit","spellDamage","spellCrit","spellHit","healing"}
+local caster={"spellDamage","spellCrit","spellHit","healing","spellHaste","mp5","spellPenetration"}
 local function overview(s,spec)
-    local power,crit,hit = "attackPower","crit","hit"
-    if s.class=="HUNTER" then power,crit,hit = "rangedPower","rangedCrit","rangedHit"
-    elseif spec=="Holy" or spec=="Restoration" or spec=="Discipline" then
-        power,crit,hit = "healing","spellCrit","mp5"
-    elseif s.class=="MAGE" or s.class=="WARLOCK" or s.class=="PRIEST" or spec=="Balance"
-        or spec=="Elemental" then
-        power,crit,hit = "spellDamage","spellCrit","spellHit"
-    end
-    return {"health",s.stats.resource and "resource" or "mana","strength","agility","stamina","intellect",
-        "spirit","armor",power,crit,hit,"speed"}
+    local list={"health",s.stats.resource and "resource" or "mana","strength","agility","stamina","intellect",
+        "spirit","armor"}
+    local stats=G.casterRole(s.class,spec) and caster or s.class=="HUNTER" and ranged or melee
+    for _,key in ipairs(stats) do list[#list+1]=key end
+    list[#list+1]="speed"
+    return list
 end
 
 -- The sheet and its goal editor share display estimates. Goal checks
@@ -245,12 +244,12 @@ local function build(parent,enter,pick,redraw)
     W.fill(panel,6,371,260,1,.38,.16,.03,.62)
     W.fill(panel,6,343,260,28,.32,.13,.04,.13)
     W.ink(panel,8,342,256,29,"QuestTitleFont","CENTER"):SetText("Resistances")
-    for i=1,limit+#resist do
-        local y=i<=limit and 52+(i-1)*22 or 374+(i-limit-1)*22
+    for i=1,maxRows+#resist do
+        local y=i<=maxRows and 52+(i-1)*22 or 374+(i-maxRows-1)*22
         local w=W.place(CreateFrame("Button",nil,panel),0,y,272,22)
-        if i%2==1 then W.fill(w,0,0,272,22,.31,.16,.06,.065) end
+        if i%2==1 then w.stripe=W.fill(w,0,0,272,22,.31,.16,.06,.065) end
         w.accent=W.fill(w,1,2,3,18,.54,.10,.03,.96)
-        local school=resist[i-limit]
+        local school=resist[i-maxRows]
         if school then
             W.icon(w,7,4,14)
             w.icon:SetTexture("Interface\\Icons\\"..schoolIcons[school])
@@ -294,6 +293,23 @@ function Character.show(parent,st,enter,pick,redraw,editGoal)
     if not panel then build(parent,enter,pick,redraw) end
     panel.editGoal=st.panel=="goals" and editGoal or nil
     local list=groups[group] or (group=="Changes" and changed(st) or overview(st.s,st.p.role or st.s.spec))
+    -- Use the divider space for four more clickable rows on Overview.
+    -- Only reposition the existing widgets when crossing between layouts.
+    local limit=group=="Overview" and maxRows or group=="Spell" and #groups.Spell or 12
+    if panel.limit~=limit then
+        panel.limit=limit
+        local h=limit==maxRows and 18 or 22
+        for i=1,maxRows do
+            local w=rows[i]
+            W.place(w,0,52+(i-1)*h,272,h)
+            if w.stripe then w.stripe:SetSize(272,h) end
+            w.accent:SetSize(3,h-4)
+            w.label:SetSize(99,h)
+            w.before:SetSize(54,h)
+            w.after:SetSize(58,h)
+            w.diff:SetSize(46,h)
+        end
+    end
     local pages=math.max(1,math.ceil(#list/limit))
     if page>pages then page=1 end
     W.caption(category,(group=="Changes" and "More stats" or group).."…")
@@ -301,13 +317,13 @@ function Character.show(parent,st,enter,pick,redraw,editGoal)
     heading:SetText(group:lower():find("ratings") and "Rating" or "Stat")
     panel.none:SetShown(#list==0)
     more:SetShown(pages>1)
-    panel.divider:SetShown(pages==1)
+    panel.divider:SetShown(pages==1 and limit==12)
     if pages>1 then W.caption(more,"More changes  "..page.."/"..pages) end
-    for i=1,limit do
-        local entry=list[(page-1)*limit+i]
+    for i=1,maxRows do
+        local entry=i<=limit and list[(page-1)*limit+i] or nil
         populate(rows[i],st,entry)
     end
-    for i,k in ipairs(resist) do populate(rows[limit+i],st,k) end
+    for i,k in ipairs(resist) do populate(rows[maxRows+i],st,k) end
     panel:Show()
 end
 

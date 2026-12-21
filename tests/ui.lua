@@ -987,6 +987,93 @@ press("Equipment")
 gearSlot(1):press()
 assert(G.state.fit.slot==1 and not G.state.fit.stat and G.state.p.query.stat=="crit")
 assert(has("Raid boss").parent==candidate(501))
+-- U1–U5, R1, I1, V01, V09, V13–16, V28. A melee character can click
+-- caster stats immediately and narrow them without changing the preview.
+do
+    local stats,query,props=s.stats,G.state.p.query,hat.stats
+    s.stats=G.copy(stats)
+    s.stats.spellCrit,s.stats.spellHit,s.stats.healing=9,5,45
+    s.conversions={spellCritRating={stat="spellCrit",perPoint=1/14},spellHitRating={stat="spellHit",perPoint=.1}}
+    hat.stats={spellDamage=15,healing=22,critRating=14,spellHitRating=10}
+    local keys={"spellDamage","spellCrit","spellHit","healing"}
+    -- Each role uses the same mounted sheet, including the two Feral roles.
+    local checked=0
+    for class,roles in pairs(G.roles) do
+        for _,role in ipairs(roles) do
+            G.Character.show(nil,{s={class=class,stats=s.stats},p=G.blank(role),fit={}})
+            for _,k in ipairs(keys) do assert(statRow(k).lines) end
+            if class=="HUNTER" then assert(statRow("rangedCrit").lines) end
+            if class=="MAGE" or role=="Holy" then
+                assert(statRow("spellHaste").lines and statRow("mp5").lines and statRow("spellPenetration").lines)
+            end
+            checked=checked+1
+        end
+    end
+    assert(checked==28)
+    for _,k in ipairs(keys) do catalog.index.stat[k]={"hat"} end
+    catalog.index.armorType={Cloth={"hat","boots"}}
+    G.action("refresh")
+    local last=statRow("hit")
+    for _,k in ipairs(keys) do
+        local w=statRow(k)
+        assert(w.y<=last.y-last.h and w.label.h==w.h)
+        w:press()
+        assert(w.accent:visible() and G.state.fit.stat==k and #G.state.rows==1)
+        assert(G.state.fit.sort=="gain" and G.state.rows[1].item==hat)
+        last=w
+    end
+    assert(statRow("speed").y<=last.y-last.h and statRow("speed").y-statRow("speed").h>=-342)
+    statRow("spellCrit"):press()
+    assert(candidate(501).note.txt=="+1 pp")
+    press("Armor…")
+    press("Plate")
+    assert(G.state.fit.armorType=="Plate" and #G.state.rows==0)
+    has("Click to show all armor types.").parent:press()
+    assert(not G.state.fit.armorType and G.state.fit.stat=="spellCrit")
+    press("Armor…")
+    assert(find("Button","Cloth",true)):press()
+    assert(G.state.fit.armorType=="Cloth" and #G.state.rows==1)
+    candidate(501):press()
+    assert(statRow("spellDamage").after.txt=="35" and statRow("healing").after.txt=="67")
+    assert(statRow("spellCrit").after.txt=="10%" and statRow("spellHit").diff.txt=="+1")
+    press("Undo")
+    s.conversions=nil
+    press("Refresh")
+    assert(candidate(501).note.txt=="14 rating")
+    statRow("spellCrit"):press()
+    gearSlot(11):press()
+    assert(not find("Button","Cloth…") and candidate(2) and not G.activeArmor(G.state.fit))
+    gearSlot(8):press()
+    assert(find("Button","Cloth…") and candidate(1))
+    gearSlot(1):press()
+    press("Discover")
+    press("Reset filters")
+    press("Armor…")
+    press("Leather")
+    assert(G.state.p.query.armorType=="Leather" and #G.state.rows==0)
+    press("Show all armor types")
+    press("Armor…")
+    assert(find("Button","Cloth",true)):press()
+    assert(#G.state.rows==2 and not G.state.p.query.stat)
+    press("Find more stats")
+    local picker=has("Find a stat").parent.parent
+    assert(picker.more.enabled and find("Button","Spell damage",true))
+    picker.find:SetText("spell power")
+    assert(picker.count.txt=="1–1 of 1")
+    press("Spell damage")
+    assert(#G.state.rows==1 and G.state.p.query.armorType=="Cloth" and G.state.p.query.stat=="spellDamage")
+    press("Reset filters")
+    assert(not G.state.p.query.armorType and not G.state.p.query.stat)
+    G.state.p.query=query
+    press("Equipment")
+    assert(G.state.fit.armorType=="Cloth" and not G.state.fit.stat)
+    press("Cloth…")
+    press("All armor types")
+    s.stats,hat.stats=stats,props
+    for _,k in ipairs(keys) do catalog.index.stat[k]=nil end
+    catalog.index.armorType=nil
+    G.action("refresh")
+end
 -- I1–I4, V13–V14, V27–V30. Keep the parchment search field focused
 -- across debounced results, and show fresh vs historical locations.
 do
@@ -1136,7 +1223,7 @@ press("Overview")
 press("Overview…")
 press("Spell")
 assert(statRow("spellDamage").after.txt=="20" and statRow("holyResistance").after.txt=="5")
-assert(statRow("spellPenetration").after.txt=="15")
+assert(statRow("spellPenetration").after.txt=="15" and statRow("mp5"):visible())
 press("Spell…")
 press("Overview")
 press("Restore Feet")

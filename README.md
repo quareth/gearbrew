@@ -8,15 +8,15 @@ Try on gear you don’t own, compare stats and find where items drop in **World 
 
 ![A Paladin previews Eye of Rend in Equipment. Melee crit rises from 13.8% to 15.3% and hit from 7% to 7.5%.](docs/screenshots/equipment.webp)
 
-**Equipment** · [Discover](docs/screenshots/discover.webp) · [Builds](docs/screenshots/builds.webp)
+**Equipment** · [Spell gear](docs/screenshots/caster.webp) · [Discover](docs/screenshots/discover.webp) · [Builds](docs/screenshots/builds.webp)
 
 *Offline previews use a sample Paladin and stand-in artwork. In game, WoW supplies the item icons, portraits and fonts.*
 
 ## Install
 
-**1.13.3 beta** supports all nine classes at level 60 on WoW Forever 1.60.x. No other addons are required.
+**1.14.0 beta** supports all nine classes at level 60 on WoW Forever 1.60.x. No other addons are required.
 
-1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.13.3.zip`, extract it directly.
+1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.14.0.zip`, extract it directly.
 2. Copy just **Gearbrew** and **Gearbrew_Catalog** into your Forever installation’s `Interface/AddOns/` folder. Replace both folders when updating.
 3. Enable both addons at character selection. Outside combat, click the minimap flask or type `/gc`.
 
@@ -26,7 +26,9 @@ Try on gear you don’t own, compare stats and find where items drop in **World 
 2. Click a helmet. Compare **Equipped** with **Preview**. On the Paladin above, Eye of Rend adds 1.5 percentage points of melee crit and 0.5 points of hit.
 3. Choose **Undo** or **Save build**. Open **Builds** to reload the outfit or [share it](docs/player.md#share-a-build) with another player of your class.
 
-**Just looking for a drop?** Open **Discover → Melee crit** to see matching gear across every slot. On a Paladin, search `eye rend` to see **Upper Blackrock Spire · Rend** under Eye of Rend. Click the star to add it to your [wishlist](docs/player.md#save-items-to-your-wishlist).
+**Looking for caster gear?** Choose **Head → Armor → Cloth**, then click **Spell damage** on the sheet. Try **Spell crit**, **Spell hit** or **Healing** the same way. Switch slots to keep both filters.
+
+**Just looking for a drop?** Open **Discover → Find more stats → Melee crit** to see matching gear across every slot. On a Paladin, search `eye rend` to see **Upper Blackrock Spire · Rend** under Eye of Rend. Click the star to add it to your [wishlist](docs/player.md#save-items-to-your-wishlist).
 
 **Planning a run?** Click **Beasts** or **Snow** to [find situational gear](docs/player.md#find-situational-gear). Try a [class preset](docs/player.md#try-a-preset) as a starting point and swap individual pieces.
 

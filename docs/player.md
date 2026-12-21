@@ -2,7 +2,7 @@
 
 ## Install or update
 
-Exit the game. Extract the [GitHub ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip) and open `gearbrew-main`, or extract the packaged `Gearbrew-1.13.3.zip`. Copy only `Gearbrew` and `Gearbrew_Catalog` into the Forever installation's `Interface/AddOns` directory. Check that each folder directly contains its matching `.toc` file. Enable both addons on the character screen. For updates, replace the two addon folders together. Keep your per-character settings.
+Exit the game. Extract the [GitHub ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip) and open `gearbrew-main`, or extract the packaged `Gearbrew-1.14.0.zip`. Copy only `Gearbrew` and `Gearbrew_Catalog` into the Forever installation's `Interface/AddOns` directory. Check that each folder directly contains its matching `.toc` file. Enable both addons on the character screen. For updates, replace the two addon folders together. Keep your per-character settings.
 
 Gearbrew targets level 60 on WoW Forever 1.60.x. After a routine update, open **/gc** as usual. If WoW marks Gearbrew out of date, the character selection screen may offer **Load out of date AddOns**. This option affects other enabled addons too.
 
@@ -46,6 +46,12 @@ Builds from before 1.7.0 apply their chosen swaps to your current gear. Load and
 
 ### Search and sort equipment
 
+**Looking for caster gear?** Click **Spell damage**, **Spell crit**, **Spell hit** or **Healing** on **Overview** for any role. Choose **Overview → Spell** for damage by school, spell haste, spell penetration and mana per 5 seconds. You can also search the stat picker for `spell power`, `spell dmg` or `mp5`.
+
+**To narrow the armor type**, choose **Armor → Cloth**, **Leather**, **Mail** or **Plate**. Try **Head → Cloth** with **Spell damage**, then switch to **Hands**. Both filters stay active. The armor choice applies to head, shoulders, chest, wrists, hands, waist, legs and feet. It pauses for other slots, including rings and cloaks. Click the selected type and choose **All armor types** to clear it.
+
+In **Discover**, leave **All slots** selected and choose **Armor** to browse every eligible piece of that type. Combine this with **Find more stats**, a name or a source. Your class and training still apply. Equipment and Discover keep separate filters.
+
 **Unsure which slot to choose?** Open **Discover** and type a few words from the English name in the top left. On a character that can wear leather, try `eye rend` or `12587`. The row shows the slot and source. **Clear filters, keep search** removes other restrictions if the list is empty. A missed name can also offer a shorter search. For example, try `deathbone` to find Deathbone Chestplate on a Paladin.
 
 You can turn pages using the mouse wheel or **Previous** and **Next**. A greyed-out **Undo** means you have no earlier changes in this session. **Start blank**, applying a search idea and trying a preset can each be undone. Undoing a creature preset also restores the previous slot and stat view.
@@ -56,7 +62,7 @@ The menu next to search shows the current order.
 
 - **Item level** puts higher-level gear first, with rarity breaking ties. A level 58 character can wear Eye of Rend, which has item level 63. The `~` on a raid level flags a reported adjustment that still needs checking.
 - Clicking a stat on the sheet activates **Stat gain**. The number beside each item is the whole preview's change from equipped gear with that swap. **pp** means percentage points. Estimates carry `~`. Unknown changes appear after known ones, including losses. Trying a piece keeps the page steady. Click the stat again to clear it.
-- **Listed amount** groups printed amounts and raw ratings separately. **Rarity**, **Name** (English order), **Source** and **Owned first** are also available. A direct lookup such as `/gc 12587` puts its result first.
+- **Listed amount** groups printed amounts and raw ratings separately. If Gearbrew can’t verify a conversion, **14 rating** is the amount on the item. The net percentage change remains unknown. **Rarity**, **Name** (English order), **Source** and **Owned first** are also available. A direct lookup such as `/gc 12587` puts its result first.
 
 ### Save items to your wishlist
 
@@ -88,7 +94,7 @@ Open Gearbrew while visiting your character bank to refresh its records. A toolt
 - Use **Undo** to restore your previous plan. To keep the import, choose **Save build** and enter an unused name. Import never overwrites a saved build.
 - The code includes the build name, class, role, activity, items, supported enchants, locks, goals, required effects and search filters. It omits inventory records, personal identifiers, totals and settings. Your **Owned only** preference stays local. Typed item searches are excluded from saved builds and share codes. Use a name you are happy to share.
 - A locked slot that would change, a damaged code or unusable gear stops the entire import. Check the message, correct the conflict and retry. The client may need to load unfamiliar items. If an item or its exact variant cannot be verified, Gearbrew leaves your current preview intact.
-- Both players need Gearbrew 1.3.0 or a compatible version and its catalog. Export supports the catalog’s permanent enchants and simple random properties the game can verify. Unrecognized enchants and more complex item variants block export. Only share the code. Your SavedVariables file contains other personal data.
+- Codes with a Discover armor type require Gearbrew 1.14.0 or later. Older codes still work. To share with someone using an earlier version, clear the Discover armor type before exporting. Both players need a compatible catalog. Export supports the catalog’s permanent enchants and simple random properties the game can verify. Unrecognized enchants and more complex item variants block export. Only share the code. Your SavedVariables file contains other personal data.
 
 ### Try a preset
 
@@ -131,7 +137,7 @@ A **~** marks an estimate. Gearbrew uses readable item stats and available attri
 ## Find a crit item
 
 1. Type `/gearbrew` or `/gc` outside combat.
-2. Choose **Melee crit** in **Discover**. For a caster or hunter, **Find more stats** also includes spell and ranged crit.
+2. In **Discover**, choose **Melee crit**, **Spell crit** or **Ranged crit**. If your stat isn’t a shortcut, open **Find more stats**.
 3. Read the source under a promising item. For example, a Paladin can look for leather gloves with the Leatherworking clue. Hover to see the listed stats and details. Click to preview. Nothing is equipped.
 
 **Eye of Rend** is a leather helm. A level-60 Paladin can type `/gc 12587` to open Head with that piece first, or choose **Head → Melee crit**. Look for **Upper Blackrock Spire · Rend**. A Mage cannot wear leather. If the client has yet to load the name, allow it to finish or click **Refresh**.
@@ -186,6 +192,10 @@ Close with Escape, the close button or the same command. If the window is off sc
 Report problems through the [Gearbrew issue tracker](https://github.com/quareth/gearbrew/issues/new/choose). Include the addon version, game build, class, selected role, relevant item IDs, filters, expected result and observed behavior. Omit character names, accounts and personal saved files.
 
 See the [credits](credits.md) for data sources, changes and license notices.
+
+## Changes in 1.14.0
+
+Every role can check spell damage, spell crit, spell hit and healing from Overview. Equipment and Discover now filter by armor type. Spell crit searches include applicable shared crit ratings.
 
 ## Changes in 1.13.3
 

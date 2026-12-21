@@ -69,6 +69,21 @@ assert(r.totals.stamina==200+11+13+3+20-8-6 and r.equipment[12]==ring)
 assert(not r.equipment[2] and not r.equipment[17] and receiver.equipped[17]==shield)
 assert(not G.evaluate(receiver,plan,c,{[12]=ring.key}))
 assert(G.exportBuild(receiver,plan,c,r,label)==code)
+-- Existing GB1 codes keep their old shape. An explicit Discover armor
+-- selection survives both an outfit save and a round trip to a second player.
+do
+    assert(not plan.query.armorType)
+    local filtered=G.copy(plan)
+    filtered.query.slot,filtered.query.armorType,filtered.query.stat=1,"Leather","spellCrit"
+    local saved=assert(G.readPlan(filtered,"DRUID"))
+    assert(saved.query.armorType=="Leather")
+    local share=assert(G.exportBuild(receiver,saved,c,r,label))
+    local imported=assert(G.importBuild(receiver,G.blank(),c,share))
+    assert(imported.query.armorType=="Leather" and imported.query.stat=="spellCrit")
+    assert(imported.query.sources.Quest and imported.query.slot==1)
+    filtered.query.armorType="Any"
+    assert(not G.readPlan(filtered,"DRUID"))
+end
 assert(not next(receiver.owned))
 assert(G.readPlan(plan,"DRUID").preview[2]==G.emptySlot)
 local worn=G.copy(hat)
@@ -119,6 +134,8 @@ reject(change("mp5=M","bogus=M"))
 reject(change("Craft","Town"))
 reject(change("absorb,sprint","absorb,nothing"))
 reject(change("quality","unknown"))
+reject(change("quality,1","quality,1,Silk"))
+reject(change("quality,1","quality,1,Cloth,Plate"))
 reject(change("L101%.1483","L0.1483"))
 reject(change("L101%.1483","L0,0"))
 -- The controller commits once, keeps saved plans intact, and restores the

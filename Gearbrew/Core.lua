@@ -17,6 +17,18 @@ G.emptySlot = "empty"
 G.slots = {"Head", "Neck", "Shoulders", "Shirt", "Chest", "Waist", "Legs", "Feet",
     "Wrists", "Hands", "Ring 1", "Ring 2", "Trinket 1", "Trinket 2", "Back",
     "Main hand", "Off hand", "Ranged", "Tabard"}
+-- WoW armor subclass IDs 1–4. A cloak may report Cloth in the API, but
+-- it has no armor proficiency requirement. Remember a filter across slots.
+G.armorTypes = {"Cloth","Leather","Mail","Plate"}
+G.armorRank = {}
+for rank, name in ipairs(G.armorTypes) do G.armorRank[name]=rank end
+local armorSlots = {[1]=true,[3]=true,[5]=true,[6]=true,[7]=true,[8]=true,[9]=true,[10]=true}
+function G.armorSlot(slot)
+    return slot==nil or armorSlots[slot]==true
+end
+function G.activeArmor(q)
+    if q.armorType and G.armorSlot(q.slot) then return q.armorType end
+end
 G.activities = {"General", "Raid", "Dungeon", "Solo", "Battlegrounds"}
 G.sources = {"Dungeon", "Raid", "Quest", "Craft", "Vendor", "Reputation", "PvP", "World", "Trade"}
 G.effects = {

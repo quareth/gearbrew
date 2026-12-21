@@ -86,6 +86,11 @@ class SearchIndexTests(unittest.TestCase):
                 assert(fast==regular,fast.." vs "..regular)
             end
             same()
+            p.query.armorType="Cloth"
+            same()
+            p.query.armorType="Plate"
+            same()
+            p.query.armorType=nil
             p.locks[2] = true
             same()
             p.query.sources={Quest=true}
@@ -119,6 +124,22 @@ class SearchIndexTests(unittest.TestCase):
             assert(actual:find("rating34"))
             local result = G.evaluate(s,p,c,{[5]="rating34"})
             assert(result.unknown.hit and not result.delta.hit)
+        """)
+
+    def test_spell_crit_orders_printed_ratings_across_pages(self):
+        items = {}
+        for i in range(1, 86):
+            key = f"item{i:03}"
+            stat = "critRating" if i % 2 else "spellCritRating"
+            items[key] = dict(key=key, slot=1, armorType="Cloth", stats={stat: i}, sources=[])
+        items["physical"] = dict(key="physical", slot=1, armorType="Cloth",
+                                 stats={"critRating": 99}, attackTypeSpecific=True, sources=[])
+        expected = ",".join(f"item{i:03}" for i in range(85, 0, -1))
+        self.check(items, """
+            for _,key in ipairs({"spellCrit", "spellCritRating"}) do
+                p.query={armorType="Cloth",stat=key,sort="stat"}
+                assert(read(7,11)==""" + lua(expected) + """, key)
+            end
         """)
 
     def test_aliases_and_weapon_enchants(self):

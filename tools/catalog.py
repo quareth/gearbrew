@@ -102,11 +102,14 @@ def indexes(items, sets):
                 "critRating": ("rangedCrit", "spellCrit"),
                 "hasteRating": ("rangedHaste", "spellHaste"),
                 "expertiseRating": ("offHandExpertise", "rangedExpertise")}
-    idx = {k: defaultdict(list) for k in ("stat", "slot", "condition", "effect", "source", "class", "situation")}
+    idx = {k: defaultdict(list) for k in ("stat", "slot", "armorType", "condition", "effect", "source", "class", "situation")}
     complex_stats = set()
     for key, item in items.items():
         slot = item["slot"]
         idx["slot"][slot].append(key)
+        if "armorType" in item:
+            require(item["armorType"] in ("Cloth", "Leather", "Mail", "Plate"), "invalid armor type")
+            idx["armorType"][item["armorType"]].append(key)
         for context in item.get("situations", {}):
             idx["situation"][context].append(key)
         if slot in (11, 13) or item.get("eitherHand") or (
@@ -371,7 +374,7 @@ def compile_catalog(inputs, *, build=BUILD):
                          and not (items[keys[0]].get("variant") or items[keys[0]].get("enchant"))},
                    sourcesById=dict(observations))
     report["contributors"] = {kind: {k: len(rows) for k, rows in catalog["index"][kind].items()}
-                              for kind in ("stat", "source", "effect", "situation")}
+                              for kind in ("stat", "source", "effect", "situation", "armorType")}
     return catalog, report
 
 

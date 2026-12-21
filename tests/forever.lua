@@ -39,6 +39,44 @@ for _,stat in ipairs({"crit","hit","spellCrit","rangedHit"}) do
     assert(found[12587] and found[12587].route.npcID==10429)
 end
 assert(not browse("MAGE",{slot=1,stat="crit"})[12587])
+-- U1–U5, C2, I1, V01, V13–16. Compare every page with the actual catalog
+-- independent of the posting list. A typed armor search excludes cloaks,
+-- jewelry, enchants and items the class cannot equip.
+do
+    local function verify(class,kind,stat,slot)
+        local query={armorType=kind,slot=slot,stat=stat}
+        local rows=browse(class,query,slot~=nil)
+        local count=0
+        local p=G.blank()
+        p.query=query
+        for _,piece in pairs(c.items) do
+            if piece.armorType==kind and G.matches(s,p,c,piece) then
+                assert(rows[piece.id],kind.." missing "..piece.key)
+                count=count+1
+            end
+        end
+        for _,row in pairs(rows) do
+            assert(row.item.armorType==kind and G.armorSlot(row.item.slot))
+            if slot then assert(row.item.slot==slot) end
+        end
+        return count
+    end
+    for _,kind in ipairs(G.armorTypes) do
+        assert(verify("PALADIN",kind)>0)
+        assert(verify("PALADIN",kind,"spellDamage")>0)
+        assert(verify("PALADIN",kind,"spellCrit",1)>0)
+    end
+    assert(verify("MAGE","Plate")==0)
+    assert(verify("MAGE","Cloth","spellDamage",1)>0)
+    local q={armorType="Leather",slot=1,stat="spellCrit",terms=G.nameTerms("eye rend"),sources={Dungeon=true}}
+    assert(browse("PALADIN",q,true)[12587])
+    q.slot=nil
+    assert(browse("PALADIN",q)[12587])
+    q.armorType="Mail"
+    assert(not next(browse("PALADIN",q)))
+    q.slot=1
+    assert(not next(browse("PALADIN",q,true)))
+end
 local raids=browse("PALADIN",{sources={Raid=true}})
 assert(not raids[12587] and raids[278555].source:find("Chillhowl") and raids[17067].source:find("Onyxia"))
 assert(raids[278203].source:find("Bandalar") and raids[280925].item.unverifiedSet==2106)

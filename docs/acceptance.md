@@ -1,6 +1,6 @@
 # Gearbrew v1 acceptance evidence
 
-**Version 1.13.3 · Offline evidence.** The [catalog](../data/coverage.json) contains 4,434 pieces, 27 enchant choices and seven thresholds for four sets. The acquisition index covers 3,674 IDs including non-equipment. Coverage is partial. The maintainer reported a successful in-game test of the beta. The build, character and individual [acceptance scenarios](../Gearbrew-v1.md#10-acceptance-scenarios) were not recorded. The automated results below cover offline checks. Verifying permanent movement goals requires a clean baseline. The sheet can display live ground speed independently. Multiple movement bonuses have no verified stacking rule. The speed arithmetic below uses synthetic inputs.
+**Version 1.14.0 · Offline evidence.** The [catalog](../data/coverage.json) contains 4,434 pieces, 27 enchant choices and seven thresholds for four sets. The acquisition index covers 3,674 IDs including non-equipment. Coverage is partial. The maintainer reported a successful in-game test of an earlier beta. The 1.14.0 changes have only been tested offline. The build, character and individual [acceptance scenarios](../Gearbrew-v1.md#10-acceptance-scenarios) were not recorded. The automated results below cover offline checks. Verifying permanent movement goals requires a clean baseline. The sheet can display live ground speed independently. Multiple movement bonuses have no verified stacking rule. The speed arithmetic below uses synthetic inputs.
 
 ## Reproduce the local checks
 
@@ -9,7 +9,7 @@ Run from the repository root. These results used Python 3.12.14 and Lupa 2.8 wit
 | Command | Observed result |
 | --- | --- |
 | `python3 tools/test.py` | Sixteen suites passed in fresh VMs. Evaluator, search, roster, browsing, Forever, outfits, effects, situations and mobility cover fixtures and release data. Bootstrap, client, intent, session, sharing, wishlist and UI mock game facilities. |
-| `python3 -m unittest discover -s tests` | 63 tests passed, including repair-only vendors, simulated CurseForge requests, maintenance, package reproducibility, listing and license files, catalog generation, import rules, source checks, optimized ordering and ID comparisons on all pages. |
+| `python3 -m unittest discover -s tests` | 64 tests passed, including repair-only vendors, simulated CurseForge requests, maintenance, package reproducibility, listing and license files, catalog generation, import rules, source checks, optimized ordering and ID comparisons on all pages. |
 | `python3 tools/check.py --package` | Both TOCs and Lua 5.1 syntax passed. The ZIP matched the tested files. All sixteen Lua suites passed again after extraction into an empty directory. |
 | [Pinned import checks](evidence.md#reproduce-and-review) | All five importers reproduced the normalized inputs byte for byte using checksum-verified external caches. |
 
@@ -39,6 +39,12 @@ Each row maps assertions to related scenarios. Coverage extends only to the stat
 | V29–V32 | C2, I1–I2, P2, D1–D8, L4 | Catalog tests check units, overlapping rates and conflicts. Search compares all pages against expected IDs, includes cloth for both classes and plate only for the Paladin, retains zero gains and reaches all 220 fixture items despite five suggestions. An independent sorted list of 5,000 items matched all 417 pages. |
 | V09, V32–V34, V39 | R1–R4, R6–R8, I8, A2–A5, P1–P2 | The real adapter and UI with mocked APIs show 95% at rest, ~103% after a swap, 105% and ~113% after a speed event, and 105% after Undo. A separate Goals case estimates 116% from 108% and keeps the +10 target at 118%. Catalog tests replace a 4-point enchant with 8, remove bonuses, cross the Postmaster threshold, retain a stronger source, and exclude sprints and mounts. Missing and restricted inputs remain unavailable. |
 | V33–V36, V39 | G4, R2–R8, I6–I9 | At 100% a 110% goal stays fixed. A 104% preview leaves six points. In a separate case, boots give 106% and reduce hit from 8% to 7%. A hit-only ring restores 8%, still four speed points short. Locking the available finger removes the pair. A second test pairs real item 13505 with a synthetic hit ring, keeps verified net speed unknown and respects the ring lock. Tests distinguish a known gap, unknown value and limited search. |
+
+## Caster stats and armor filters in 1.14.0
+
+**C2, U1–U5, R1, I1–I2, V01, V09, V13–V16, V28–V32.** The mock sheet shows all four spell stats across all 28 roles and checks each filter on a melee role. A swap adds 15 spell damage, 22 healing and one percentage point each of spell crit and spell hit. Without a verified conversion the item shows 14 rating. Catalog checks cover all pages of Paladin searches for all four armor types, Cloth and Plate eligibility on Mage, and combining a source, name, stat and armor type. Sorting fixtures cover shared and attack-specific ratings. Sharing tests exercise old codes and the optional Discover armor filter.
+
+In game, choose **Equipment → Head → Armor → Cloth**, click **Spell damage**, then try a helm. Check the preview against its tooltip and use **Undo**. Move to a ring, then to Hands. Cloth should return on Hands. In **Discover**, choose **Leather** and **Spell crit** on a Paladin and search for `eye rend`. Switch to **Mail** to exclude that helm. Check the new rows at your UI scale.
 
 ## Compatible patch behavior in 1.13.3
 

@@ -39,17 +39,17 @@ A manual rehearsal never reads the token or validates the account. No GitHub per
 
    | Example heading | Example tag | CurseForge channel |
    | --- | --- | --- |
-   | `# Gearbrew 1.13.3 beta` | `v1.13.3` | Beta |
-   | `# Gearbrew 1.14.0 release` | `v1.14.0` | Release |
+   | `# Gearbrew 1.14.0 beta` | `v1.14.0` | Beta |
+   | `# Gearbrew 1.15.0 release` | `v1.15.0` | Release |
 
 2. Merge the reviewed version into `main`. Rehearse it and verify the build, channel and project ID. The [publisher](../tools/curseforge.py) uses the [WoW packager’s Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) and requests the exact patch from `tools/forever.json`. A missing or ambiguous match stops submission.
-3. **Go live only now.** Set `CURSEFORGE_PUBLISH` to `true`. Creating a matching new tag on a commit in `main` triggers the release. For example, after preparing version 1.14.0, use the commands below from a clean checkout. Replace the example version with the one you tested.
+3. **Go live only now.** Set `CURSEFORGE_PUBLISH` to `true`. Creating a matching new tag on a commit in `main` triggers the release. For example, after preparing version 1.15.0, use the commands below from a clean checkout. Replace the example version with the one you tested.
 
    ```sh
    git switch main
    git pull --ff-only origin main
-   git tag -a v1.14.0 -m "Gearbrew 1.14.0"
-   git push origin refs/tags/v1.14.0
+   git tag -a v1.15.0 -m "Gearbrew 1.15.0"
+   git push origin refs/tags/v1.15.0
    ```
 
 4. Open the Actions run. When prompted, use **Review deployments** for `curseforge` after checking the version, commit and channel. GitHub transfers the exact ZIP that passed the tests and verifies its SHA-256 again. A successful submission records the returned CurseForge file ID. Check **Files** in the project dashboard for moderation and availability.
@@ -64,11 +64,11 @@ A manual rehearsal never reads the token or validates the account. No GitHub per
 | Project | Gearbrew |
 | Summary | Try gear on your WoW Forever character, compare stats, find item sources and share builds without changing your equipment. |
 | Game | World of Warcraft, Forever 1.60.x, level 60 (reviewed builds 71427 and 71542) |
-| File | `dist/Gearbrew-1.13.3.zip` |
-| Display name and channel | Gearbrew 1.13.3, Beta |
+| File | `dist/Gearbrew-1.14.0.zip` |
+| Display name and channel | Gearbrew 1.14.0, Beta |
 | Suggested categories | Bags & Inventory, Character Advancement or Equipment Sets, as offered for this game |
 | Project image | [Original flask emblem](../release/Gearbrew.png), 512 × 512 PNG |
-| Description and file notes | [Project description](../release/description.md) · [1.13.3 changelog](../release/changelog.md) |
+| Description and file notes | [Project description](../release/description.md) · [1.14.0 changelog](../release/changelog.md) |
 | External dependencies | None. Gearbrew_Catalog is included in the same file and loads on demand. |
 | License selection | [MIT License](../LICENSE) for Gearbrew’s original code. Keep the [artwork, data and third-party notices](credits.md) with the download. |
 

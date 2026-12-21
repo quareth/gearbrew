@@ -564,8 +564,11 @@ function G.action(name,a,b)
         state.newLink = false
         -- Keep the stat and its ordering across slots, leaving name and ID searches behind.
         local q=state.fit
-        state.fit = {slot=a,stat=q.stat,situation=q.situation,sort=q.stat and q.sort or "level"}
+        state.fit = {slot=a,stat=q.stat,situation=q.situation,armorType=q.armorType,sort=q.stat and q.sort or "level"}
         if state.tab~="Equipment" then return selectTab("Equipment") end
+    elseif name=="fitArmor" and state.tab=="Equipment" and (a==nil or G.armorRank[a]) then
+        state.panel,state.newLink=nil,false
+        state.fit.armorType,state.fit.lookup=a,nil
     elseif name=="fitSituation" and state.tab=="Equipment" and (not a or G.Situations.keys[a]) then
         state.panel,state.newLink=nil,false
         state.fit.situation,state.fit.stat,state.fit.sort,state.fit.lookup=a,nil,"level",nil
@@ -689,6 +692,7 @@ function G.action(name,a,b)
         end
     elseif name == "filter" then
         if a=="situation" and b and not G.Situations.keys[b] then return end
+        if a=="armorType" and b~=nil and not G.armorRank[b] then return end
         p.query.lookup = nil
         p.query[a] = b
         if a == "stat" or a == "effect" or a=="situation" then p.query.allGoals = false end

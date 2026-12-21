@@ -2,7 +2,7 @@
 
 Use **Discover → Creatures & areas** to find items across slots. Use the **Targets** and **Areas & time** rows beside your stats to compare outfits and filter the current slot. The [player guide](player.md#compare-target-bonuses) covers the controls.
 
-## Coverage in 1.13.3
+## Coverage in 1.14.0
 
 On build 71542 the reviewed corrections resolve the 16 disputed creature bonuses in the original snapshot. The set of searchable items and their target and area tags stays the same.
 

@@ -40,6 +40,11 @@ function G.lockIdentity(s, p, slot)
     return item and item.key or "empty"
 end
 
+function G.casterRole(class,role)
+    return class=="MAGE" or class=="WARLOCK" or class=="PRIEST" or role=="Elemental"
+        or role=="Balance" or role=="Restoration" or role=="Holy"
+end
+
 -- Search ideas only seed Discover. Full equipment presets are separate.
 function G.choices(class, role)
     local shortcuts, seen, ideas = {}, {}, {}
@@ -64,7 +69,11 @@ function G.choices(class, role)
         end
         ideas[#ideas].plan.role = tree[1]
     end
+    if G.casterRole(class,role) then
+        add("spellDamage") add("spellCrit") add("spellHit") add("healing") add("mp5")
+    end
     add("crit") add("speed") add("hit")
+    add("spellDamage") add("spellCrit")
     idea("Windrunner", "speed", "Battlegrounds", "permanentSpeed")
     idea("Shadow Ward", "shadowResistance")
     if class == "PALADIN" or class == "WARRIOR" or class == "SHAMAN" then
@@ -122,11 +131,12 @@ function G.readPlan(input, class)
     if input.primary and not G.stats[input.primary] then return end
     p.primary = input.primary
     local q = input.query
+    if q.armorType~=nil and not G.armorRank[q.armorType] then return end
     if q.situation~=nil and not G.Situations.keys[q.situation] then return end
     if q.stat and not G.stats[q.stat] or q.slot and not G.slots[q.slot]
         or q.effect and not G.effects[q.effect] then return end
     if not member({"default","stat","slot","source","quality"}, q.sort or "default") then return end
-    p.query = {stat=q.stat, slot=q.slot, effect=q.effect, situation=q.situation, sort=q.sort or "default",
+    p.query = {stat=q.stat, slot=q.slot, armorType=q.armorType, effect=q.effect, situation=q.situation, sort=q.sort or "default",
         ownedOnly=q.ownedOnly == true, allGoals=q.allGoals == true}
     if q.sources ~= nil then
         if type(q.sources) ~= "table" then return end

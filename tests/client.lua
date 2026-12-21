@@ -23,6 +23,8 @@ function GetCritChance() return 0 end
 function GetMeleeHaste() return 3 end
 function GetRangedHaste() return 2,3 end
 function GetSpellBonusDamage(i) return i*10 end
+function GetSpellBonusHealing() return 70 end
+function UnitSpellHaste(unit) assert(unit=="player") return 3.5 end
 function GetExpertise() return 2,4,7 end
 function GetManaRegen() return 6,4 end
 function GetSpellPenetration() return 15 end
@@ -121,6 +123,7 @@ assert(s.proficiencies.Maces and s.proficiencies.Masses)
 assert(s.stats.defense==428 and s.stats.armor==414 and s.stats.crit==0)
 assert(s.stats.expertise==2 and s.stats.offHandExpertise==4 and s.stats.rangedExpertise==7)
 assert(s.stats.spellDamage==20 and s.stats.shadowDamage==60)
+assert(s.stats.healing==70 and s.stats.spellHaste==3.5)
 assert(s.stats.haste==3 and s.stats.rangedHaste==5)
 assert(s.stats.mp5==20 and s.stats.hit==8 and s.stats.spellHit==11 and s.stats.rangedHit==12)
 for i,school in ipairs({"holy","fire","nature","frost","shadow","arcane"}) do

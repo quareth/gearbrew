@@ -129,6 +129,8 @@ end
 
 local function selected(p, c, item)
     local q = p.query
+    local armor=G.activeArmor(q)
+    if armor and item.armorType~=armor then return false end
     if q.situation and not (item.situations and item.situations[q.situation]) then return false end
     if q.effect and not contributes(item, c, "effect", q.effect)
         and not contributes(item, c, "condition", q.effect) then return false end
@@ -164,7 +166,11 @@ end
 local function streams(p, c)
     local q = p.query
     if q.ownedOnly then return {} end
-    if q.terms and not q.slot and c.index.all then return {{"all"}} end
+    local armor=G.activeArmor(q)
+    if q.terms and not q.slot and c.index.all then
+        if armor and c.index.armorType then return {{"armorType",armor}} end
+        return {{"all"}}
+    end
     if q.situation then return {{"situation",q.situation}} end
     if q.allGoals and anyGoal(p) then return interests(p) end
     if q.stat then
@@ -190,6 +196,10 @@ local function streams(p, c)
         local list = {}
         for _, kind in ipairs(keys(q.sources)) do list[#list + 1] = {"source", kind} end
         return list
+    end
+    if armor then
+        if c.index.armorType then return {{"armorType",armor}} end
+        return c.index.all and {{"all"}} or {}
     end
     -- Opening Discover shows accessible items and shortcuts without
     -- walking the catalog before the player asks for a property or slot.
@@ -290,10 +300,11 @@ end
 -- Percentage points and raw ratings have different units. Keep the two
 -- amounts in separate groups, followed by effects with no printed value.
 function G.listedAmount(item,stat)
+    if not stat then return nil,2 end
     local stats=item.stats or empty
     if stats[stat] then return stats[stat],0 end
     local rating=stats[stat.."Rating"] or not item.attackTypeSpecific and stats[generic[stat]]
-    if rating then return rating,1 end
+    if rating then return rating,stat:match("Rating$") and 0 or 1 end
     return nil,2
 end
 
@@ -310,11 +321,10 @@ local function makeRow(s, p, c, item, memo, rankOnly)
     if q.sort == "slot" then by = item.slot
     elseif q.sort == "source" then by = source
     elseif q.sort == "quality" then by = -(item.quality or 0)
-    elseif q.sort=="stat" and p.tryOn then
+    elseif q.sort=="stat" then
         local value
-        value,group=G.listedAmount(item,q.stat)
+        value,group=G.listedAmount(item,q.stat or p.primary)
         by=-(value or 0)
-    elseif q.sort == "stat" then by = -((item.stats or empty)[q.stat or p.primary] or -math.huge)
     elseif q.sort == "name" then
         if item.nameOrder then by=item.nameOrder
         else group,by=1,normalize(item.name or item.key) end
@@ -409,7 +419,10 @@ local function bounded(s, p, c, stream, item, last)
     local stat = stream[2]
     local printed = (item.stats or empty)[stat] or -math.huge
     if q.sort == "stat" and (q.stat or p.primary) == stat then
-        return printed < -last.sortValue
+        -- The index orders direct amounts only. Rating aliases in the tail
+        -- have to compete with one another before we can end the page.
+        if generic[stat] and stat:match("Rating$") then return false end
+        return last.sortGroup==0 and printed < -last.sortValue
     end
     if q.sort and q.sort ~= "default" then return false end
     if last.available and last.owned then return true end
@@ -775,7 +788,9 @@ end
 local function seeds(s, p, c, goals, start, finish, owned, covered)
     local out, added, sources, bins, order = {}, {}, {}, {}, {}
     if start > finish then return out end
+    local armor=G.activeArmor(p.query)
     local function offer(item)
+        if armor and item.armorType~=armor then return end
         if added[item.key] then return end
         added[item.key] = true
         if not G.source(item, p.query, c, s) or not G.eligible(s, item) then return end

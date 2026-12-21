@@ -8,7 +8,9 @@ Try gear on your own level-60 character in **World of Warcraft: Forever**. See h
 2. Choose a slot on your character sheet. Search by name or item ID, or click a stat to sort by the gain from a swap.
 3. Click an item. Compare **Equipped** and **Preview**, including resistances. Use **Undo** to go back.
 
-Looking for crit? Open **Discover → Melee crit** to browse items and their sources without setting up a build. If you know the item, type part of its English name or its exact ID in **Discover** to search all slots. Use the mouse wheel or page buttons to browse.
+Looking for caster gear? Click **Spell damage**, **Spell crit**, **Spell hit** or **Healing** on the sheet. Choose **Armor** to narrow the list to Cloth, Leather, Mail or Plate. Both filters follow you between armor slots.
+
+Open **Discover → Find more stats** to browse items and their sources across slots. Combine a stat with an armor type or search for part of an English item name or its exact ID. Use the mouse wheel or page buttons to browse.
 
 A green dot means Gearbrew found a matching item ID. Hover for details. Open your bank in game with Gearbrew active to update bank information.
 

@@ -297,6 +297,11 @@ assert(pending and cursor.offset==65)
 local inventoryIDs,inventoryRows=pages(c)
 for key in pairs(s.owned) do assert(inventoryRows[key],key) end
 assert(inventoryIDs==pages(c,8,15))
+p.query.armorType="Cloth"
+assert(pages(c,8,15)=="copy10")
+p.query.armorType="Mail"
+assert(pages(c,8,15)=="")
+p.query.armorType=nil
 p.query.ownedOnly=false
 for _,sort in ipairs({"default","quality","source","stat","slot"}) do
     p.query.sort=sort

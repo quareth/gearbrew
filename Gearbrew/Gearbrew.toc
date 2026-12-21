@@ -3,7 +3,7 @@
 ## IconTexture: Interface\AddOns\Gearbrew\Media\Gearbrew.tga
 ## Notes: Try gear, compare stats and share builds at level 60 on WoW Forever.
 ## Author: Gearbrew contributors
-## Version: 1.13.3
+## Version: 1.14.0
 ## OptionalDeps: Blizzard_Minimap
 ## SavedVariablesPerCharacter: GearbrewDB
 Core.lua
