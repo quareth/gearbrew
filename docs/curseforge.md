@@ -1,61 +1,36 @@
 # Publishing Gearbrew on CurseForge
 
-**Publishing starts disabled.** You can put this workflow on GitHub and rehearse a release without a CurseForge account, project, token or version tag. A manual run only produces a GitHub artifact. Stop after the rehearsal to keep everything off CurseForge.
+Every push to `main` goes through [Gearbrew on CurseForge](https://github.com/quareth/gearbrew/actions/workflows/curseforge.yml). GitHub tests the source, builds both addon folders, extracts the ZIP and tests the installation. **Uploads start disabled.** Choose one mode with the repository variable `CURSEFORGE_PUBLISH`.
 
-## 1. Rehearse on GitHub without publishing
+| Value | What gets submitted |
+| --- | --- |
+| Unset or `false` | Nothing. The ZIP remains available in Actions for seven days. |
+| `main` | One tested ZIP per successful ordinary push or merge to `main`, including documentation changes. |
+| `true` | Only new version tags matching the release notes on a commit in `main`. This preserves the earlier tag workflow. |
 
-1. Review the local changes and merge them into `main` on [quareth/gearbrew](https://github.com/quareth/gearbrew). Include the addon, catalog, release notes, package tests, `tools/curseforge.py` and [the workflow](../.github/workflows/curseforge.yml). Keep `dist/` ignored. No release tag is needed here.
-2. In [Settings → Actions → General](https://github.com/quareth/gearbrew/settings/actions), allow GitHub Actions and the official `actions/*` actions. The release workflow needs only read access to repository contents.
-3. Open [Actions → Gearbrew on CurseForge](https://github.com/quareth/gearbrew/actions/workflows/curseforge.yml). Choose **Run workflow**, select `main`, and run it. The workflow appears once its file is on the default branch.
-4. Check that **package** passed and **publish** was skipped. Under **Artifacts**, download the actual install ZIP. The summary shows the channel, Forever build and SHA-256. Artifacts expire after seven days. The two addon folders belong together in `Interface/AddOns`.
-5. Test the ZIP on the target client using the [release checklist](#before-uploading). For a local rehearsal run `python3 tools/check.py --package` followed by `python3 tools/curseforge.py`. Those commands do not contact CurseForge.
+Pull requests, feature branches, forced pushes, deletions, manual runs and reruns cannot publish. The weekly maintenance job only prepares candidates. Merging one into `main` follows the selected mode.
 
-## 2. Create the CurseForge project when ready
+## Set up automatic updates
 
-1. Sign in to the [CurseForge author dashboard](https://authors.curseforge.com/) with the account that will own Gearbrew. If you already have a project, use it for every update. Otherwise start a **World of Warcraft** addon project. Creating or submitting a listing may start moderation. Stop before submission if you are still preparing privately.
-2. Use **Gearbrew** and the [listing details below](#local-candidate). Upload the [512 × 512 logo](../release/Gearbrew.png), paste the [description](../release/description.md), choose the available categories and set up comments or an issue tracker. Review the author, distribution license and [third-party credits](credits.md). Check that the dashboard offers the correct **Forever** version. Menu labels may change.
-3. Copy the numeric **Project ID** from the project page. The slug, WoW project number, interface number and game version ID cannot substitute for it.
-4. If CurseForge requires the first ZIP during project approval, submit the tested artifact manually **only when ready to publish**. Use **Beta** for the current candidate, the matching Forever version and the [changelog](../release/changelog.md). If you upload that version manually, start automation with the next version. Never submit the same file twice.
-5. In your CurseForge account, create a dedicated [author API token](https://legacy.curseforge.com/account/api-tokens) with access to upload files for this project. The CurseForge developer API key for browsing mods is a different credential. Copy the token directly into the GitHub secret in step 3. Keep it out of chat, Git, screenshots and logs.
+1. Open the [CurseForge author dashboard](https://authors.curseforge.com/). Use your existing Gearbrew project or create a World of Warcraft addon with the [listing details](#local-candidate). Copy its numeric **Project ID**. If project approval requires an initial file, use a tested ZIP and the correct Forever patch. Keep automatic uploads disabled until the project accepts files.
+2. Create a dedicated [CurseForge author API token](https://authors.curseforge.com/#/settings/api-tokens) with file upload access. Keep it out of chat, Git, screenshots and logs.
+3. In [GitHub → Settings → Environments](https://github.com/quareth/gearbrew/settings/environments), create `curseforge`. Under **Deployment branches and tags**, select **Selected branches and tags** and add a **Branch** rule for `main`. Leave required reviewers off for hands-free updates. Add an **environment secret** named `CF_API_KEY` with the author token. Restrict changes to `main` and the publishing workflow to trusted maintainers.
+4. In [GitHub → Actions → Variables](https://github.com/quareth/gearbrew/settings/variables/actions), add the **repository variable** `CURSEFORGE_PROJECT_ID` with the numeric ID. Leave `CURSEFORGE_PUBLISH` unset or set it to `false` during setup.
+5. Review a recent [workflow run](https://github.com/quareth/gearbrew/actions/workflows/curseforge.yml) for `main`. Check that **package** passed and **publish** was skipped. The summary includes the filename, target client and SHA-256. Test the ZIP from **Artifacts** using the [release checklist](#before-uploading). **Run workflow** is always an offline rehearsal of the base version, even after activation.
+6. When ready, set the repository variable `CURSEFORGE_PUBLISH` to `main`. The **next push** starts automatic delivery. Changing the setting alone does not submit an older build. Watch **publish** for the returned file ID and check **Files** on CurseForge for moderation. An accepted upload can take time to appear in the app.
 
-## 3. Configure GitHub once
+## How updates work
 
-1. Go to [Settings → Environments](https://github.com/quareth/gearbrew/settings/environments). Create an environment named `curseforge`. Under deployment branches and tags, choose selected branches and tags, then add a **tag** rule for `v*`.
-2. For a human approval before each upload, enable **Required reviewers** and add a trusted reviewer. A solo maintainer who approves their own runs needs self-review allowed. GitHub plan and repository visibility determine availability. Without a reviewer rule, an enabled, eligible tag can upload immediately. Keep publishing disabled if you require manual approval and cannot set this rule.
-3. In that environment, **Add environment secret** named `CF_API_KEY` and paste your CurseForge author token. Only the final submission step receives it. Limit who can create or change `v*` tags with a [tag ruleset](https://github.com/quareth/gearbrew/settings/rules) where available.
-4. Open [Settings → Secrets and variables → Actions → Variables](https://github.com/quareth/gearbrew/settings/variables/actions). Add these two **repository variables**. Use lowercase `false` initially.
+- **Versioning.** The two source TOCs and [changelog](../release/changelog.md) share a base version. For `main`, GitHub appends its workflow run number to the ZIP name, both packaged TOCs and the CurseForge display name. For example, run 42 on 1.14.1 produces **Gearbrew 1.14.1.42**. No tag, version commit or manual bump is needed per push. The source and manual builds keep their base version.
+- **Channel.** The first line of the changelog selects `beta` or `release`. Keep the current notes accurate. Automatic file notes include a link to the pushed commit. For the current **Beta**, select the Forever installation in the CurseForge app and allow Beta files for Gearbrew to receive updates. Players can then use **Update** or enable automatic updates.
+- **Compatibility.** The [publisher](../tools/curseforge.py) uses the [Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) and requests the exact patch from [the source lock](../tools/forever.json). Missing or ambiguous Forever versions stop submission. Never substitute Retail or Classic.
+- **Cost and integrity.** The [workflow](../.github/workflows/curseforge.yml) uses one package job per push. Rapid pushes queue on the same branch. Only the upload job receives the secret. It downloads the tested ZIP, checks the SHA-256 and submits it once. GitHub needs read access to repository contents and the official `actions/*` actions.
 
-| Setting | Location | Value |
-| --- | --- | --- |
-| `CF_API_KEY` | `curseforge` environment secret | Private CurseForge author token |
-| `CURSEFORGE_PROJECT_ID` | Repository variable | Numeric Gearbrew project ID |
-| `CURSEFORGE_PUBLISH` | Repository variable | `false` until ready, then `true` |
+**To pause**, set `CURSEFORGE_PUBLISH` to `false` and cancel pending runs. If an upload times out, check the project’s **Files** first. There are no automatic retries. If no file exists, fix the problem and push a new commit. Revoke exposed author tokens and replace the environment secret.
 
-A manual rehearsal never reads the token or validates the account. No GitHub personal access token or extra addon is needed. The workflow uses the project ID directly, so an `X-Curse-Project-ID` line in a TOC is optional.
+## Optional tag releases
 
-## 4. Publish a new version only when ready
-
-1. Pick a fresh version. Update both TOCs, the ZIP names in `README.md`, `docs/player.md` and this file, the version in `docs/credits.md`, and the listing and release notes. The first line of `release/changelog.md` selects the channel. Include the notes below the heading. The tag always takes the form `vX.Y.Z`.
-
-   | Example heading | Example tag | CurseForge channel |
-   | --- | --- | --- |
-   | `# Gearbrew 1.14.1 beta` | `v1.14.1` | Beta |
-   | `# Gearbrew 1.15.0 release` | `v1.15.0` | Release |
-
-2. Merge the reviewed version into `main`. Rehearse it and verify the build, channel and project ID. The [publisher](../tools/curseforge.py) uses the [WoW packager’s Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) and requests the exact patch from `tools/forever.json`. A missing or ambiguous match stops submission.
-3. **Go live only now.** Set `CURSEFORGE_PUBLISH` to `true`. Creating a matching new tag on a commit in `main` triggers the release. For example, after preparing version 1.15.0, use the commands below from a clean checkout. Replace the example version with the one you tested.
-
-   ```sh
-   git switch main
-   git pull --ff-only origin main
-   git tag -a v1.15.0 -m "Gearbrew 1.15.0"
-   git push origin refs/tags/v1.15.0
-   ```
-
-4. Open the Actions run. When prompted, use **Review deployments** for `curseforge` after checking the version, commit and channel. GitHub transfers the exact ZIP that passed the tests and verifies its SHA-256 again. A successful submission records the returned CurseForge file ID. Check **Files** in the project dashboard for moderation and availability.
-5. After approval, select the Forever installation in the CurseForge app and install Gearbrew from the project. Allow **Beta** files for this addon if you want beta updates. Players can use **Update** or enable automatic updates. Ordinary commits, maintenance runs and GitHub workflow reruns cannot upload files. Future releases use the same project and a fresh tag.
-
-**If something goes wrong**, check the project's Files tab first. The workflow sends a single upload request and never retries a submission after a timeout. Rerunning the workflow can recheck the package only. If no file exists, fix the cause and prepare a fresh version tag, or upload the verified ZIP manually. Never move a published tag. To stop future automated submissions, set `CURSEFORGE_PUBLISH` to `false` and cancel any pending release jobs. Revoke an exposed token on CurseForge and replace the environment secret.
+For manual release timing, switch the environment deployment rule to **Tag** `v*`, protect tag creation and set `CURSEFORGE_PUBLISH` to `true`. For a new base release, update both TOCs, the changelog heading, the README, player guide, credits and listing. For example, a heading of `# Gearbrew 1.15.0 release` requires a new `v1.15.0` tag on a reviewed commit in `main`. A tag uses the base version without the run number. Do not reuse a published version.
 
 ## Local candidate
 
@@ -85,7 +60,7 @@ The artwork, description and notes are for the project dashboard. The install ZI
 - **Performance (P1–P4, V23–V32).** A level-sorted slot used to scan beyond the visible page. The generated order now supports a cutoff after ties and one extra real match. The UI and controller share each visible item's metadata for one draw. Background passes skip rendering discarded results. [Offline measurements](acceptance.md) cover the catalog and example workloads.
 - **Correctness (I1–I10, R1–R8, V01, V13–V19, V29–V35, V39).** Full comparisons remain available for visible results. Differential tests cover all slots for two armor classes. A movement regression covers an unchanged listed bonus competing with a replacement. Permanent goals still require verified values.
 - **Data and rights (D1–D8, L4, P7).** All five pinned imports were reproduced offline. The [credits](credits.md) retain the Efficient Games attribution, link to CC BY 4.0, describe changes, and include upstream MIT notices. The [evidence](evidence.md) identifies known gaps and upstream comparisons. The shipped textures come from the project's own SVGs. Client art is referenced at runtime. Confirm rights for the intended distribution, especially third-party facts and any new media. The review documents provenance. It does not establish legal clearance.
-- **Safety and privacy (A1–A5, P1–P2, P6–P7).** Addon checks cover pause, close, delayed callbacks, import validation and local per-character storage. The archive excludes private exports, build tools and developer fixtures. The checks use read-only permissions. [Maintenance](maintenance.md) can optionally open draft pull requests. Only the separate, explicitly enabled release workflow can submit a tagged ZIP.
+- **Safety and privacy (A1–A5, P1–P2, P6–P7).** Addon checks cover pause, close, delayed callbacks, import validation and local per-character storage. The archive excludes private exports, build tools and developer fixtures. The checks use read-only permissions. [Maintenance](maintenance.md) can optionally open draft pull requests. Only the explicitly enabled publishing job can submit a tested ZIP.
 
 ## Before uploading
 

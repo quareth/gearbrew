@@ -12,8 +12,10 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from lupa.lua51 import LuaRuntime
 
 if __package__:
+    from .curseforge import main_version
     from .sources import TARGET
 else:
+    from curseforge import main_version
     from sources import TARGET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -111,8 +113,21 @@ def verify_archive(target, payload):
                            cwd=staging, check=True)
 
 
-def package(version, paths):
+def stamp_build(payload, version, number):
+    """Stamp the in-memory install files before testing the extracted ZIP."""
+    stamped = main_version(version, number)
+    for folder in ("Gearbrew", "Gearbrew_Catalog"):
+        name = f"{folder}/{folder}.toc"
+        original = f"## Version: {version}".encode()
+        require(payload[name].splitlines().count(original) == 1, f"Unexpected version in {name}")
+        payload[name] = payload[name].replace(original, f"## Version: {stamped}".encode(), 1)
+    return stamped
+
+
+def package(version, paths, main_build=None):
     payload = package_files(paths)
+    if main_build is not None:
+        version = stamp_build(payload, version, main_build)
     target = ROOT / "dist" / f"Gearbrew-{version}.zip"
     target.parent.mkdir(exist_ok=True)
     # Leave a previously verified archive intact on a failed build.
@@ -127,11 +142,14 @@ def package(version, paths):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--package", action="store_true")
+    parser.add_argument("--main-build", metavar="NUMBER", help="Append the main workflow run number to the ZIP and both TOCs")
     args = parser.parse_args()
+    if args.main_build is not None and not args.package:
+        parser.error("--main-build requires --package")
     version, files = manifests()
     print(f"Lua 5.1 syntax, TOCs and runtime checks passed for {version}", flush=True)
     for command in (["tools/catalog.py", "--check"],
                     ["-m", "unittest", "discover", "-s", "tests", "-v"], ["tools/test.py"]):
         subprocess.run([sys.executable, *command], cwd=ROOT, check=True)
     if args.package:
-        package(version, files)
+        package(version, files, args.main_build)

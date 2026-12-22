@@ -9,7 +9,7 @@ Run from the repository root. These results used Python 3.12.14 and Lupa 2.8 wit
 | Command | Observed result |
 | --- | --- |
 | `python3 tools/test.py` | Sixteen suites passed in fresh VMs. Evaluator, search, roster, browsing, Forever, outfits, effects, situations and mobility cover fixtures and release data. Bootstrap, client, intent, session, sharing, wishlist and UI mock game facilities. |
-| `python3 -m unittest discover -s tests` | 69 tests passed, including repair-only vendors, simulated CurseForge requests, maintenance, package reproducibility, listing and license files, catalog generation, import rules, source checks, optimized ordering and ID comparisons on all pages. |
+| `python3 -m unittest discover -s tests` | 72 tests passed, including repair-only vendors, simulated main and tag uploads to CurseForge, maintenance, package reproducibility, listing and license files, catalog generation, import rules, source checks, optimized ordering and ID comparisons on all pages. |
 | `python3 tools/check.py --package` | Both TOCs and Lua 5.1 syntax passed. The ZIP matched the tested files. All sixteen Lua suites passed again after extraction into an empty directory. |
 | [Pinned import checks](evidence.md#reproduce-and-review) | All five importers reproduced the normalized inputs byte for byte using checksum-verified external caches. |
 

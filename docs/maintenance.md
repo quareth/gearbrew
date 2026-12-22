@@ -10,7 +10,8 @@ The workflow starts only after the project, including `.github/workflows/mainten
 | --- | --- | ---: |
 | Probe, import and validate | One job per scheduled or manual check. No additional matrix jobs. | 5 minutes total |
 | Open a draft pull request | Optional, only for a candidate that passed checks | 2 minutes |
-| Normal CI | Pushes to main and non-draft PRs targeting main that affect checked files | 5 minutes per run |
+| Package checks | Every push to main and non-draft PRs targeting main that affect checked files | 5 minutes per run |
+| CurseForge upload | Only after a successful package check on an enabled push | 3 minutes |
 
 Four or five scheduled checks a month mean up to **25 minutes of configured job time** for the standard path, or **35 minutes** with five optional draft jobs. Most checks should finish much sooner. These figures describe job timeouts. They do not cap the account's bill. Manual runs, retries, normal CI, runner startup, billing rounding and storage are separate. Check the repository's GitHub usage and billing settings for the actual allowances. GitHub can disable scheduled runs on inactive public repositories. If updates stop, check the workflow's status in Actions.
 
@@ -18,7 +19,7 @@ Four or five scheduled checks a month mean up to **25 minutes of configured job 
 - Spyglass adds one provider check to the same job. Its three reviewed raid files follow the same hash and license checks. The addon needs no external loot library.
 - An existing maintenance PR pauses further rebuilds. An unexpired successful artifact for the same data and local checks skips repeated work. Results expire after 14 days, so identical pending changes may be rechecked later. **Recheck** bypasses the artifact check. Finish or close an existing maintenance PR first.
 - Once file content changes, the job imports into temporary storage. If the resulting catalog has no meaningful differences, it keeps a small report and skips Lua validation and packaging. It never saves raw provider caches as artifacts.
-- Regular CI cancels superseded runs for the same branch or pull request. Feature branch pushes do not run a second job alongside a PR. README-only changes skip CI. If branch protection requires a check on every PR, account for path-filtered workflows in the repository rules.
+- PR checks cancel superseded runs and skip README-only changes. Each push to `main` runs the [CurseForge workflow](curseforge.md) once, including documentation changes. Main builds queue so newer pushes can wait for an earlier submission. Merging a maintenance PR triggers the same workflow.
 
 ## Review an update
 

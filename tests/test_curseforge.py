@@ -13,7 +13,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 
-from tools import curseforge as cf
+from tools import check, curseforge as cf
 
 
 class CurseForgeTests(unittest.TestCase):
@@ -58,7 +58,7 @@ class CurseForgeTests(unittest.TestCase):
         self.assertIn("digest=" + self.env["EXPECTED_SHA256"], path.read_text())
 
     def test_tag_notes_and_both_manifests_must_agree(self):
-        for ref in ("refs/heads/main", "refs/tags/v2.0.2", "refs/tags/v2.0.1-rc"):
+        for ref in ("refs/heads/dev", "refs/tags/v2.0.2", "refs/tags/v2.0.1-rc"):
             with self.assertRaisesRegex(ValueError, "tag"):
                 cf.review(self.root, self.env | dict(GITHUB_REF=ref))
         self.notes.write_text("# Gearbrew 2.0.1\n\nMissing channel")
@@ -71,6 +71,62 @@ class CurseForgeTests(unittest.TestCase):
                 archive.writestr(f"{name}/{name}.toc", f"## Version: {version}\n## Interface: 16001\n")
         with self.assertRaisesRegex(ValueError, "Gearbrew_Catalog"):
             cf.review(self.root, self.env)
+        self.http.assert_not_called()
+
+    def main_build(self, number="42"):
+        with ZipFile(self.zip) as archive:
+            payload = {name: archive.read(name) for name in archive.namelist()}
+        version = check.stamp_build(payload, "2.0.1", number)
+        path = self.zip.parent / f"Gearbrew-{version}.zip"
+        check.write_archive(path, payload)
+        env = self.env | dict(GITHUB_REF="refs/heads/main", GITHUB_RUN_NUMBER=number,
+                              GITHUB_SHA="a"*40, CURSEFORGE_PUBLISH="main",
+                              EXPECTED_SHA256=sha256(path.read_bytes()).hexdigest())
+        return env, cf.review(self.root, env)
+
+    def test_main_build_is_distinct_without_source_version_changes(self):
+        original = self.zip.read_bytes()
+        env, first = self.main_build()
+        _, second = self.main_build("43")
+        self.assertEqual(self.zip.read_bytes(), original)
+        self.assertEqual(first[0], "Gearbrew-2.0.1.42.zip")
+        self.assertEqual(second[0], "Gearbrew-2.0.1.43.zip")
+        self.assertNotEqual(first[1], second[1])
+        self.assertEqual(first[3]["displayName"], "Gearbrew 2.0.1.42 Beta")
+        self.assertEqual(first[3]["releaseType"], "beta")
+        self.assertIn("/commit/" + env["GITHUB_SHA"], first[3]["changelog"])
+        self.assertIn("Giant bonuses", first[3]["changelog"])
+        self.response.read.side_effect = [json.dumps(self.versions).encode(), b'{"id": 402}']
+        self.assertEqual(cf.submit(env, *first), 402)
+        self.assertEqual(self.connection.request.call_count, 2)
+        self.assertIn(first[1], self.connection.request.call_args.kwargs["body"])
+
+    def test_main_push_only_accepts_its_own_enabled_build(self):
+        env, reviewed = self.main_build()
+        for key, value in (("GITHUB_REF", "refs/heads/main-test"), ("GITHUB_RUN_NUMBER", "43"),
+                           ("GITHUB_EVENT_NAME", "pull_request"), ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+                           ("GITHUB_RUN_ATTEMPT", "2"), ("CURSEFORGE_PUBLISH", "true"),
+                           ("CURSEFORGE_PUBLISH", "false"), ("CURSEFORGE_PUBLISH", ""),
+                           ("CF_API_KEY", ""), ("EXPECTED_SHA256", "0"*64)):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                cf.submit(env | {key: value}, *reviewed)
+        tag = cf.review(self.root, self.env)
+        with self.assertRaises(ValueError):
+            cf.submit(self.env | dict(CURSEFORGE_PUBLISH="main"), *tag)
+        with self.assertRaises(ValueError):
+            cf.submit(env | dict(EXPECTED_SHA256=self.env["EXPECTED_SHA256"]), *tag)
+        self.http.assert_not_called()
+
+    def test_main_rejects_bad_run_numbers_commits_and_manifests(self):
+        env, reviewed = self.main_build()
+        for number in ("", "0", "03", "1.2", "../1"):
+            with self.assertRaisesRegex(ValueError, "run number"):
+                cf.review(self.root, env | dict(GITHUB_RUN_NUMBER=number))
+        with self.assertRaisesRegex(ValueError, "SHA"):
+            cf.review(self.root, env | dict(GITHUB_SHA="invalid"))
+        (self.zip.parent / reviewed[0]).write_bytes(self.zip.read_bytes())
+        with self.assertRaisesRegex(ValueError, "version or interface"):
+            cf.review(self.root, env)
         self.http.assert_not_called()
 
     def test_upload_fails_closed_before_network(self):

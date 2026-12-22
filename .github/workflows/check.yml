@@ -1,8 +1,6 @@
 name: Check Gearbrew
 on:
-  push:
-    branches: [main]
-    paths: ['Gearbrew/**', 'Gearbrew_Catalog/**', 'data/**', 'tools/**', 'tests/**', 'docs/player.md', 'docs/credits.md', 'docs/curseforge.md', 'release/**', 'requirements-dev.txt', 'LICENSE', '.github/workflows/**', '.gitattributes']
+  # Main pushes are tested and packaged once in curseforge.yml.
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]

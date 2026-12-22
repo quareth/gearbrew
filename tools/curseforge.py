@@ -1,4 +1,4 @@
-"""Review a tested Gearbrew ZIP offline. Only the gated tag job may submit it."""
+"""Review a tested Gearbrew ZIP offline. Only an enabled push job may submit it."""
 import argparse
 from hashlib import sha256
 from http.client import HTTPException, HTTPSConnection
@@ -14,6 +14,13 @@ ROOT = Path(__file__).resolve().parents[1]
 # CurseForge's gameVersionTypeID for Forever, distinct from a patch's file API ID.
 # https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916
 FOREVER_TYPE = 88568
+MAIN = "refs/heads/main"
+
+
+def main_version(base, number):
+    if not re.fullmatch(r"[1-9][0-9]*", number):
+        raise ValueError("Expected a positive workflow run number")
+    return f"{base}.{number}"
 
 
 def review(root, env):
@@ -23,8 +30,19 @@ def review(root, env):
     if not heading or not changes.strip():
         raise ValueError("Start release/changelog.md with '# Gearbrew X.Y.Z beta' or '# Gearbrew X.Y.Z release' and add notes")
     version, channel = heading.groups()
-    if env.get("GITHUB_EVENT_NAME") == "push" and env.get("GITHUB_REF") != f"refs/tags/v{version}":
-        raise ValueError(f"Expected a new v{version} tag for these release notes")
+    if env.get("GITHUB_EVENT_NAME") == "push":
+        ref = env.get("GITHUB_REF")
+        if ref == MAIN:
+            version = main_version(version, env.get("GITHUB_RUN_NUMBER", ""))
+            commit = env.get("GITHUB_SHA", "")
+            if not re.fullmatch(r"[0-9a-f]{40}", commit):
+                raise ValueError("Expected the main commit SHA")
+            changes = changes.partition("\n## Also included from ")[0].strip()
+            notes = (f"# Gearbrew {version} {channel}\n\n"
+                     f"[View changes on GitHub](https://github.com/quareth/gearbrew/commit/{commit})\n\n"
+                     f"{changes}")
+        elif ref != f"refs/tags/v{version}":
+            raise ValueError(f"Expected main or a new v{version} tag for these release notes")
 
     target = json.loads((root / "tools/forever.json").read_bytes())
     build = target["build"]
@@ -73,10 +91,16 @@ def request(method, path, token, body=None, content_type=None):
 
 def submit(env, filename, data, build, metadata):
     version = filename.removeprefix("Gearbrew-").removesuffix(".zip")
+    ref, mode = env.get("GITHUB_REF"), env.get("CURSEFORGE_PUBLISH")
+    # Keep the original 'true' setting tag-only. Switching existing installations
+    # to continuous delivery requires an explicit change to 'main'.
+    tag = mode == "true" and ref == f"refs/tags/v{version}"
+    main = (mode == "main" and ref == MAIN
+            and re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+\.[1-9][0-9]*", version)
+            and version.rsplit(".", 1)[1] == env.get("GITHUB_RUN_NUMBER"))
     if (env.get("GITHUB_ACTIONS") != "true" or env.get("GITHUB_EVENT_NAME") != "push"
-            or env.get("GITHUB_RUN_ATTEMPT") != "1" or env.get("CURSEFORGE_PUBLISH") != "true"
-            or env.get("GITHUB_REF") != f"refs/tags/v{version}"):
-        raise ValueError("Upload requires the first run of an enabled version tag push")
+            or env.get("GITHUB_RUN_ATTEMPT") != "1" or not (tag or main)):
+        raise ValueError("Upload requires the first run of an enabled main or version tag push")
     if sha256(data).hexdigest() != env.get("EXPECTED_SHA256"):
         raise ValueError("ZIP differs from the tested artifact")
     project = env.get("CURSEFORGE_PROJECT_ID", "")
@@ -111,7 +135,7 @@ def main():
         file_id = submit(env, filename, data, build, metadata)
         message += f"\n\nSubmitted CurseForge file {file_id}. Check moderation status in Files."
     else:
-        message += "\n\nPackage checked offline. Only an enabled tag run has a separate upload job."
+        message += "\n\nPackage checked offline. Only an enabled push has a separate upload job."
         if env.get("GITHUB_OUTPUT"):
             with open(env["GITHUB_OUTPUT"], "a") as out:
                 print(f"filename={filename}\ndigest={digest}", file=out)

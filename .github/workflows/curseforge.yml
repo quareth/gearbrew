@@ -2,6 +2,7 @@ name: Gearbrew on CurseForge
 
 on:
   push:
+    branches: [main]
     tags: ['v[0-9]+.[0-9]+.[0-9]+']
   workflow_dispatch: {} # Rehearsal only, even when run against a tag.
 
@@ -10,14 +11,15 @@ permissions:
 
 concurrency:
   group: gearbrew-curseforge-${{ github.ref }}
-  cancel-in-progress: false
+  # Keep rapid pushes in the queue while the previous ZIP is being submitted.
+  queue: max
 
 jobs:
   package:
     if: >-
-      !github.event.repository.fork &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.created && !github.event.deleted && !github.event.forced))
+      github.event_name == 'workflow_dispatch' ||
+      (github.ref == 'refs/heads/main' && !github.event.deleted) ||
+      (github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced)
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -27,17 +29,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-          fetch-depth: 0
+          fetch-depth: ${{ github.ref_type == 'tag' && '0' || '1' }}
       - name: Check that the release commit is on main
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref_type == 'tag'
         run: git merge-base --is-ancestor HEAD origin/main
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - run: 'python -m pip install --only-binary=:all: -r requirements-dev.txt'
       - name: Test the source and the extracted ZIP
-        run: python tools/check.py --package
-      - name: Check tag, channel and archive
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]]; then
+            python tools/check.py --package --main-build "$GITHUB_RUN_NUMBER"
+          else
+            python tools/check.py --package
+          fi
+      - name: Check version, channel and archive
         id: review
         run: python tools/curseforge.py
       - name: Keep the install ZIP for review
@@ -51,8 +58,10 @@ jobs:
   publish:
     needs: package
     if: >-
-      github.event_name == 'push' && github.ref_type == 'tag' &&
-      github.run_attempt == 1 && vars.CURSEFORGE_PUBLISH == 'true'
+      github.event_name == 'push' && github.run_attempt == 1 &&
+      !github.event.repository.fork && !github.event.deleted && !github.event.forced &&
+      ((github.ref == 'refs/heads/main' && vars.CURSEFORGE_PUBLISH == 'main') ||
+       (github.ref_type == 'tag' && github.event.created && vars.CURSEFORGE_PUBLISH == 'true'))
     runs-on: ubuntu-latest
     timeout-minutes: 3
     environment: curseforge
