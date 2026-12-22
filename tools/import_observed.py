@@ -15,12 +15,10 @@ if __package__:
 else:
     import import_eg as eg
 
-# This historical simulator is retained for the separately observed subset.
-SIM = "wowsims/forever/958a29775e6d7964f329f4f13c4669b814796a5b"
+SIM = eg.sources.revision("simulator")
 LIB = eg.sources.revision("recipes")
 FILES = {
-    "wowsim.json": (SIM + "/assets/database/db.json",
-                    "489126a7e1e992d2af454609322c055fb825d2d0ca5108541badda095233d205"),
+    "phase1.json": eg.sources.single_file("simulator"),
     "recipe": eg.sources.single_file("recipes"),
 }
 PROFESSIONS = {1: (171, "Alchemy"), 2: (164, "Blacksmithing"), 3: (333, "Enchanting"),
@@ -135,6 +133,13 @@ def identify(w, check):
         return
     classes = set(w.get("classAllowlist", []))
     allowed = {i for i in CLASSES if check.get("cl", 0) & (1 << (i-1))}
+    # The class restriction is on the Helm of Latent Power quest (7668).
+    # Its item mask is empty. Require the exact reported restriction and
+    # matching quest before allowing the narrower eligibility.
+    if (w["id"] == 18807 and classes == {7} and not allowed
+            and any(s.get("quest", {}).get("id") == 7668 for s in w.get("sources", []))
+            and any(s.get("t") == "quest" and s.get("id") == 7668 for s in check.get("src", []))):
+        allowed = {7}
     if classes != allowed and not (item.get("class") and not allowed and
                                    classes == {i for i, cls in CLASSES.items() if cls == item["class"]}):
         return
@@ -247,6 +252,10 @@ def select(w, check, routes, scan=None):
 def generate(raw, db, recipe, available, reserved):
     invalid = {int(k) for k, v in raw["item_hotfixes.enUS"]["items"].items() if v["status"] != "valid"}
     available = available | eg.observed(raw) | set(eg.acquisitions(raw))
+    # Preserve the previously observed necklace but drop its old quest clue.
+    # The target comparison labels quest 5530 as NYI.
+    if raw["zen"]["items"].get("13811", {}).get("n") == "Necklace of the Dawn":
+        available.add(13811)
     items = []
     for w in sorted(db, key=lambda x: x["id"]):
         i = w["id"]
@@ -295,7 +304,7 @@ def main():
     if args.fetch:
         args.cache.mkdir(parents=True, exist_ok=True)
     raw = {k: eg.load(args.cache, k, args.fetch) for k in eg.HASHES}
-    db = json.loads(external(args.cache, "wowsim.json", args.fetch))["items"]
+    db = json.loads(external(args.cache, "phase1.json", args.fetch))["items"]
     recipe = recipes(external(args.cache, "recipe", args.fetch))
     data = eg.ROOT / "data"
     existing = [json.loads((data / (file + ".json")).read_text())

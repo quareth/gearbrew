@@ -10,10 +10,10 @@ AREAS = dict(enumerate(("Forest / grassland", "Mountains", "Snow", "Desert", "Sw
 FAMILIES = dict(enumerate(("Naga", "Satyrs", "Aquatic", "Earth elementals", "Fire elementals",
                            "Mountain giants", "Swine", "Plants", "Trolls", "Orcs", "Ogres",
                            "Wolves", "Worgen", "Murlocs", "Furbolgs", "Dwarves", "Dinosaurs",
-                           "Serpentine", "Elves"), 1))
+                           "Serpentine", "Elves", "Winged"), 1))
 KEYS = set(TARGETS.values()) | set(AREAS.values()) | set(FAMILIES.values())
 STATS = {"14": "ap", "5": "spell", "4": "healing", "31": "mp5", "23": "blockRating",
-         "18": "critRating", "12": "spellPenetration"}
+         "18": "critRating", "12": "spellPenetration", "0": "strength", "13": "spirit"}
 # Only these thresholds grant passive power against a specific creature.
 # Other parts of the same sets stay outside the arithmetic.
 POWER_SETS = {
@@ -85,7 +85,7 @@ NOTES = {
     1299631: ("Undead", "Holy proc x2 (105 to 210)"),
     1306622: ("Plants|Undead", "Nature proc x3 (126 to 378)"),
     1295039: ("Beasts|Serpentine", "Fire effect x2"),
-    1307696: ("Dragonkin", "Nature proc x3 (61 to 183)"),
+    1307696: ("Dragonkin|Winged", "Nature proc x3 (61 to 183)"),
     1307940: ("Undead|Demons", "Holy proc x3 (168 to 504)"),
     1307400: ("Beasts", "Insect Swarm extension +2 sec"),
     1308939: ("Beasts", "Flame Shock extension +2 sec"),
@@ -96,8 +96,6 @@ NOTES = {
     1306908: ("Snow", "+3% movement"),
     1294646: ("Desert", "+7% mount speed"),
     1308022: ("Forest / grassland", "Stealth bonus"),
-    1318480: ("Caverns", "+16 Spirit"),
-    1318478: ("Forest / grassland", "+16 Spirit"),
     1306672: ("Swamp", "Health regeneration"),
 }
 
@@ -119,9 +117,47 @@ def valid(entry):
             and all(key in KEYS and isinstance(row, dict) and row and valid_set(key, row) and all(
                 (field == "note" and isinstance(v, str) and 0 < len(v) <= 96 and "|" not in v)
                 or (field in {"unknownAP", "unknownSpell"} and v is True)
-                or (field in {*STATS.values(), "pct", "group", "need", "setAP"} and type(v) is int and 0 < v < 10000)
+                or (field in {*STATS.values(), "resist", "pct", "group", "need", "setAP"} and type(v) is int and 0 < v < 10000)
                 for field, v in row.items()) and not ("unknownAP" in row and "ap" in row)
                 and not ("unknownSpell" in row and "spell" in row) for key, row in rows.items()))
+
+
+def condition_stats(item_id, bonus):
+    """Decode legacy sparse maps or the new zero-based WoWSims UnitStats vectors."""
+    problem = f"Review situational stats for {item_id}"
+    if "unitStats" not in bonus:
+        raw = bonus.get("stats")
+        if not isinstance(raw, dict) or not raw or any(type(v) is not int or v <= 0 for v in raw.values()):
+            raise ValueError(problem)
+        stats = dict(raw)
+    else:
+        unit = bonus["unitStats"]
+        if "stats" in bonus or not isinstance(unit, dict) or set(unit) - {"stats", "pseudoStats"}:
+            raise ValueError(problem)
+
+        def vector(name):
+            values = unit.get(name, [])
+            if not isinstance(values, list) or any(type(v) is not int or v < 0 for v in values):
+                raise ValueError(problem)
+            return {str(i): v for i, v in enumerate(values) if v}
+
+        stats, pseudo = vector("stats"), vector("pseudoStats")
+        # Legguards of Bitter Cold grant a single crit bonus in Snow. The
+        # three channels are alternatives, never three stacking bonuses.
+        if pseudo and (item_id != 278611 or bonus.get("areaType") != 3
+                       or pseudo != {"14": 1, "15": 1, "25": 1} or stats):
+            raise ValueError(problem)
+        if not (stats or pseudo):
+            raise ValueError(problem)
+    if stats.pop("15", None) != stats.get("14"):
+        raise ValueError(problem)
+    resist = [stats.pop(str(n), 0) for n in range(32, 37)]
+    if not stats.keys() <= STATS.keys() or len(set(resist)) != 1:
+        raise ValueError(problem)
+    fields = {STATS[n]: value for n, value in stats.items()}
+    if resist[0]:
+        fields["resist"] = resist[0]
+    return fields
 
 
 def facts(item_id, phase, check):
@@ -157,13 +193,10 @@ def facts(item_id, phase, check):
         for bonus in base.get(group, []):
             keys = ([TARGETS[n] for n in bonus["mobTypes"]] if group == "mobTypeStats"
                     else [AREAS[bonus["areaType"]]])
-            stats = dict(bonus.get("stats", {}))
-            if stats.pop("15", None) != stats.get("14") or not stats.keys() <= STATS.keys():
-                raise ValueError(f"Review situational stats for {item_id}")
+            stats = condition_stats(item_id, bonus)
             for key in keys:
                 row = rows.setdefault(key, {})
-                for number, value in stats.items():
-                    name = STATS[number]
+                for name, value in stats.items():
                     if name in row:
                         raise ValueError(f"Review stacking for {item_id}")
                     row[name] = value

@@ -14,9 +14,9 @@ Try on gear you don’t own, compare stats and find where items drop in **World 
 
 ## Install
 
-**1.14.0 beta** supports all nine classes at level 60 on WoW Forever 1.60.x. No other addons are required.
+**1.14.1 beta** supports all nine classes at level 60 on WoW Forever 1.60.x. No other addons are required.
 
-1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.14.0.zip`, extract it directly.
+1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.14.1.zip`, extract it directly.
 2. Copy just **Gearbrew** and **Gearbrew_Catalog** into your Forever installation’s `Interface/AddOns/` folder. Replace both folders when updating.
 3. Enable both addons at character selection. Outside combat, click the minimap flask or type `/gc`.
 
@@ -34,7 +34,7 @@ Try on gear you don’t own, compare stats and find where items drop in **World 
 
 ## Coverage
 
-The [catalog](data/coverage.json) covers 4,434 pieces of gear, including 424 raid items. Some drops and effects are still missing. Item data has been reviewed for builds 71427 and 71542. On other compatible builds, Gearbrew checks selected pieces against the client. A `~` marks an estimate and a `?` means a value is unknown.
+The [71542 catalog](data/coverage.json) covers 5,049 pieces of gear, including 460 raid items. Some drops and effects are still missing. Item data has been reviewed for builds 71427 and 71542. On other compatible builds, Gearbrew checks selected pieces against the client. A `~` marks an estimate and a `?` means a value is unknown.
 
 [Report missing gear](https://github.com/quareth/gearbrew/issues/new?template=item_data.md) · [Contribute](CONTRIBUTING.md) · [Test coverage](docs/acceptance.md) · [Credits](docs/credits.md)
 

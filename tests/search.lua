@@ -335,10 +335,10 @@ for class in pairs(G.roles) do
     end
 end
 
--- On 71542, numeric corrections must match the order assumed by paging.
+-- On 71427, restored values must match the order assumed by paging.
 -- Check the complete postings, including ties and the unknown tail.
 local patched=GearbrewCatalog
-patched:apply71542()
+patched:apply71427()
 for stat,keys in pairs(patched.index.stat) do
     local last=math.huge
     for _,key in ipairs(keys) do

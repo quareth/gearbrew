@@ -1,4 +1,4 @@
-"""Import earlier Forever source observations with corroboration on 71427.
+"""Import earlier Forever source observations with corroboration on the target build.
 
 Run with --fetch only to populate an external cache. No addon dependencies.
 """
@@ -178,7 +178,8 @@ def drop_clue(npc, by_npc, pos):
     hint = HINT.get(npc, f"NPC #{npc}")
     area = by_npc.get(npc)
     if area in DUNGEONS:
-        return dict(kind="Raid" if area == 249 else "Dungeon", label=f"{DUNGEONS[area]} → {hint}")
+        name = "Upper Blackrock Spire" if area == 229 and npc in (9816, 10429, 10430, 10363) else DUNGEONS[area]
+        return dict(kind="Raid" if area == 249 else "Dungeon", label=f"{name} → {hint}")
     if pos:
         return dict(kind="World", uiMapID=pos[0], label=f"World drop → {hint} ({pos[1]})")
 
@@ -299,7 +300,7 @@ def main():
         args.cache.mkdir(parents=True, exist_ok=True)
     history = {k: load(args.cache, k, args.fetch) for k in DIGESTS}
     zen = eg.load(args.cache, "zen", args.fetch)
-    simulator = json.loads(observed.external(args.cache, "wowsim.json", args.fetch))["items"]
+    simulator = json.loads(observed.external(args.cache, "phase1.json", args.fetch))["items"]
     quests = eg.load(args.cache, "quests.enUS", args.fetch)["quests"]
     current = eg.load(args.cache, "item_hotfixes.enUS", args.fetch)["items"]
     banned = {int(k) for k, v in current.items() if v["status"] != "valid"}
@@ -314,7 +315,7 @@ def main():
         provenance=dict(owner="Efficient Games", url=f"https://github.com/{eg.EG}/tree/{eg.COMMIT}/data/wowf",
                         version=eg.REVISION, date=eg.sources.DATE, license="CC BY 4.0 for EG observations. Additional factual recipe annotations.",
                         attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-                        transformations="Selected earlier vendor offers and confirmed drops with 71427 agreement. Original labels, 15 craft associations checked with LibForeverRecipes and faction-specific quest rewards checked against Zenial Gear Data or WoW Forever Simulator. See docs/routes.md.",
+                        transformations="Selected earlier vendor offers and confirmed drops with target build agreement. Original labels, 15 craft associations checked with LibForeverRecipes and faction-specific quest rewards checked against Zenial Gear Data or WoW Forever Simulator. See docs/routes.md.",
                         fields="Item, NPC, encounter, recipe, quest, faction, map, route, coordinates and observed Forever build.",
                         units="Map positions as rounded percentages. No prices or drop chances.",
                         restrictions="CC BY covers contributed observations. Game content belongs to Blizzard."),

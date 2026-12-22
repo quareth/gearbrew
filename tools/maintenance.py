@@ -22,7 +22,7 @@ else:
 
 ROOT = sources.ROOT
 DATA = ("eg-link", "routes", "observed", "forever", "browse", "coverage")
-CANDIDATE = ("tools/forever.json", "docs/credits.md", "Gearbrew_Catalog/Data.lua",
+CANDIDATE = ("tools/forever.json", "tools/legacy71427.json", "docs/credits.md", "Gearbrew_Catalog/Data.lua",
              *(f"data/{name}.json" for name in DATA))
 SHA = re.compile("[a-f0-9]{40}")
 BUILD = re.compile(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,8}")
@@ -101,7 +101,7 @@ def fingerprint(plan):
     # Upstream docs-only commits do not invalidate a previously checked snapshot.
     files = {name: update["files"] for name, update in plan["changes"].items()}
     h = sha256(json.dumps(files, sort_keys=True).encode())
-    for path in [sources.LOCK, ROOT / "requirements-dev.txt", ROOT / "README.md", ROOT / "LICENSE",
+    for path in [sources.LOCK, ROOT / "tools/legacy71427.json", ROOT / "requirements-dev.txt", ROOT / "README.md", ROOT / "LICENSE",
                  ROOT / "docs/credits.md",
                  ROOT / "Gearbrew/Gearbrew.toc", *sorted((ROOT / "data").glob("*.json")),
                  *sorted((ROOT / "Gearbrew").glob("*.lua")), *sorted((ROOT / "tools").glob("*.py")),
@@ -291,6 +291,9 @@ def prepare(plan, out, read=fetch, cache=None):
                     a, b = old[group][key], new[group][key]
                     fields = " " + ", ".join(changed_fields(a, b))
                 stream.write(f"{group} {key} {kind}{fields}\n")
+        # Recompute the reverse diff from the previous checkout only after
+        # material changes. The frozen client must keep its exact contents.
+        subprocess.run([sys.executable, "tools/legacy.py", str(ROOT / "data")], cwd=work, check=True)
         subprocess.run([sys.executable, "tools/catalog.py"], cwd=work, check=True)
         subprocess.run([sys.executable, "tools/check.py", "--package"], cwd=work, check=True)
         for name in CANDIDATE:

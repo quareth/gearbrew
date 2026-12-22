@@ -2,11 +2,11 @@
 
 Use **Discover → Creatures & areas** to find items across slots. Use the **Targets** and **Areas & time** rows beside your stats to compare outfits and filter the current slot. The [player guide](player.md#compare-target-bonuses) covers the controls.
 
-## Coverage in 1.14.0
+## Coverage in 1.14.1
 
-On build 71542 the reviewed corrections resolve the 16 disputed creature bonuses in the original snapshot. The set of searchable items and their target and area tags stays the same.
+Build 71542 has **273 distinct items** across 44 filters in the [coverage report](../data/coverage.json). Before eligibility checks there are 34 Beast items, one Giant item, 46 Undead items, one Winged item and 11 Forest / grassland items. Counts overlap. A set member, a proc or a narrow restriction can qualify for discovery. Only supported passive damage modifiers enter the hit calculation.
 
-The build 71427 snapshot contains **262 distinct items** with at least one supported condition. The [coverage report](../data/coverage.json) lists the 43 filter counts under `contributors.situation`. Before eligibility checks there are 34 Beast items, one Giant item, 45 Undead items and 11 Forest / grassland items. Counts overlap. A set member, an occasional effect or a narrow restriction can qualify an item for discovery. Only supported passive damage modifiers enter the hit calculation.
+The preserved 71427 snapshot has 262 pieces across 43 filters. Its 16 disputed bonuses stay uncertain on that build.
 
 The sheet compares eight creature types and **Other**. One optional area, season or time applies to every target. The 17 area and time rows show the effects of each condition independently. Narrow families such as Trolls and Wolves have their own filters. A Troll-only proc cannot apply to all Humanoids. Choose the area manually. The addon does not infer biome from the zone name, poll the current target or subscribe to combat events.
 
@@ -21,7 +21,8 @@ The sheet compares eight creature types and **Other**. One optional area, season
 | Seal / Rune of the Dawn, 13209 / 19812 | The seal grants 78 AP against Undead. The rune grants up to 46 spell damage. Both point to quest 5213 and share equip category 498. The preview allows one. |
 | Tenets of the Silver Hand, 249397 | A Paladin's 1% modifier multiplies the eligible hit after the power increment. |
 | Scarlet Crusade, set 163 | Three distinct pieces add 30 AP against Undead once. Four pieces also unlock a Holy damage proc with triple damage against Undead. The proc stays out of the hit estimate. |
-| Beastbreaker, 278222 | The pinned database and comparison disagree (24 vs. 15). The item is visible. The affected AP and hit comparisons show **?**. |
+| Beastbreaker, 278222 | The two sources agree on 24 AP against Beasts on 71542. Build 71427 still shows **?** for the disputed bonus. |
+| Secare’alas, 278461 | The Nature proc triples against Dragonkin or Winged targets. Both filters find the item. The proc contributes no passive hit damage. |
 
 ## What the numbers mean
 
@@ -41,14 +42,14 @@ These are transparent weapon estimates before mitigation. They exclude ability c
 
 ## Research and patch checks
 
-The primary reference is the [WoWSims Forever database](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/assets/database/db.json) pinned in [the source lock](../tools/forever.json). The [credits](credits.md#creature-and-area-bonuses) identify the secondary comparison and licenses. These are community sources. No combat logs or live client checks were performed here.
+The primary reference is the [WoWSims Forever database](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/assets/database/db.json) pinned in [the source lock](../tools/forever.json). The [credits](credits.md#creature-and-area-bonuses) identify the secondary comparison and licenses. These are community sources. No combat logs or live client checks were performed here.
 
-- The [type definitions](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/proto/common.proto) distinguish creature types, creature families and areas. [Area spell groups](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/core/spelldata/area.go) include terrain conditions. Use phase-one base scaling option zero, keeping ordinary stats separate from the extra rows.
-- [Tooltip review EV-0111](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/docs/evidence/EV-0111-seal-of-the-dawn-tooltip-creature-type-stats.md) checks creature power and the two Dawn rewards. Its test build is unspecified. The [Paladin modifier test](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/paladin/retribution/items_versus_test.go#L72-L83) checks the Undead percentage.
-- [Weapon arithmetic](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/core/attack.go#L157-L167) and the [default divisor](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/core/constants.go#L33) support a normal weapon swing. Two inputs agree on 793 weapon intervals and on the usable mean damage for 500 melee weapons. Disputed endpoints do not invalidate an agreed interval.
-- Review [spell records](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/core/spelldata/spells_auto_gen.go), [authored set effects](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/common/forever/items_sets.go) and [generated set effects](https://github.com/wowsims/forever/blob/30719d894e2140f8041bc0dbc976c8dfafbecade/sim/common/forever/item_sets_auto_gen.go) when revising [the importer](../tools/situations.py). The four situational AP thresholds belong to sets 161, 163, 261 and 2099. The normal stat evaluator's set coverage is tracked separately.
+- The [type definitions](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/proto/common.proto) distinguish creature types, creature families and areas. [Area spell groups](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/core/spelldata/area.go) include terrain conditions. Use phase-one base scaling option zero, keeping ordinary stats separate from the extra rows.
+- [Tooltip review EV-0111](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/docs/evidence/EV-0111-seal-of-the-dawn-tooltip-creature-type-stats.md) checks creature power and the two Dawn rewards. Its test build is unspecified. The [Paladin modifier test](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/paladin/retribution/items_versus_test.go#L72-L83) checks the Undead percentage.
+- [Weapon arithmetic](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/core/attack.go#L157-L167) and the [default divisor](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/core/constants.go#L33) support a normal weapon swing. Two inputs agree on 923 weapon intervals and on the usable mean damage for 621 melee weapons. Disputed endpoints do not invalidate an agreed interval.
+- Review [spell records](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/core/spelldata/spells_auto_gen.go), [authored set effects](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/common/forever/items_sets.go) and [generated set effects](https://github.com/wowsims/forever/blob/41895b4609e47efb03d9e3c3c7f58089e6f9869a/sim/common/forever/item_sets_auto_gen.go) when revising [the importer](../tools/situations.py). The four situational AP thresholds belong to sets 161, 163, 261 and 2099. The normal stat evaluator's set coverage is tracked separately.
 
-The [existing maintenance job](maintenance.md) regenerates these facts during the browse import without another scheduled job. Check the affected presets, 16 current disputed IDs under `situationalUnknowns`, newly named types, explicit spell notes and set thresholds when reviewing a patch. New spells or rule changes can require manual review even when an item ID survives. Verify against live tooltips before publication.
+The [existing maintenance job](maintenance.md) regenerates these facts during the browse import without another scheduled job. Check the affected presets, any disputed IDs under `situationalUnknowns`, newly named types, explicit spell notes and set thresholds when reviewing a patch. New spells or rule changes can require manual review even when an item ID survives. Verify against live tooltips before publication.
 
 ## Check in game
 

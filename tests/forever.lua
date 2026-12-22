@@ -3,8 +3,8 @@ local G=...
 assert(loadfile("Gearbrew_Catalog/Data.lua"))()
 local c=GearbrewCatalog
 local function gear(id) return assert(c.items[c.byId[id]],"Missing item "..id) end
-assert(gear(266151).stats.intellect==36 and gear(266153).itemLevel==65)
-assert(gear(278222).situations.Beasts.unknownAP and not gear(278222).situations.Beasts.ap)
+assert(gear(266151).stats.intellect==38 and gear(266153).itemLevel==72)
+assert(gear(278222).situations.Beasts.ap==24)
 local eye=gear(12587)
 assert(eye.armorType=="Leather" and eye.slot==1 and eye.level==58)
 assert(eye.stats.critRating==21 and eye.stats.hitRating==5 and not eye.stats.crit)
@@ -77,7 +77,37 @@ do
     q.slot=1
     assert(not next(browse("PALADIN",q,true)))
 end
+-- D1–D8, V01, V13–16, V29–32. Check the actual live pages, not only
+-- membership in the import. Keep boss reports apart from unplaced gear.
+local umbrinoth=browse("PALADIN",{armorType="Plate",stat="expertise",sources={Raid=true}})
+for _,id in ipairs({278613,278685}) do
+    assert(umbrinoth[id].source=="Barrow Deeps → Umbrinoth (reported)")
+    assert(not umbrinoth[id].route.npcID)
+end
+assert(browse("PALADIN",{terms=G.nameTerms("Pit Lord Pauldrons"),slot=3},true)[278613])
+assert(browse("PALADIN",{terms=G.nameTerms("Armplates of Dominion"),slot=9},true)[278685])
+assert(not browse("MAGE",{terms=G.nameTerms("Pit Lord Pauldrons")})[278613])
+assert(not c.byId[278987]) -- invalid hotfix
+assert(browse("PALADIN",{slot=9,stat="haste",terms=G.nameTerms("destructive bindings")},true)[278948])
+assert(browse("PALADIN",{slot=6,stat="spellDamage",armorType="Plate"},true)[278989])
+assert(browse("PALADIN",{slot=13,terms=G.nameTerms("ravenlocks war horn")},true)[286014])
+for _,id in ipairs({278948,278989,286014}) do
+    assert(not next(gear(id).sources))
+end
+local grips=browse("PALADIN",{slot=10,terms=G.nameTerms("grips fading life")},true)[278239]
+assert(grips.result.totals.stamina==100 and grips.result.delta.stamina==-20)
+assert(gear(269027).unknown.stamina and gear(269027).statHints.stamina and not gear(269027).stats.stamina)
 local raids=browse("PALADIN",{sources={Raid=true}})
+assert(raids[278556] and raids[278678] and raids[278944])
+assert(raids[278961].result.totals.natureResistance==16)
+assert(not raids[278948] and not raids[278989] and not raids[286014])
+-- Restore the older client and test its original behavior, including the
+-- on-demand resolution of a stat which is now known on the live build.
+c:apply71427()
+assert(not c.byId[278613] and not c.byId[278685])
+assert(gear(266151).stats.intellect==36 and gear(266153).itemLevel==65)
+assert(gear(278222).situations.Beasts.unknownAP and not gear(278222).situations.Beasts.ap)
+raids=browse("PALADIN",{sources={Raid=true}})
 assert(not raids[12587] and raids[278555].source:find("Chillhowl") and raids[17067].source:find("Onyxia"))
 assert(raids[278203].source:find("Bandalar") and raids[280925].item.unverifiedSet==2106)
 assert(raids[278446].source=="Hyjal Summit → Council of Thorns (reported)")

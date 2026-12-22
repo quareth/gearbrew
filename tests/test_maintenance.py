@@ -7,7 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from tools import catalog, maintenance as m, sources
+from tools import catalog, legacy, maintenance as m, sources
 
 
 class MaintenanceTests(unittest.TestCase):
@@ -126,6 +126,24 @@ class MaintenanceTests(unittest.TestCase):
         self.assertIn(13209, presets["Undead Slayer"])
         self.assertIn(11629, presets["Beastslayer"])
 
+    def test_legacy_rebase_keeps_exact_release_facts(self):
+        live, _ = catalog.read(catalog.ROOT / "data")
+        diff = json.loads(legacy.PATH.read_bytes())
+        old = legacy.restore(live, diff)
+        # All 71427 item fields, sets, clues and lookups from 1.14.0.
+        self.assertEqual(legacy.signature(old), "576995e7bb9f6321bea73f273d8b3ca24ef9f6ddd13da69d010ea2bc1a9903e8")
+        self.assertEqual(len(old["byId"]), 4434)
+        self.assertNotIn(278613, old["byId"])
+        self.assertIn("tools/legacy71427.json", m.CANDIDATE)
+        live["items"].pop("item:12587")
+        live["byId"].pop(12587)
+        with self.assertRaises(ValueError):
+            legacy.restore(live, diff)
+        with TemporaryDirectory() as folder:
+            output = Path(folder) / "legacy.json"
+            legacy.write(live, old, output)
+            self.assertEqual(legacy.restore(live, json.loads(output.read_bytes())), old)
+
     def test_pins_and_runtime_guards_match(self):
         self.assertEqual(catalog.BUILD, sources.BUILD)
         for name, src in sources.TARGET["sources"].items():
@@ -147,10 +165,10 @@ class MaintenanceTests(unittest.TestCase):
             version, build, sources.TARGET["interface"])
         self.assertTrue(namespace.Client.safe()[0])
         choose = namespace.Client.catalogBuild
-        for reviewed in (build, "71542"):
+        for reviewed in ("71427", build):
             self.assertEqual(choose(reviewed, version), (reviewed, False))
         for number in ("71091", "71428", "71541"):
-            self.assertEqual(choose(number, version), (build, True))
+            self.assertEqual(choose(number, version), ("71427", True))
         self.assertEqual(choose("99999", version), ("71542", True))
         self.assertEqual(choose("71600", "1.60.2"), ("71542", True))
         self.assertIsNone(choose("bad", version))

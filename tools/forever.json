@@ -1,32 +1,32 @@
 {
-  "build": "1.60.1.71427",
+  "build": "1.60.1.71542",
   "interface": 16001,
   "project": 18,
-  "date": "2026-12-16",
+  "date": "2026-12-22",
   "sources": {
     "eg": {
       "repo": "JIVESCORP/eg-link-output-wowf",
-      "commit": "10a59951564df3202e9765eb305c0465c7966eb0",
+      "commit": "36695d3301cdd49d4787ae2cca20547ae95e7a7e",
       "files": {
         "data/wowf/{build}/loot.json": {
-          "sha256": "92fbd06f47472b64dc5cf67b7c392a5c2474b833252bdb57abf848088018c457",
-          "blob": "4a353066a2d4276fdc999ab620218a14ba6de4f9"
+          "sha256": "c6accbe3a1e408d2f905a1a89ce85568b29e15a5658376efffccf6fcdc67d2e5",
+          "blob": "4b48d5162e198321c08d8ec48ffa0e726e968bed"
         },
         "data/wowf/{build}/vendors.json": {
-          "sha256": "3a808a37ed420a1fbee17f8ccbf8c16a2d2b7000fbd99bffab42c1e0252f96ab",
-          "blob": "50697d12b62cd07672b09d0b12373fb9a4e117f7"
+          "sha256": "a0527c5d178eb3ca38db3ec498dfcac6ee5c23b8c9de5b4c1a9c956872802263",
+          "blob": "059fdb3c948ebd15c22878eee636a1597fe44fbf"
         },
         "data/wowf/{build}/quests.enUS.json": {
-          "sha256": "e6e7afa95ac5818f2320f9ba9f86ee2753a8b5d56d9a78491c5f4c022071c56a",
-          "blob": "86d7a36e11862fb87c5b836edbcdf349a0fd87e3"
+          "sha256": "61171002891a6abe10a19da0014f8c8cbca8e6aea8f6c3a23d43452e7c12446c",
+          "blob": "a71a35bfdab00ee924c8b78cd7f382c7c4e01723"
         },
         "data/wowf/{build}/item_hotfixes.enUS.json": {
-          "sha256": "819e478c39c3f08210f00a8b4d3c7d08e4dcd38a3e358bf2303a1cc37a15b973",
-          "blob": "9c91d07e1f638be17ea5fb7139616d14ff1efda2"
+          "sha256": "4f36988f6dd3c7f8f46ff17f3bd365b60ea6555d23140d8d616a9a25e3871e7c",
+          "blob": "ba28596f3ecf2f768c2801fa8a61e6d9361737cb"
         },
         "data/wowf/{build}/durability.json": {
-          "sha256": "d8d5db3ffb175a45462d51afce09c3b68920698ba2e46024a2b86a5c7fe1b411",
-          "blob": "1de931f2791bf7f227c22608e6d1aa2d70120443"
+          "sha256": "37aafa019e4b3b9df0ae7f7dc79439ba8e80d4e996555c535129ad08f6838a1a",
+          "blob": "0c93958b52f1a21f1ce3468abd865dbc36cba9c1"
         }
       },
       "notices": {
@@ -35,11 +35,11 @@
     },
     "comparison": {
       "repo": "KennoBe/Zenial-Gear-Data",
-      "commit": "516e03ad1c775226994972b71effb7327cefa791",
+      "commit": "9af1cc2f0424630e45b16c87e1d813965566a64a",
       "files": {
         "data/gear.json": {
-          "sha256": "53ee3c60e8df1a1c2bc4d86c55f77645e2fba9c35a854ef79f02877ec8c6862f",
-          "blob": "683afca4a56c677a77f89357fec1549535d312b9"
+          "sha256": "da3b0e9b032c79b853768d57a0cd2dff5e6651ae11cef3a7567299e6b191f82d",
+          "blob": "f9e5b04742f289150e7aaefab5d3293dce559cc2"
         }
       },
       "notices": {
@@ -48,11 +48,11 @@
     },
     "recipes": {
       "repo": "Spotnick2/LibForeverRecipes",
-      "commit": "12986f758ed879e1117b11ca5842502467039c95",
+      "commit": "1b4c41c64374dd047ac4e013cff7f5598b1e5aa0",
       "files": {
         "LibForeverRecipes.lua": {
-          "sha256": "21c3139485734bd52a5547b2a2955a65379c42442f76de277ee53cfb226a423e",
-          "blob": "3f505f2316f5fd79737ca2e8b21639e585ccfa2f"
+          "sha256": "52584443746c019f1cf1914b434259a8f879656f9f875354336bb3af579edbca",
+          "blob": "64302e58e825e1e838aee5373bc5c5db563251be"
         }
       },
       "notices": {
@@ -61,11 +61,11 @@
     },
     "simulator": {
       "repo": "wowsims/forever",
-      "commit": "30719d894e2140f8041bc0dbc976c8dfafbecade",
+      "commit": "41895b4609e47efb03d9e3c3c7f58089e6f9869a",
       "files": {
         "assets/database/db.json": {
-          "sha256": "68f4b30b0d72bf66f9cc661ed1348d6605fd2c56ca3fc3e3d3ea759ab3517311",
-          "blob": "9bed146be6f7fd303ad7a91d153d577d87c95fe3"
+          "sha256": "9a9d6ab237d58d112b5d1d73e4e19c02760e665f1416c8fcd2d4cf897b93c214",
+          "blob": "4715d36514a42ee285f6cfeb4e7561909a923311"
         }
       },
       "notices": {
@@ -87,29 +87,29 @@
     },
     "loot": {
       "repo": "Danpiel/LibForeverLoot",
-      "commit": "cb424b66751cbef48a3e5ad8b0df72f93f21f058",
+      "commit": "04f181afe707756a6a39ed7454579c580e4b5d27",
       "files": {
         "dataset/forever-loot.json": {
-          "sha256": "5bfc5d033950af510ef91b6c001bbc52b47429fade2174e23fd6eb26cc5fbac3",
-          "blob": "9abf9d40587d3e491f2db0c71908a315d0f84bac"
+          "sha256": "487119f7314cf502fac22eb254f4c6c838f6274dddb53e7073e54251e03f9965",
+          "blob": "3adf448ab56fbaa30c11765b68fac490f46adc0a"
         }
       },
       "notices": {
         "LICENSE": "e218cf891f06a20f0e4a0cc0aa8fb3a54ede96b6",
-        "NOTICE.md": "55e8b6bb040deba5078074cfe216a9192e38cc2a"
+        "NOTICE.md": "dc4c0db0f4959a938c3e60e6db2ad517dd748bd0"
       }
     },
     "spyglass": {
       "repo": "Karl-HeinzSchneider/WoW-Spyglass",
-      "commit": "d71af821afa7935829f5b4de035d5412e17ab32e",
+      "commit": "356906f6e5542f48afef50dd7e10036f65735632",
       "files": {
         ".contribute/data/raids/hyjal_summit.json": {
-          "sha256": "f079d388c0d46bec84b1eda33caade8b5d3251b6ed8542d633e7e24d72f6fd7f",
-          "blob": "d1eacfb65601a8a335cb85bf8e1e50ec3d4e1546"
+          "sha256": "07905c049f8056e46171760d18572cdb0097d57a21d085de2dcb2bf10c6495fd",
+          "blob": "d1fcaeba69f65e9eed0760440657a1e7d639dc48"
         },
         ".contribute/data/raids/the_barrow_deeps.json": {
-          "sha256": "ff72757e30e73c88ec43a283dffa27948416787030e1a28f003c1b44e6f7d5f2",
-          "blob": "bdb7bbc82ed7f7bbcf6cf2ccc3743f4cd0d2f81c"
+          "sha256": "ddd1732708b37c80a5fc9b53f87b6732c5601f303243469c2929c97b0a144eb5",
+          "blob": "c7358024fedfd8b55a8dfb98ab69d6913a917ade"
         },
         ".contribute/data/raids/onyxias_lair.json": {
           "sha256": "51c3000dc67c7ed6597c4c0593311f0512d0be5b5d51b6c982dc19694a359c5d",

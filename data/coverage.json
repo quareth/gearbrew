@@ -1,12 +1,12 @@
 {
-  "build": "1.60.1.71427",
+  "build": "1.60.1.71542",
   "conflicts": [],
   "contributors": {
     "armorType": {
-      "Cloth": 742,
-      "Leather": 751,
-      "Mail": 629,
-      "Plate": 465
+      "Cloth": 828,
+      "Leather": 852,
+      "Mail": 714,
+      "Plate": 559
     },
     "effect": {
       "absorb": 3,
@@ -31,24 +31,24 @@
       "Autumn": 1,
       "Beasts": 34,
       "Caverns": 1,
-      "Cities / strongholds": 15,
+      "Cities / strongholds": 16,
       "Day": 1,
-      "Demons": 22,
+      "Demons": 26,
       "Desert": 2,
       "Dinosaurs": 1,
-      "Dragonkin": 11,
+      "Dragonkin": 12,
       "Dwarves": 1,
       "Earth elementals": 4,
-      "Elementals": 17,
+      "Elementals": 18,
       "Elves": 1,
       "Fire elementals": 1,
       "Forest / grassland": 11,
       "Furbolgs": 1,
       "Giants": 1,
       "Haunted": 10,
-      "Humanoids": 42,
+      "Humanoids": 44,
       "Mechanical": 3,
-      "Mountains": 3,
+      "Mountains": 4,
       "Murlocs": 1,
       "Naga": 1,
       "Night": 5,
@@ -63,645 +63,211 @@
       "Swamp": 7,
       "Swine": 2,
       "Trolls": 3,
-      "Undead": 45,
+      "Undead": 46,
       "Volcanic": 1,
       "Wasteland": 8,
       "Water": 1,
+      "Winged": 1,
       "Winter": 1,
       "Wolves": 1,
       "Worgen": 1
     },
     "source": {
       "Craft": 881,
-      "Dungeon": 1405,
+      "Dungeon": 1407,
       "PvP": 338,
-      "Quest": 1010,
-      "Raid": 424,
-      "Reputation": 235,
+      "Quest": 1042,
+      "Raid": 460,
+      "Reputation": 233,
       "Trade": 31,
-      "Vendor": 344,
-      "World": 22
+      "Vendor": 357,
+      "World": 617
     },
     "stat": {
-      "agility": 997,
+      "agility": 1168,
       "arcaneDamage": 32,
-      "arcaneResistance": 50,
-      "armor": 2855,
-      "attackPower": 287,
+      "arcaneResistance": 54,
+      "armor": 3284,
+      "attackPower": 310,
       "block": 19,
       "blockRating": 19,
-      "blockValue": 41,
-      "crit": 326,
-      "critRating": 322,
-      "defense": 229,
-      "defenseRating": 223,
-      "dodge": 63,
-      "dodgeRating": 62,
-      "expertise": 48,
-      "expertiseRating": 48,
-      "fireDamage": 53,
-      "fireResistance": 116,
-      "frostDamage": 43,
-      "frostResistance": 101,
-      "haste": 8,
-      "hasteRating": 8,
-      "healing": 1286,
+      "blockValue": 64,
+      "crit": 356,
+      "critRating": 352,
+      "defense": 245,
+      "defenseRating": 239,
+      "dodge": 64,
+      "dodgeRating": 63,
+      "expertise": 53,
+      "expertiseRating": 53,
+      "fireDamage": 58,
+      "fireResistance": 133,
+      "frostDamage": 45,
+      "frostResistance": 105,
+      "haste": 11,
+      "hasteRating": 11,
+      "healing": 1327,
       "health": 2,
-      "hit": 271,
-      "hitRating": 259,
+      "hit": 282,
+      "hitRating": 270,
       "holyDamage": 29,
-      "hp5": 57,
-      "intellect": 1575,
+      "hp5": 59,
+      "intellect": 1771,
       "mana": 2,
-      "mp5": 161,
-      "natureDamage": 13,
-      "natureResistance": 246,
-      "offHandExpertise": 48,
-      "offHandExpertiseRating": 48,
-      "offHandHit": 266,
-      "offHandHitRating": 259,
-      "parry": 18,
-      "parryRating": 17,
-      "rangedCrit": 323,
-      "rangedCritRating": 322,
-      "rangedExpertise": 48,
-      "rangedExpertiseRating": 48,
-      "rangedHaste": 8,
-      "rangedHasteRating": 8,
-      "rangedHit": 266,
-      "rangedHitRating": 259,
-      "rangedPower": 277,
-      "shadowDamage": 74,
-      "shadowResistance": 122,
+      "mp5": 164,
+      "natureDamage": 14,
+      "natureResistance": 262,
+      "offHandExpertise": 53,
+      "offHandExpertiseRating": 53,
+      "offHandHit": 277,
+      "offHandHitRating": 270,
+      "parry": 19,
+      "parryRating": 18,
+      "rangedCrit": 353,
+      "rangedCritRating": 352,
+      "rangedExpertise": 53,
+      "rangedExpertiseRating": 53,
+      "rangedHaste": 11,
+      "rangedHasteRating": 11,
+      "rangedHit": 277,
+      "rangedHitRating": 270,
+      "rangedPower": 300,
+      "shadowDamage": 77,
+      "shadowResistance": 129,
       "speed": 31,
-      "spellCrit": 324,
-      "spellCritRating": 322,
-      "spellDamage": 1294,
-      "spellHaste": 8,
-      "spellHasteRating": 8,
-      "spellHit": 266,
-      "spellHitRating": 259,
-      "spirit": 1066,
-      "stamina": 2923,
-      "strength": 1169
+      "spellCrit": 354,
+      "spellCritRating": 352,
+      "spellDamage": 1332,
+      "spellHaste": 11,
+      "spellHasteRating": 11,
+      "spellHit": 277,
+      "spellHitRating": 270,
+      "spirit": 1342,
+      "stamina": 3337,
+      "strength": 1380
     }
   },
-  "corroboratedEquipmentRecords": 4434,
+  "corroboratedEquipmentRecords": 5049,
   "enchants": 27,
-  "equipment": 4434,
+  "equipment": 5049,
   "estimated": [],
   "instanceItems": {
     "109": 33,
-    "129": 20,
+    "129": 19,
     "189": 40,
     "209": 33,
-    "229": 64,
-    "230": 93,
-    "249": 17,
+    "229": 63,
+    "230": 91,
+    "249": 32,
     "289": 62,
     "2959": 14,
-    "2970": 25,
+    "2970": 29,
     "2974": 28,
-    "2981": 222,
+    "2981": 279,
     "2994": 15,
     "2998": 14,
     "2999": 12,
     "3001": 34,
-    "3039": 20,
-    "3052": 71,
+    "3039": 22,
+    "3052": 141,
     "3065": 4,
-    "329": 61,
+    "329": 64,
     "33": 19,
     "34": 10,
     "349": 23,
     "36": 15,
     "389": 2,
-    "429": 111,
+    "429": 114,
     "43": 9,
     "47": 21,
     "48": 19,
     "70": 32,
     "90": 17
   },
-  "meanWeaponDamage": 500,
+  "meanWeaponDamage": 621,
   "missingRoutes": [
-    "item:10369",
-    "item:10372",
-    "item:11502",
-    "item:12056",
     "item:12988",
-    "item:13019",
-    "item:13021",
-    "item:13024",
-    "item:13036",
-    "item:13044",
-    "item:13047",
-    "item:13089",
-    "item:13093",
-    "item:13102",
-    "item:13111",
-    "item:14432",
-    "item:14442",
-    "item:14652",
-    "item:14655",
-    "item:14668",
-    "item:14673",
-    "item:14677",
-    "item:14775",
-    "item:14800",
-    "item:14804",
-    "item:14839",
-    "item:14851",
-    "item:15204",
-    "item:15464",
-    "item:15930",
+    "item:13811",
     "item:1624",
-    "item:1714",
-    "item:1716",
-    "item:18337",
-    "item:226780",
-    "item:226784",
-    "item:226789",
-    "item:226793",
-    "item:226797",
-    "item:226802",
-    "item:2276",
-    "item:2277",
     "item:246165",
     "item:263404",
     "item:263430",
-    "item:269027",
     "item:269717",
     "item:274929",
     "item:276887",
     "item:277247",
     "item:277286",
     "item:278002",
-    "item:278556",
-    "item:278665",
-    "item:278965",
-    "item:278966",
-    "item:278971",
-    "item:278976",
-    "item:278978",
-    "item:278979",
-    "item:278980",
-    "item:278981",
-    "item:279498",
-    "item:279499",
-    "item:279503",
+    "item:278948",
+    "item:278989",
     "item:281296",
     "item:281660",
     "item:281666",
     "item:285047",
-    "item:2878",
-    "item:2911",
-    "item:3567",
-    "item:4044",
-    "item:4047",
-    "item:4063",
-    "item:4068",
-    "item:4069",
-    "item:5246",
-    "item:5306",
-    "item:6215",
-    "item:6415",
-    "item:6423",
-    "item:6425",
-    "item:6431",
-    "item:8106",
-    "item:8110",
-    "item:8114",
-    "item:8140",
-    "item:8144",
-    "item:8160",
-    "item:8163",
-    "item:8249",
-    "item:8257",
-    "item:8261",
-    "item:8262",
-    "item:8265",
-    "item:8267",
-    "item:8268",
-    "item:8269",
-    "item:8270",
-    "item:8271",
-    "item:8272",
-    "item:8275",
-    "item:8278",
-    "item:8279",
-    "item:8284",
-    "item:8285",
-    "item:8292",
-    "item:8298",
-    "item:8299",
-    "item:8302",
-    "item:8306",
-    "item:8308",
-    "item:8310",
-    "item:8312",
-    "item:8313",
-    "item:8317",
-    "item:943",
-    "item:9435",
-    "item:9637",
-    "item:9643",
-    "item:9646",
-    "item:9647"
+    "item:286014",
+    "item:8144"
   ],
-  "observedItemIDs": 3674,
+  "observedItemIDs": 4195,
   "partial": true,
   "recordsBySource": {
     "browse": 0,
     "effects": 74,
-    "eg-link": 263,
+    "eg-link": 272,
     "eg-mobility": 21,
-    "forever": 1812,
-    "observed": 2291,
+    "forever": 2249,
+    "observed": 2460,
     "routes": 0
   },
   "referenceAudit": {
     "forever": {
       "missingTier1": [],
       "outcomes": {
-        "already in catalog": 2489,
+        "already in catalog": 2659,
         "identity conflict": 80,
-        "included": 1812,
-        "invalid or removed": 4,
-        "item level conflict": 1,
-        "missing or estimated comparison": 18,
-        "no supported route": 1570,
+        "included": 2249,
+        "invalid or removed": 1,
+        "missing or estimated comparison": 16,
+        "no supported route": 991,
         "outside release": 790,
         "random variants": 996,
-        "unreviewed equip limit": 115
+        "unreviewed equip limit": 117
       },
       "reviewedUnplacedIDs": [
-        269027,
-        278556,
-        278665,
-        278965,
-        278966,
-        278971,
-        278976,
-        278978,
-        278979,
-        278980,
-        278981,
-        279498,
-        279499,
-        279503
+        278948,
+        278989,
+        286014
       ],
-      "simulatorIDs": 7875,
+      "simulatorIDs": 7899,
       "spyglassFallbackIDs": [
-        266151,
-        278486,
-        278488,
-        278670,
-        278671,
-        278913,
-        278916,
-        278937,
-        278940,
-        278941,
-        278943,
-        278945,
-        278946,
-        278957,
-        278964,
-        278967,
-        278969,
-        278975,
-        278977,
-        278988,
-        280209
+        266152,
+        278655,
+        278678,
+        278917,
+        278944,
+        278956,
+        278978,
+        279503
       ],
       "tier1IDs": 382
     }
   },
-  "reportedItemLevels": [
-    17064,
-    17067,
-    17068,
-    17075,
-    17078,
-    18202,
-    18203,
-    18205,
-    18813,
-    228162,
-    228165,
-    228166,
-    278202,
-    278209,
-    278216,
-    278217,
-    278218,
-    278219,
-    278220,
-    278221,
-    278222,
-    278223,
-    278224,
-    278226,
-    278227,
-    278228,
-    278229,
-    278254,
-    278255,
-    278256,
-    278257,
-    278258,
-    278259,
-    278260,
-    278263,
-    278264,
-    278266,
-    278267,
-    278268,
-    278269,
-    278272,
-    278273,
-    278274,
-    278275,
-    278277,
-    278278,
-    278280,
-    278294,
-    278295,
-    278296,
-    278297,
-    278298,
-    278305,
-    278312,
-    278313,
-    278314,
-    278315,
-    278316,
-    278317,
-    278318,
-    278319,
-    278320,
-    278321,
-    278322,
-    278323,
-    278389,
-    278390,
-    278392,
-    278393,
-    278394,
-    278395,
-    278405,
-    278407,
-    278408,
-    278409,
-    278410,
-    278411,
-    278412,
-    278427,
-    278428,
-    278429,
-    278430,
-    278431,
-    278432,
-    278433,
-    278434,
-    278435,
-    278436,
-    278438,
-    278439,
-    278440,
-    278441,
-    278442,
-    278443,
-    278444,
-    278445,
-    278446,
-    278447,
-    278448,
-    278449,
-    278450,
-    278451,
-    278452,
-    278453,
-    278454,
-    278455,
-    278456,
-    278457,
-    278458,
-    278459,
-    278460,
-    278461,
-    278463,
-    278464,
-    278473,
-    278474,
-    278475,
-    278476,
-    278477,
-    278478,
-    278480,
-    278481,
-    278486,
-    278487,
-    278495,
-    278520,
-    278522,
-    278526,
-    278537,
-    278539,
-    278540,
-    278541,
-    278542,
-    278544,
-    278545,
-    278546,
-    278547,
-    278548,
-    278549,
-    278550,
-    278551,
-    278552,
-    278553,
-    278555,
-    278614,
-    278658,
-    278659,
-    278660,
-    278661,
-    278664,
-    278666,
-    278667,
-    278668,
-    278669,
-    278927,
-    278928,
-    278929,
-    278930,
-    278931,
-    278932,
-    278933,
-    278934,
-    278935,
-    278936,
-    278938,
-    278939,
-    278942,
-    279482,
-    279488,
-    279489,
-    279490,
-    279491,
-    279492,
-    280205,
-    280206,
-    280208,
-    280209,
-    280210,
-    280211,
-    280213,
-    280450,
-    280451,
-    280452,
-    280453,
-    280454,
-    280455,
-    280872,
-    280875,
-    280876,
-    280877,
-    280878,
-    280879,
-    280882,
-    280883,
-    280886,
-    280887,
-    280888,
-    280889,
-    280893,
-    280894,
-    280895,
-    280896,
-    280897,
-    280898,
-    280899,
-    280900,
-    280901,
-    280902,
-    280903,
-    280904,
-    280905,
-    280906,
-    280907,
-    280908,
-    280909,
-    280910,
-    280912,
-    280913,
-    280914,
-    280915,
-    280917,
-    280918,
-    280919,
-    280920,
-    280921,
-    280922,
-    280923,
-    280924,
-    280925,
-    280926,
-    280927,
-    280928,
-    280929,
-    280930,
-    280931,
-    280932,
-    280933,
-    280934,
-    280935,
-    280936,
-    280937,
-    280938,
-    280939,
-    280940,
-    280941,
-    280942,
-    280944,
-    280945,
-    280947,
-    280949,
-    280950,
-    280951,
-    280952,
-    280953,
-    280954,
-    280955,
-    280956,
-    280957,
-    280958,
-    280959,
-    280960,
-    280961,
-    280962,
-    280963,
-    280965,
-    280967,
-    280971,
-    280974,
-    280976,
-    280977,
-    280986,
-    280987,
-    280988,
-    280989,
-    280990,
-    280991,
-    280992,
-    280993,
-    280994,
-    280995,
-    280996,
-    280997,
-    280998,
-    280999,
-    281000,
-    281001,
-    281002,
-    281003,
-    291869
-  ],
-  "searchableEquipment": 4434,
+  "reportedItemLevels": [],
+  "searchableEquipment": 5049,
   "sets": 4,
-  "situationalEquipment": 262,
-  "situationalUnknowns": [
-    278209,
-    278221,
-    278222,
-    278266,
-    278390,
-    278395,
-    278435,
-    278449,
-    278487,
-    278504,
-    278511,
-    278524,
-    278537,
-    278544,
-    278960,
-    280206
-  ],
+  "situationalEquipment": 273,
+  "situationalUnknowns": [],
   "sources": {
     "browse": {
       "attribution": "WoW Forever Simulator (https://wowsims.com/forever). Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "fields": "Search terms and order, item level, base weapon interval and mean damage, target and area bonuses.",
       "license": "WoWSims software MIT, EG Link observations CC BY 4.0. See docs/credits.md.",
       "owner": "Gearbrew contributors, the wowsims team and Efficient Games",
       "restrictions": "Use client display names and artwork. No tooltip prose or upstream tables.",
       "transformations": "Normalized names, checked levels, isolated passive bonuses from triggered effects, withheld disputed quantities. See docs/situations.md.",
       "units": "Base item level, seconds per swing, extra points or rating. Damage modifiers in percent.",
-      "url": "https://github.com/wowsims/forever/tree/30719d894e2140f8041bc0dbc976c8dfafbecade",
-      "version": "wowsims/forever/30719d894e2140f8041bc0dbc976c8dfafbecade, JIVESCORP/eg-link-output-wowf/10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad, KennoBe/Zenial-Gear-Data/516e03ad1c775226994972b71effb7327cefa791"
+      "url": "https://github.com/wowsims/forever/tree/41895b4609e47efb03d9e3c3c7f58089e6f9869a",
+      "version": "wowsims/forever/41895b4609e47efb03d9e3c3c7f58089e6f9869a, JIVESCORP/eg-link-output-wowf/36695d3301cdd49d4787ae2cca20547ae95e7a7e, historical observations at 4b50025901f5978b3316423de0987830645e38ad, KennoBe/Zenial-Gear-Data/9af1cc2f0424630e45b16c87e1d813965566a64a"
     },
     "effects": {
       "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). References include https://github.com/wowsims/forever, https://github.com/KennoBe/Zenial-Gear-Data and https://github.com/Spotnick2/LibForeverRecipes.",
@@ -710,22 +276,22 @@
       "license": "Original annotations of individual facts. Efficient Games observations under CC BY 4.0.",
       "owner": "Gearbrew contributors",
       "restrictions": "Individual observations and cross-checks only. No upstream software, lists, art or game text. Net run-speed stacking remains unresolved.",
-      "transformations": "Selected game-mechanic facts, grouped by equipped slots, triggers and set sizes. Original explanatory and source clues. See docs/effects.md.",
+      "transformations": "Original 71427 annotations retained after 71542 identity and level checks. Selected game-mechanic facts, grouped by equipped slots, triggers and set sizes. Original explanatory and source clues. See docs/effects.md.",
       "units": "Flat values, percentage points, raw ratings and seconds. No uptime forecasts.",
       "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
       "version": "2026-12-15.4"
     },
     "eg-link": {
       "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "fields": "Item identity, slot, requirements, selected printed properties and route IDs. See docs/evidence.md.",
       "license": "CC BY 4.0",
       "owner": "Efficient Games",
       "restrictions": "CC BY covers contributor observations only. Blizzard owns game content. See docs/evidence.md.",
-      "transformations": "Selected numeric player observations from 71139 corroborated against 71427. Joined 71427 routes, added original labels. No copied tooltip text or names.",
+      "transformations": "Selected numeric player observations from 71139 corroborated against the target build. Joined current routes, added original labels. No copied tooltip text or names.",
       "units": "Flat values, displayed percentage points, UI map coordinates in percent. Rates omitted.",
-      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/10a59951564df3202e9765eb305c0465c7966eb0/data/wowf",
-      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/36695d3301cdd49d4787ae2cca20547ae95e7a7e/data/wowf",
+      "version": "36695d3301cdd49d4787ae2cca20547ae95e7a7e, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
     },
     "eg-mobility": {
       "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Reviewed against WoW Forever Simulator (https://github.com/wowsims/forever) and Zenial Gear Data (https://github.com/KennoBe/Zenial-Gear-Data).",
@@ -734,49 +300,49 @@
       "license": "Original factual annotations. Efficient Games observations under CC BY 4.0.",
       "owner": "Gearbrew contributors",
       "restrictions": "No live-client verification. Unknown set contributions and equipment restrictions must be checked in game.",
-      "transformations": "Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
+      "transformations": "Original 71427 annotations retained after 71542 identity and level checks. Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
       "units": "Percent as printed, seconds for duration and cooldown. Stacking unresolved.",
       "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
       "version": "2"
     },
     "forever": {
       "attribution": "LibForeverLoot by Danpiel. Spyglass by Karl-HeinzSchneider. Tier associations checked against Forever Gear Database by Rothirr. Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). WoW Forever Simulator (https://wowsims.com/forever).",
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "fields": "Released item IDs, slot, quality, restrictions, stat presence and agreed values, loot associations.",
       "license": "LibForeverLoot, Spyglass and Forever Gear Database MIT, EG Link observations CC BY 4.0, WoWSims software MIT. See docs/credits.md.",
       "owner": "Gearbrew contributors, Danpiel, Karl-HeinzSchneider, Rothirr, Efficient Games and the wowsims team",
       "restrictions": "No art, localized names, descriptions, estimates, scoring or raw upstream tables. See docs/credits.md.",
       "transformations": "Reconciled phase 1 item identities and build-specific loot. Authored short clues, omitted rates and withheld disputed quantities.",
       "units": "Flat amounts, raw ratings, regeneration per five seconds. No percentages inferred.",
-      "url": "https://github.com/Danpiel/LibForeverLoot/tree/cb424b66751cbef48a3e5ad8b0df72f93f21f058",
-      "version": "wowsims/forever/30719d894e2140f8041bc0dbc976c8dfafbecade, Danpiel/LibForeverLoot/cb424b66751cbef48a3e5ad8b0df72f93f21f058, Karl-HeinzSchneider/WoW-Spyglass/d71af821afa7935829f5b4de035d5412e17ab32e, Marantle/ForeverGearDatabase/7e7f6e34c4707af39c8c497ecc6109a4693880c6, JIVESCORP/eg-link-output-wowf/10a59951564df3202e9765eb305c0465c7966eb0, KennoBe/Zenial-Gear-Data/516e03ad1c775226994972b71effb7327cefa791"
+      "url": "https://github.com/Danpiel/LibForeverLoot/tree/04f181afe707756a6a39ed7454579c580e4b5d27",
+      "version": "wowsims/forever/41895b4609e47efb03d9e3c3c7f58089e6f9869a, Danpiel/LibForeverLoot/04f181afe707756a6a39ed7454579c580e4b5d27, Karl-HeinzSchneider/WoW-Spyglass/356906f6e5542f48afef50dd7e10036f65735632, Marantle/ForeverGearDatabase/7e7f6e34c4707af39c8c497ecc6109a4693880c6, JIVESCORP/eg-link-output-wowf/36695d3301cdd49d4787ae2cca20547ae95e7a7e, KennoBe/Zenial-Gear-Data/9af1cc2f0424630e45b16c87e1d813965566a64a"
     },
     "observed": {
       "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). WoW Forever Simulator (https://wowsims.com/forever), LibForeverRecipes (https://github.com/Spotnick2/LibForeverRecipes).",
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "fields": "Slot, proficiency, class, level, unique restriction, numeric item properties, crafting associations.",
       "license": "CC BY 4.0 for EG player observations. MIT for simulator and recipe software. See docs/credits.md.",
       "owner": "Gearbrew contributors, Efficient Games, wowsims team and Spotnick2",
       "restrictions": "Only matched facts. No upstream game content license implied. See docs/credits.md.",
       "transformations": "Matched observed IDs and recipe outputs to corroborated numeric simulation inputs. Original source clues. No names, art or tooltip text.",
       "units": "Flat values, raw ratings, mana or health per five seconds. No rating-to-percentage conversion exported.",
-      "url": "https://github.com/wowsims/forever/tree/958a29775e6d7964f329f4f13c4669b814796a5b",
-      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad, wowsims/forever/958a29775e6d7964f329f4f13c4669b814796a5b, Spotnick2/LibForeverRecipes/12986f758ed879e1117b11ca5842502467039c95"
+      "url": "https://github.com/wowsims/forever/tree/41895b4609e47efb03d9e3c3c7f58089e6f9869a",
+      "version": "36695d3301cdd49d4787ae2cca20547ae95e7a7e, historical observations at 4b50025901f5978b3316423de0987830645e38ad, wowsims/forever/41895b4609e47efb03d9e3c3c7f58089e6f9869a, Spotnick2/LibForeverRecipes/1b4c41c64374dd047ac4e013cff7f5598b1e5aa0"
     },
     "routes": {
       "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-      "date": "2026-12-16",
+      "date": "2026-12-22",
       "fields": "Item, NPC, encounter, recipe, quest, faction, map, route, coordinates and observed Forever build.",
       "license": "CC BY 4.0 for EG observations. Additional factual recipe annotations.",
       "owner": "Efficient Games",
       "restrictions": "CC BY covers contributed observations. Game content belongs to Blizzard.",
-      "transformations": "Selected earlier vendor offers and confirmed drops with 71427 agreement. Original labels, 15 craft associations checked with LibForeverRecipes and faction-specific quest rewards checked against Zenial Gear Data or WoW Forever Simulator. See docs/routes.md.",
+      "transformations": "Selected earlier vendor offers and confirmed drops with target build agreement. Original labels, 15 craft associations checked with LibForeverRecipes and faction-specific quest rewards checked against Zenial Gear Data or WoW Forever Simulator. See docs/routes.md.",
       "units": "Map positions as rounded percentages. No prices or drop chances.",
-      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/10a59951564df3202e9765eb305c0465c7966eb0/data/wowf",
-      "version": "10a59951564df3202e9765eb305c0465c7966eb0, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
+      "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/36695d3301cdd49d4787ae2cca20547ae95e7a7e/data/wowf",
+      "version": "36695d3301cdd49d4787ae2cca20547ae95e7a7e, historical observations at 4b50025901f5978b3316423de0987830645e38ad"
     }
   },
-  "statHints": 422,
+  "statHints": 126,
   "thresholds": 7,
   "unknownFields": {
     "enchant:1483": [
@@ -822,6 +388,9 @@
     "item:1168": [
       "blockValue"
     ],
+    "item:1169": [
+      "blockValue"
+    ],
     "item:11750": [
       "healing",
       "spellDamage"
@@ -852,6 +421,12 @@
       "healing",
       "spellDamage"
     ],
+    "item:1203": [
+      "blockValue"
+    ],
+    "item:1204": [
+      "blockValue"
+    ],
     "item:12532": [
       "healing",
       "spellDamage"
@@ -862,6 +437,21 @@
     "item:12930": [
       "healing",
       "spellDamage"
+    ],
+    "item:12997": [
+      "blockValue"
+    ],
+    "item:13079": [
+      "blockValue"
+    ],
+    "item:13081": [
+      "blockValue"
+    ],
+    "item:13082": [
+      "blockValue"
+    ],
+    "item:13083": [
+      "blockValue"
     ],
     "item:13161": [
       "healing",
@@ -883,9 +473,6 @@
     "item:13255": [
       "hit",
       "hitRating"
-    ],
-    "item:13359": [
-      "spirit"
     ],
     "item:13360": [
       "healing",
@@ -914,7 +501,28 @@
     "item:14528": [
       "blockValue"
     ],
+    "item:14777": [
+      "blockValue"
+    ],
+    "item:14780": [
+      "blockValue"
+    ],
+    "item:14790": [
+      "blockValue"
+    ],
     "item:14800": [
+      "blockValue"
+    ],
+    "item:14812": [
+      "blockValue"
+    ],
+    "item:14825": [
+      "blockValue"
+    ],
+    "item:14842": [
+      "blockValue"
+    ],
+    "item:14852": [
       "blockValue"
     ],
     "item:15397": [
@@ -941,6 +549,15 @@
       "healing",
       "spellDamage"
     ],
+    "item:15890": [
+      "blockValue"
+    ],
+    "item:15943": [
+      "blockValue"
+    ],
+    "item:15991": [
+      "blockValue"
+    ],
     "item:16889": [
       "healing",
       "spellDamage"
@@ -953,18 +570,6 @@
       "spellDamage"
     ],
     "item:17039": [
-      "healing",
-      "spellDamage"
-    ],
-    "item:17064": [
-      "mp5"
-    ],
-    "item:17067": [
-      "healing",
-      "spellDamage"
-    ],
-    "item:17078": [
-      "armor",
       "healing",
       "spellDamage"
     ],
@@ -1002,21 +607,6 @@
       "healing",
       "spellDamage"
     ],
-    "item:18202": [
-      "agility"
-    ],
-    "item:18204": [
-      "attackPower",
-      "rangedPower",
-      "stamina"
-    ],
-    "item:18205": [
-      "attackPower",
-      "dodge",
-      "dodgeRating",
-      "rangedPower",
-      "stamina"
-    ],
     "item:18296": [
       "hit",
       "hitRating"
@@ -1046,9 +636,6 @@
     "item:18396": [
       "healing",
       "spellDamage"
-    ],
-    "item:18425": [
-      "intellect"
     ],
     "item:18467": [
       "healing",
@@ -1098,15 +685,13 @@
     "item:18756": [
       "blockValue"
     ],
-    "item:18813": [
-      "armor",
-      "defenseRating",
-      "expertiseRating"
-    ],
     "item:19120": [
       "attackPower"
     ],
     "item:19321": [
+      "blockValue"
+    ],
+    "item:1979": [
       "blockValue"
     ],
     "item:20048": [
@@ -1209,7 +794,15 @@
       "healing",
       "spellDamage"
     ],
+    "item:2243": [
+      "healing",
+      "spellDamage"
+    ],
     "item:2271": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:227935": [
       "healing",
       "spellDamage"
     ],
@@ -1217,19 +810,9 @@
       "healing",
       "spellDamage"
     ],
-    "item:228162": [
-      "stamina"
-    ],
-    "item:228165": [
-      "stamina"
-    ],
     "item:228166": [
-      "critRating",
       "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
+      "spellDamage"
     ],
     "item:248008": [
       "healing",
@@ -1247,6 +830,10 @@
       "spellDamage"
     ],
     "item:266151": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:266152": [
       "healing",
       "spellDamage"
     ],
@@ -1343,6 +930,21 @@
       "healing",
       "spellDamage"
     ],
+    "item:272591": [
+      "blockValue"
+    ],
+    "item:272603": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272681": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:272683": [
+      "healing",
+      "spellDamage"
+    ],
     "item:272996": [
       "healing",
       "spellDamage"
@@ -1374,8 +976,7 @@
       "spellDamage"
     ],
     "item:274043": [
-      "blockValue",
-      "stamina"
+      "blockValue"
     ],
     "item:274158": [
       "healing",
@@ -1383,10 +984,6 @@
     ],
     "item:274290": [
       "blockValue"
-    ],
-    "item:274380": [
-      "spirit",
-      "stamina"
     ],
     "item:274430": [
       "healing",
@@ -1413,9 +1010,6 @@
     "item:274658": [
       "healing",
       "spellDamage"
-    ],
-    "item:274753": [
-      "intellect"
     ],
     "item:274948": [
       "healing",
@@ -1477,6 +1071,9 @@
     "item:276754": [
       "blockValue"
     ],
+    "item:276786": [
+      "stamina"
+    ],
     "item:276879": [
       "blockValue"
     ],
@@ -1487,1144 +1084,104 @@
     "item:277258": [
       "blockValue"
     ],
-    "item:278202": [
-      "spirit",
-      "stamina",
-      "strength"
-    ],
     "item:278203": [
       "healing"
     ],
-    "item:278204": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278207": [
-      "stamina"
-    ],
     "item:278209": [
-      "healing",
-      "hitRating",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278210": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278211": [
-      "hitRating",
-      "strength"
-    ],
-    "item:278212": [
-      "defenseRating",
-      "spirit",
-      "strength"
-    ],
-    "item:278213": [
-      "intellect",
-      "spirit"
-    ],
-    "item:278214": [
-      "agility",
-      "natureResistance"
-    ],
-    "item:278215": [
-      "attackPower",
-      "rangedPower",
-      "stamina"
-    ],
-    "item:278216": [
-      "armor",
-      "blockValue",
-      "defenseRating",
-      "stamina"
-    ],
-    "item:278217": [
-      "stamina",
-      "strength"
-    ],
-    "item:278218": [
-      "attackPower",
-      "rangedPower"
-    ],
-    "item:278220": [
-      "expertiseRating",
-      "stamina"
-    ],
-    "item:278221": [
-      "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278223": [
-      "healing",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278224": [
-      "agility",
-      "hitRating",
-      "stamina"
-    ],
-    "item:278226": [
       "healing",
       "spellDamage"
     ],
-    "item:278227": [
-      "stamina",
-      "strength"
+    "item:278216": [
+      "blockValue"
     ],
-    "item:278228": [
-      "defenseRating",
-      "shadowResistance",
-      "stamina",
-      "strength"
+    "item:278221": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:278223": [
+      "healing",
+      "spellDamage"
     ],
     "item:278229": [
-      "critRating",
       "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
+      "spellDamage"
     ],
     "item:278236": [
       "hit",
       "intellect",
       "stamina"
     ],
-    "item:278237": [
-      "attackPower",
-      "rangedPower",
-      "stamina"
-    ],
-    "item:278238": [
-      "intellect",
-      "stamina"
-    ],
-    "item:278239": [
-      "stamina"
-    ],
-    "item:278247": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:278248": [
-      "stamina",
-      "strength"
-    ],
     "item:278250": [
-      "hp5",
-      "intellect",
-      "stamina"
-    ],
-    "item:278251": [
-      "hitRating",
-      "intellect",
-      "spirit",
-      "stamina"
+      "hp5"
     ],
     "item:278253": [
-      "intellect",
-      "mp5",
-      "stamina"
-    ],
-    "item:278254": [
-      "armor",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:278255": [
-      "armor",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:278256": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:278257": [
-      "armor",
-      "intellect",
-      "spirit"
-    ],
-    "item:278258": [
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:278259": [
-      "agility",
-      "armor"
-    ],
-    "item:278260": [
-      "hitRating"
-    ],
-    "item:278263": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
+      "mp5"
     ],
     "item:278264": [
-      "armor",
       "hit",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278266": [
-      "armor",
-      "attackPower",
-      "intellect",
-      "rangedPower",
-      "stamina"
-    ],
-    "item:278267": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
+      "hitRating"
     ],
     "item:278268": [
-      "armor",
       "healing",
       "spellDamage"
-    ],
-    "item:278269": [
-      "blockValue",
-      "stamina",
-      "strength"
-    ],
-    "item:278270": [
-      "healing",
-      "spellDamage"
-    ],
-    "item:278271": [
-      "intellect",
-      "spirit"
-    ],
-    "item:278272": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:278273": [
-      "armor",
-      "defenseRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278274": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278275": [
-      "agility",
-      "armor",
-      "critRating",
-      "intellect",
-      "stamina"
-    ],
-    "item:278277": [
-      "agility",
-      "armor",
-      "expertiseRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:278280": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278294": [
-      "agility",
-      "armor",
-      "expertiseRating",
-      "shadowResistance",
-      "stamina"
-    ],
-    "item:278295": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278296": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278297": [
-      "agility",
-      "armor",
-      "defenseRating",
-      "expertiseRating",
-      "hit",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278298": [
-      "critRating",
-      "stamina"
-    ],
-    "item:278300": [
-      "attackPower",
-      "strength"
-    ],
-    "item:278302": [
-      "hitRating",
-      "spirit"
-    ],
-    "item:278305": [
-      "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278306": [
-      "intellect",
-      "stamina"
-    ],
-    "item:278307": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278308": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278309": [
-      "intellect",
-      "stamina"
-    ],
-    "item:278311": [
-      "hitRating",
-      "strength"
-    ],
-    "item:278312": [
-      "armor",
-      "frostDamage",
-      "frostResistance",
-      "intellect"
-    ],
-    "item:278313": [
-      "armor",
-      "frostResistance",
-      "healing",
-      "spellDamage"
-    ],
-    "item:278314": [
-      "armor",
-      "strength"
-    ],
-    "item:278315": [
-      "armor",
-      "stamina"
-    ],
-    "item:278316": [
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:278317": [
-      "armor",
-      "healing",
-      "spirit"
-    ],
-    "item:278318": [
-      "armor",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:278319": [
-      "armor",
-      "frostResistance",
-      "hitRating",
-      "stamina"
-    ],
-    "item:278320": [
-      "armor",
-      "stamina"
-    ],
-    "item:278321": [
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:278322": [
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:278323": [
-      "stamina"
-    ],
-    "item:278389": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278390": [
-      "agility",
-      "armor",
-      "hitRating",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:278392": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278393": [
-      "armor",
-      "defenseRating",
-      "holyDamage",
-      "intellect",
-      "stamina"
-    ],
-    "item:278394": [
-      "agility",
-      "armor",
-      "parry",
-      "parryRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278395": [
-      "healing",
-      "hitRating",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278405": [
-      "stamina"
-    ],
-    "item:278407": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278408": [
-      "armor",
-      "healing",
-      "intellect",
-      "mp5",
-      "spellDamage"
-    ],
-    "item:278409": [
-      "armor",
-      "defenseRating",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278410": [
-      "agility",
-      "armor",
-      "hitRating",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:278411": [
-      "armor",
-      "hitRating",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:278412": [
-      "armor",
-      "strength"
-    ],
-    "item:278413": [
-      "hitRating",
-      "stamina"
-    ],
-    "item:278414": [
-      "critRating",
-      "intellect"
-    ],
-    "item:278416": [
-      "stamina",
-      "strength"
-    ],
-    "item:278417": [
-      "hitRating",
-      "spirit"
-    ],
-    "item:278420": [
-      "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278421": [
-      "dodge",
-      "dodgeRating"
-    ],
-    "item:278422": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:278425": [
-      "critRating",
-      "intellect",
-      "spirit"
-    ],
-    "item:278427": [
-      "healing",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:278428": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278429": [
-      "agility",
-      "armor",
-      "defenseRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278430": [
-      "armor",
-      "stamina"
-    ],
-    "item:278431": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278432": [
-      "agility",
-      "armor",
-      "expertiseRating"
     ],
     "item:278433": [
       "attackPower",
-      "intellect",
       "rangedPower"
     ],
-    "item:278434": [
-      "armor",
-      "intellect",
-      "spirit"
-    ],
-    "item:278435": [
-      "agility",
-      "armor",
-      "stamina"
-    ],
-    "item:278436": [
-      "agility",
-      "armor",
-      "rangedPower",
-      "spirit"
-    ],
-    "item:278438": [
-      "armor",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:278439": [
-      "armor",
-      "hitRating",
-      "strength"
-    ],
-    "item:278441": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278442": [
-      "armor",
-      "intellect",
-      "spirit"
-    ],
-    "item:278443": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278444": [
-      "agility",
-      "armor",
-      "hitRating",
-      "intellect",
-      "stamina"
-    ],
-    "item:278445": [
-      "armor",
-      "stamina"
-    ],
-    "item:278446": [
-      "armor",
-      "expertiseRating",
-      "stamina"
-    ],
-    "item:278447": [
-      "strength"
-    ],
-    "item:278448": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278449": [
-      "agility",
-      "armor",
-      "hitRating",
-      "shadowResistance",
-      "stamina"
-    ],
     "item:278450": [
-      "armor",
-      "critRating",
       "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278451": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278452": [
-      "agility",
-      "armor",
-      "spirit",
-      "strength"
-    ],
-    "item:278453": [
-      "healing",
-      "shadowResistance",
-      "spellDamage",
-      "stamina"
+      "spellDamage"
     ],
     "item:278454": [
       "healing",
       "spellDamage"
     ],
-    "item:278455": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278456": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278457": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278458": [
-      "agility",
-      "armor",
-      "healing",
-      "spellDamage",
-      "strength"
-    ],
-    "item:278459": [
-      "armor",
-      "holyDamage",
-      "strength"
-    ],
-    "item:278461": [
-      "hitRating"
-    ],
-    "item:278463": [
-      "armor",
-      "hitRating",
-      "intellect",
-      "shadowDamage",
-      "spirit"
-    ],
-    "item:278464": [
-      "armor",
-      "defenseRating",
-      "expertiseRating",
-      "hitRating",
-      "spirit",
-      "stamina",
-      "strength"
-    ],
-    "item:278473": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:278474": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278475": [
-      "expertiseRating",
-      "spirit",
-      "stamina",
-      "strength"
-    ],
-    "item:278476": [
-      "hp5",
-      "natureResistance"
-    ],
-    "item:278477": [
-      "agility",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:278478": [
-      "agility",
-      "stamina",
-      "strength"
-    ],
-    "item:278480": [
-      "agility",
-      "armor",
-      "stamina"
-    ],
-    "item:278481": [
-      "armor",
-      "healing",
-      "intellect",
-      "stamina"
-    ],
-    "item:278486": [
-      "agility",
-      "armor",
-      "expertiseRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278488": [
-      "agility",
-      "stamina"
-    ],
-    "item:278495": [
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage"
-    ],
-    "item:278496": [
-      "intellect",
-      "stamina"
-    ],
-    "item:278497": [
-      "agility",
-      "stamina"
-    ],
-    "item:278498": [
-      "intellect",
-      "spirit"
-    ],
-    "item:278499": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278500": [
-      "agility",
-      "expertiseRating"
-    ],
-    "item:278502": [
-      "agility",
-      "stamina"
-    ],
-    "item:278503": [
-      "agility",
-      "stamina"
-    ],
-    "item:278506": [
-      "agility",
-      "expertiseRating",
-      "strength"
-    ],
-    "item:278509": [
-      "critRating",
-      "hitRating",
-      "stamina"
-    ],
-    "item:278510": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278511": [
-      "agility",
-      "stamina"
-    ],
-    "item:278520": [
-      "armor",
-      "hitRating",
-      "intellect",
-      "spirit"
-    ],
-    "item:278522": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278524": [
-      "critRating"
-    ],
-    "item:278526": [
-      "armor",
-      "expertiseRating",
-      "strength"
-    ],
-    "item:278537": [
-      "armor",
-      "critRating",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:278539": [
-      "armor",
-      "healing",
-      "spellDamage"
-    ],
-    "item:278540": [
-      "strength"
-    ],
-    "item:278541": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278542": [
-      "armor"
-    ],
-    "item:278544": [
-      "armor",
-      "stamina"
+    "item:278469": [
+      "blockValue"
     ],
     "item:278545": [
-      "armor",
-      "healing",
-      "intellect"
-    ],
-    "item:278546": [
-      "healing",
-      "intellect",
-      "spellDamage"
-    ],
-    "item:278547": [
-      "healing",
-      "intellect",
-      "spellDamage"
-    ],
-    "item:278548": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:278549": [
-      "armor",
-      "hitRating",
-      "spirit",
-      "strength"
-    ],
-    "item:278550": [
-      "armor",
-      "hitRating",
-      "hp5",
-      "stamina"
+      "healing"
     ],
     "item:278551": [
       "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278552": [
-      "armor",
-      "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278553": [
-      "agility",
-      "armor",
-      "fireResistance",
-      "hitRating"
-    ],
-    "item:278555": [
-      "stamina"
-    ],
-    "item:278607": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278614": [
-      "agility",
-      "intellect",
-      "stamina"
-    ],
-    "item:278615": [
-      "hitRating",
-      "stamina"
-    ],
-    "item:278616": [
-      "agility",
-      "critRating",
-      "strength"
+      "spellDamage"
     ],
     "item:278656": [
       "healing",
       "spellDamage"
     ],
-    "item:278657": [
-      "hasteRating",
-      "mp5"
-    ],
     "item:278658": [
-      "armor",
-      "blockValue",
-      "healing",
-      "hitRating",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278659": [
-      "armor",
-      "intellect",
-      "spirit"
-    ],
-    "item:278660": [
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:278661": [
-      "holyDamage",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:278662": [
-      "arcaneResistance",
-      "intellect",
-      "spirit"
-    ],
-    "item:278663": [
-      "healing",
-      "intellect",
-      "spellDamage"
+      "blockValue"
     ],
     "item:278664": [
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:278666": [
-      "hitRating"
-    ],
-    "item:278667": [
       "healing",
       "spellDamage"
     ],
     "item:278668": [
       "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:278669": [
-      "agility",
-      "hitRating",
-      "intellect",
-      "stamina"
+      "spellDamage"
     ],
     "item:278671": [
       "healing",
       "spellDamage"
     ],
-    "item:278918": [
-      "stamina"
-    ],
-    "item:278919": [
-      "stamina"
+    "item:278915": [
+      "strength"
     ],
     "item:278920": [
-      "blockRating",
-      "blockValue",
-      "stamina"
-    ],
-    "item:278921": [
-      "intellect",
-      "strength"
-    ],
-    "item:278927": [
-      "holyDamage"
-    ],
-    "item:278928": [
-      "armor",
-      "frostDamage",
-      "mp5",
-      "stamina"
-    ],
-    "item:278929": [
-      "armor",
-      "intellect",
-      "spirit"
+      "blockRating"
     ],
     "item:278930": [
-      "agility",
-      "armor",
       "critRating"
     ],
-    "item:278931": [
-      "armor",
-      "critRating",
-      "stamina"
-    ],
-    "item:278932": [
-      "armor",
-      "strength"
-    ],
-    "item:278933": [
-      "frostResistance",
-      "strength"
-    ],
-    "item:278934": [
-      "armor",
-      "hitRating",
-      "intellect",
-      "spirit"
-    ],
-    "item:278935": [
-      "agility",
-      "armor",
-      "expertiseRating"
-    ],
-    "item:278936": [
-      "armor",
-      "stamina"
-    ],
-    "item:278938": [
-      "armor",
+    "item:278970": [
       "healing",
-      "spellDamage",
-      "stamina"
+      "spellDamage"
     ],
-    "item:278939": [
-      "shadowResistance",
-      "stamina"
-    ],
-    "item:278942": [
-      "armor",
-      "stamina"
-    ],
-    "item:278959": [
-      "hitRating",
-      "intellect"
-    ],
-    "item:278960": [
-      "parry",
-      "parryRating"
-    ],
-    "item:278961": [
-      "expertiseRating",
-      "fireResistance",
-      "natureResistance"
-    ],
-    "item:278962": [
-      "hitRating",
-      "stamina"
+    "item:278985": [
+      "healing",
+      "spellDamage"
     ],
     "item:278992": [
       "blockValue"
@@ -2632,80 +1189,18 @@
     "item:279262": [
       "blockValue"
     ],
-    "item:279482": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:279485": [
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:279486": [
-      "hitRating",
-      "stamina"
-    ],
-    "item:279487": [
-      "intellect",
-      "stamina"
-    ],
-    "item:279488": [
-      "agility",
-      "armor",
-      "stamina"
-    ],
-    "item:279489": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage"
-    ],
-    "item:279490": [
-      "armor",
-      "healing",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:279491": [
-      "armor",
-      "spirit"
-    ],
-    "item:279492": [
-      "armor"
-    ],
-    "item:279494": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:279495": [
-      "hitRating",
-      "stamina"
-    ],
-    "item:279497": [
-      "agility",
-      "hitRating",
-      "intellect"
-    ],
     "item:279513": [
       "healing",
       "spellDamage"
-    ],
-    "item:279517": [
-      "critRating",
-      "frostResistance",
-      "stamina"
     ],
     "item:279831": [
       "blockValue"
     ],
     "item:279853": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:279863": [
       "healing",
       "spellDamage"
     ],
@@ -2734,871 +1229,6 @@
       "healing",
       "spellDamage"
     ],
-    "item:280205": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280206": [
-      "stamina",
-      "strength"
-    ],
-    "item:280208": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280209": [
-      "agility",
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:280210": [
-      "agility",
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280211": [
-      "agility",
-      "armor",
-      "holyDamage",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:280213": [
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280450": [
-      "armor",
-      "critRating",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280451": [
-      "armor",
-      "healing",
-      "hitRating",
-      "natureResistance",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280452": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280453": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280454": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280455": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280872": [
-      "agility",
-      "armor",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280875": [
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280876": [
-      "agility",
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280877": [
-      "agility",
-      "armor",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280878": [
-      "agility",
-      "armor",
-      "hitRating",
-      "natureResistance"
-    ],
-    "item:280879": [
-      "agility",
-      "armor",
-      "hitRating",
-      "stamina"
-    ],
-    "item:280882": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280883": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280886": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280887": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280888": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280889": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280893": [
-      "armor",
-      "intellect",
-      "natureResistance"
-    ],
-    "item:280894": [
-      "agility",
-      "armor",
-      "critRating",
-      "hitRating",
-      "intellect",
-      "natureResistance",
-      "spirit",
-      "stamina"
-    ],
-    "item:280895": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:280896": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina"
-    ],
-    "item:280897": [
-      "agility",
-      "armor",
-      "intellect",
-      "natureResistance",
-      "stamina"
-    ],
-    "item:280898": [
-      "agility",
-      "armor",
-      "critRating",
-      "intellect",
-      "stamina"
-    ],
-    "item:280899": [
-      "agility",
-      "armor",
-      "natureResistance",
-      "strength"
-    ],
-    "item:280900": [
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280901": [
-      "agility",
-      "armor",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280902": [
-      "armor",
-      "expertiseRating",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280903": [
-      "agility",
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280904": [
-      "armor",
-      "critRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280905": [
-      "armor",
-      "defenseRating",
-      "natureResistance",
-      "stamina"
-    ],
-    "item:280906": [
-      "armor",
-      "defenseRating",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280907": [
-      "armor",
-      "parryRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280908": [
-      "armor",
-      "defenseRating",
-      "hitRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280909": [
-      "armor",
-      "expertiseRating",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280910": [
-      "armor",
-      "expertiseRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280912": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280913": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:280914": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280915": [
-      "armor",
-      "healing",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:280917": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spirit",
-      "stamina"
-    ],
-    "item:280918": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280919": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280920": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280921": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:280922": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280923": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280924": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280925": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "strength"
-    ],
-    "item:280926": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280927": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280928": [
-      "armor",
-      "expertiseRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280929": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280930": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280931": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280932": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280933": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280934": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "stamina"
-    ],
-    "item:280935": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280936": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280937": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280938": [
-      "armor",
-      "defenseRating",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280939": [
-      "armor",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280940": [
-      "armor",
-      "defenseRating",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280941": [
-      "armor",
-      "blockRating",
-      "defenseRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280942": [
-      "armor",
-      "defenseRating",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280944": [
-      "armor",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280945": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:280947": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280949": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280950": [
-      "armor",
-      "healing",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:280951": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280952": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280953": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280954": [
-      "agility",
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280955": [
-      "armor",
-      "critRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280956": [
-      "armor",
-      "expertiseRating",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280957": [
-      "agility",
-      "armor",
-      "expertiseRating",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina",
-      "strength"
-    ],
-    "item:280958": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:280959": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280960": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280961": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280962": [
-      "armor",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280963": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280965": [
-      "armor",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
-    "item:280967": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:280971": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280974": [
-      "armor",
-      "healing",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:280976": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:280977": [
-      "armor",
-      "healing",
-      "intellect",
-      "spirit",
-      "stamina"
-    ],
-    "item:280986": [
-      "armor",
-      "dodgeRating",
-      "stamina",
-      "strength"
-    ],
-    "item:280987": [
-      "agility",
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280988": [
-      "agility",
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:280989": [
-      "agility",
-      "armor",
-      "stamina",
-      "strength"
-    ],
-    "item:280990": [
-      "armor",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280991": [
-      "armor",
-      "defenseRating",
-      "expertiseRating",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280992": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:280993": [
-      "agility",
-      "armor",
-      "intellect",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280994": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:280995": [
-      "agility",
-      "armor",
-      "intellect",
-      "stamina",
-      "strength"
-    ],
-    "item:280996": [
-      "agility",
-      "armor",
-      "natureResistance",
-      "strength"
-    ],
-    "item:280997": [
-      "armor",
-      "intellect",
-      "natureResistance",
-      "stamina",
-      "strength"
-    ],
-    "item:280998": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:280999": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage"
-    ],
-    "item:281000": [
-      "armor",
-      "healing",
-      "hitRating",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:281001": [
-      "armor",
-      "healing",
-      "intellect",
-      "spellDamage",
-      "spirit",
-      "stamina"
-    ],
-    "item:281002": [
-      "armor",
-      "healing",
-      "intellect",
-      "natureResistance",
-      "spellDamage",
-      "spirit"
-    ],
-    "item:281003": [
-      "armor",
-      "healing",
-      "natureResistance",
-      "spellDamage",
-      "stamina"
-    ],
     "item:281274": [
       "healing",
       "spellDamage"
@@ -3615,8 +1245,7 @@
     ],
     "item:287034": [
       "healing",
-      "spellDamage",
-      "spirit"
+      "spellDamage"
     ],
     "item:2950": [
       "healing",
@@ -3647,6 +1276,9 @@
     "item:4069": [
       "blockValue"
     ],
+    "item:4070": [
+      "blockValue"
+    ],
     "item:4122": [
       "healing",
       "spellDamage"
@@ -3663,9 +1295,6 @@
     ],
     "item:4652": [
       "blockValue"
-    ],
-    "item:4746": [
-      "stamina"
     ],
     "item:5194": [
       "healing",
@@ -3690,6 +1319,10 @@
       "healing",
       "spellDamage"
     ],
+    "item:5613": [
+      "healing",
+      "spellDamage"
+    ],
     "item:6318": [
       "healing",
       "spellDamage"
@@ -3699,9 +1332,6 @@
     ],
     "item:6323": [
       "hp5"
-    ],
-    "item:6440": [
-      "stamina"
     ],
     "item:6447": [
       "blockValue"
@@ -3758,15 +1388,31 @@
     "item:7787": [
       "blockValue"
     ],
+    "item:812": [
+      "healing",
+      "spellDamage"
+    ],
+    "item:8134": [
+      "blockValue"
+    ],
+    "item:8135": [
+      "blockValue"
+    ],
     "item:8275": [
+      "blockValue"
+    ],
+    "item:8282": [
       "blockValue"
     ],
     "item:8313": [
       "blockValue"
     ],
-    "item:9243": [
-      "spirit",
-      "strength"
+    "item:8320": [
+      "blockValue"
+    ],
+    "item:873": [
+      "healing",
+      "spellDamage"
     ],
     "item:9403": [
       "blockValue"
@@ -3799,9 +1445,6 @@
     ],
     "item:9643": [
       "blockValue"
-    ],
-    "item:9646": [
-      "agility"
     ],
     "item:9661": [
       "blockValue"
@@ -3905,6 +1548,7 @@
     "item:11920",
     "item:11923",
     "item:11924",
+    "item:1204",
     "item:12061",
     "item:12062",
     "item:12082",
@@ -3933,10 +1577,12 @@
     "item:12605",
     "item:12621",
     "item:12628",
+    "item:1263",
     "item:12631",
     "item:12632",
     "item:12639",
     "item:12641",
+    "item:1265",
     "item:12709",
     "item:12769",
     "item:12775",
@@ -3953,12 +1599,21 @@
     "item:12802",
     "item:12930",
     "item:12969",
+    "item:12974",
+    "item:13016",
+    "item:13017",
     "item:13019",
+    "item:13032",
+    "item:13040",
     "item:13044",
+    "item:13051",
     "item:13053",
     "item:13054",
     "item:13057",
+    "item:13060",
     "item:13143",
+    "item:13146",
+    "item:1315",
     "item:13164",
     "item:13171",
     "item:1318",
@@ -4013,6 +1668,9 @@
     "item:14531",
     "item:14537",
     "item:14541",
+    "item:14551",
+    "item:14554",
+    "item:14555",
     "item:14557",
     "item:14576",
     "item:14611",
@@ -4152,7 +1810,10 @@
     "item:17067",
     "item:17068",
     "item:17075",
+    "item:1713",
+    "item:1726",
     "item:1727",
+    "item:1728",
     "item:17564",
     "item:17577",
     "item:17596",
@@ -4197,6 +1858,7 @@
     "item:18340",
     "item:18345",
     "item:18346",
+    "item:18348",
     "item:18351",
     "item:18354",
     "item:18370",
@@ -4263,7 +1925,9 @@
     "item:19290",
     "item:19323",
     "item:19324",
+    "item:1979",
     "item:19812",
+    "item:1982",
     "item:19969",
     "item:19972",
     "item:19979",
@@ -4358,9 +2022,13 @@
     "item:20503",
     "item:20512",
     "item:20534",
+    "item:208222",
+    "item:2099",
     "item:21278",
     "item:213105",
     "item:21326",
+    "item:2163",
+    "item:2164",
     "item:2169",
     "item:219326",
     "item:219345",
@@ -4388,16 +2056,32 @@
     "item:22398",
     "item:22400",
     "item:22401",
+    "item:2243",
+    "item:2256",
+    "item:226772",
+    "item:226774",
     "item:226775",
+    "item:226777",
+    "item:226778",
+    "item:226779",
     "item:226780",
+    "item:226781",
     "item:226782",
     "item:226784",
+    "item:226785",
+    "item:226787",
     "item:226788",
     "item:226789",
+    "item:226790",
+    "item:226791",
     "item:226793",
+    "item:226794",
     "item:226796",
     "item:226797",
+    "item:226798",
+    "item:226799",
     "item:226802",
+    "item:226803",
     "item:226830",
     "item:226863",
     "item:226865",
@@ -4414,9 +2098,14 @@
     "item:228166",
     "item:228175",
     "item:228176",
+    "item:2291",
+    "item:2299",
+    "item:23197",
     "item:23198",
+    "item:23199",
     "item:23200",
     "item:23201",
+    "item:23203",
     "item:249396",
     "item:249397",
     "item:249398",
@@ -4436,6 +2125,7 @@
     "item:250592",
     "item:250593",
     "item:250594",
+    "item:259890",
     "item:260186",
     "item:260205",
     "item:260308",
@@ -4457,6 +2147,14 @@
     "item:271214",
     "item:271217",
     "item:271718",
+    "item:272477",
+    "item:272478",
+    "item:272479",
+    "item:272480",
+    "item:272481",
+    "item:272591",
+    "item:272603",
+    "item:272637",
     "item:272998",
     "item:272999",
     "item:273003",
@@ -4502,6 +2200,7 @@
     "item:274386",
     "item:274425",
     "item:274430",
+    "item:274444",
     "item:274484",
     "item:274603",
     "item:274608",
@@ -4547,6 +2246,7 @@
     "item:276744",
     "item:276745",
     "item:276746",
+    "item:276786",
     "item:276877",
     "item:277117",
     "item:277844",
@@ -4579,62 +2279,42 @@
     "item:278266",
     "item:278268",
     "item:278270",
-    "item:278272",
-    "item:278274",
-    "item:278275",
-    "item:278277",
     "item:278278",
-    "item:278296",
-    "item:278297",
     "item:278298",
     "item:278299",
     "item:278301",
     "item:278304",
-    "item:278305",
-    "item:278308",
     "item:278316",
     "item:278390",
-    "item:278393",
     "item:278394",
     "item:278395",
-    "item:278408",
-    "item:278409",
     "item:278410",
     "item:278419",
     "item:278421",
     "item:278428",
-    "item:278429",
     "item:278433",
     "item:278435",
     "item:278436",
     "item:278440",
-    "item:278441",
-    "item:278444",
-    "item:278448",
     "item:278449",
     "item:278450",
-    "item:278451",
     "item:278452",
     "item:278454",
     "item:278456",
     "item:278457",
     "item:278460",
     "item:278461",
-    "item:278463",
-    "item:278464",
     "item:278473",
     "item:278476",
     "item:278477",
     "item:278478",
     "item:278480",
     "item:278487",
-    "item:278495",
     "item:278501",
     "item:278503",
     "item:278504",
     "item:278506",
     "item:278511",
-    "item:278522",
     "item:278524",
     "item:278537",
     "item:278540",
@@ -4642,7 +2322,6 @@
     "item:278544",
     "item:278545",
     "item:278546",
-    "item:278547",
     "item:278551",
     "item:278552",
     "item:278553",
@@ -4650,25 +2329,27 @@
     "item:278611",
     "item:278614",
     "item:278615",
+    "item:278655",
     "item:278656",
     "item:278659",
     "item:278661",
-    "item:278664",
     "item:278665",
     "item:278668",
-    "item:278669",
     "item:278670",
+    "item:278678",
+    "item:278915",
     "item:278918",
     "item:278919",
     "item:278920",
+    "item:278925",
     "item:278929",
     "item:278930",
-    "item:278935",
     "item:278936",
     "item:278937",
     "item:278938",
     "item:278939",
     "item:278943",
+    "item:278944",
     "item:278957",
     "item:278959",
     "item:278960",
@@ -4676,6 +2357,8 @@
     "item:278964",
     "item:278965",
     "item:278969",
+    "item:278970",
+    "item:278973",
     "item:278975",
     "item:278976",
     "item:278980",
@@ -4692,6 +2375,7 @@
     "item:279493",
     "item:279833",
     "item:279852",
+    "item:279863",
     "item:279880",
     "item:279885",
     "item:279888",
@@ -4711,12 +2395,12 @@
     "item:280079",
     "item:280080",
     "item:280081",
+    "item:2801",
+    "item:2802",
     "item:280206",
     "item:280207",
     "item:280208",
     "item:280209",
-    "item:280210",
-    "item:280211",
     "item:280213",
     "item:280450",
     "item:280451",
@@ -4827,14 +2511,18 @@
     "item:281002",
     "item:281003",
     "item:2824",
+    "item:2825",
     "item:284042",
     "item:284587",
     "item:284715",
     "item:285277",
     "item:285278",
     "item:285281",
+    "item:286014",
     "item:286430",
     "item:286646",
+    "item:286650",
+    "item:286658",
     "item:286978",
     "item:286979",
     "item:286980",
@@ -4864,17 +2552,22 @@
     "item:287071",
     "item:287072",
     "item:287077",
+    "item:2912",
+    "item:2915",
     "item:291869",
     "item:2942",
     "item:3078",
     "item:3194",
     "item:3416",
     "item:3456",
+    "item:3475",
     "item:3748",
     "item:3822",
+    "item:4090",
     "item:4262",
     "item:4264",
     "item:4548",
+    "item:4696",
     "item:5192",
     "item:5197",
     "item:5198",
@@ -4892,7 +2585,9 @@
     "item:647",
     "item:6472",
     "item:6473",
+    "item:6622",
     "item:6629",
+    "item:6660",
     "item:6681",
     "item:6693",
     "item:6695",
@@ -4910,12 +2605,14 @@
     "item:7391",
     "item:744",
     "item:7515",
+    "item:754",
     "item:7682",
     "item:7710",
     "item:7720",
     "item:7726",
     "item:7730",
     "item:7731",
+    "item:7734",
     "item:7736",
     "item:7747",
     "item:7753",
@@ -4927,13 +2624,23 @@
     "item:7959",
     "item:7960",
     "item:7961",
+    "item:8006",
+    "item:809",
+    "item:810",
+    "item:811",
+    "item:8190",
     "item:8197",
     "item:8225",
+    "item:833",
     "item:8345",
     "item:8346",
     "item:8348",
     "item:8367",
+    "item:869",
+    "item:871",
     "item:872",
+    "item:934",
+    "item:937",
     "item:9379",
     "item:9386",
     "item:9391",
@@ -4944,8 +2651,10 @@
     "item:9412",
     "item:9418",
     "item:9419",
+    "item:942",
     "item:9423",
     "item:9425",
+    "item:944",
     "item:9446",
     "item:9449",
     "item:9452",
@@ -4975,5 +2684,5 @@
     "Observed subset excludes unsupported variants and unmatched facts. Some effects, set thresholds, bindings and equip requirements are unknown.",
     "Earlier source observations show the build last seen. Check current supply, faction, reputation and prerequisites in game."
   ],
-  "weaponIntervals": 793
+  "weaponIntervals": 923
 }

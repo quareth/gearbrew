@@ -1,5 +1,5 @@
 {
-  "build": "1.60.1.71427",
+  "build": "1.60.1.71542",
   "provenance": {
     "owner": "Gearbrew contributors",
     "version": "2",
@@ -7,7 +7,7 @@
     "date": "2026-12-15",
     "license": "Original factual annotations. Efficient Games observations under CC BY 4.0.",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Reviewed against WoW Forever Simulator (https://github.com/wowsims/forever) and Zenial Gear Data (https://github.com/KennoBe/Zenial-Gear-Data).",
-    "transformations": "Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
+    "transformations": "Original 71427 annotations retained after 71542 identity and level checks. Manually reviewed movement effect and source clues. Recipe ID distinguishes enchant from formula. See docs/evidence.md and docs/effects.md.",
     "fields": "Item, spell, vendor, slot, armor and effect facts. No third-party tables, artwork or tooltip text included.",
     "units": "Percent as printed, seconds for duration and cooldown. Stacking unresolved.",
     "restrictions": "No live-client verification. Unknown set contributions and equipment restrictions must be checked in game."

@@ -91,13 +91,28 @@ class ForeverImport(unittest.TestCase):
             importer.raid_reports({3052: raid | dict(trash=[dict(item=-1)])})
 
     def test_reviewed_unplaced_requires_current_evidence(self):
-        row = self.row | dict(id=278556, name="Fixture", sources=[])
+        row = self.row | dict(id=278948, name="Fixture", sources=[])
         check = self.check | dict(n="Fixture")
         valid = dict(status="valid", name="Fixture")
         self.assertNotIn("sources", importer.select(row, check, valid, [])[0])
         self.assertIsNone(importer.select(row, check, None, [])[0])
         self.assertIsNone(importer.select(row, check, valid | dict(status="invalid"), [])[0])
         self.assertIsNone(importer.select(row | dict(id=23232), check, valid, [])[0])
+
+    def test_observed_piece_keeps_only_corroborated_fallback_sources(self):
+        item = self.row | dict(name="Fixture", sources=[dict(drop=dict(otherName="World Drop"))])
+        check = self.check | dict(n="Fixture", src=[dict(t="world")])
+
+        def supplement(comparison, existing=None):
+            docs = [dict(items=[dict(id=12587, sources=existing or [])])]
+            return importer.generate([item], dict(build=catalog.BUILD, instances=[]),
+                                     {"12587": comparison}, {}, docs, set())[1]
+
+        self.assertEqual(supplement(check), [dict(id=12587, sources=[dict(kind="World", label="World drop")])])
+        self.assertEqual(supplement(check | dict(src=[])), [])
+        self.assertEqual(supplement(check | dict(n="Other")), [])
+        self.assertEqual(supplement(check | dict(e=True)), [])
+        self.assertEqual(supplement(check, [dict(kind="Dungeon")]), [])
 
     def test_december_raid_drops_and_bonuses(self):
         c, _ = catalog.read(catalog.ROOT / "data")
@@ -122,6 +137,9 @@ class ForeverImport(unittest.TestCase):
 
     def test_release_snapshot(self):
         c, report = catalog.read(catalog.ROOT / "data")
+        for item, kind in ((2820, "Quest"), (11263, "Quest"), (10032, "Craft"), (8289, "World")):
+            self.assertIn(c["byId"][item], c["index"]["source"][kind])
+        self.assertIn("item:13811", report["missingRoutes"])
         audit = report["referenceAudit"]["forever"]
         self.assertEqual(sum(audit["outcomes"].values()), audit["simulatorIDs"])
         self.assertEqual(audit["tier1IDs"], 382)
@@ -140,6 +158,24 @@ class ForeverImport(unittest.TestCase):
                 self.assertIn(i["key"], report["missingRoutes"])
             self.assertNotIn("name", i)
             self.assertFalse(any("percent" in r or "rate" in r for r in i.get("sources", [])))
+
+    def test_live_corrections_and_disputed_glaive(self):
+        data, _ = catalog.read(catalog.ROOT / "data")
+        for item, changes in {
+                6440: dict(stamina=-10), 9243: dict(strength=-5, spirit=-5), 18425: dict(intellect=-20),
+                274380: dict(stamina=-6, spirit=-6), 274753: dict(intellect=-1), 278239: dict(stamina=-20),
+                278475: dict(spirit=-5), 287034: dict(spirit=-10), 4746: dict(stamina=-11),
+                9646: dict(agility=-5), 13359: dict(spirit=-10), 273646: dict(armor=43),
+                274043: dict(stamina=-10)}.items():
+            row = data["items"][data["byId"][item]]
+            for key, amount in changes.items():
+                self.assertEqual(row["stats"][key], amount)
+                self.assertNotIn(key, row.get("unknown", {}))
+                self.assertIn(row["key"], data["index"]["stat"][key])
+        glaive = data["items"][data["byId"][269027]]
+        self.assertNotIn("stamina", glaive["stats"])
+        self.assertTrue(glaive["statHints"]["stamina"] and glaive["unknown"]["stamina"])
+        self.assertNotIn(278987, data["byId"])
 
     def test_all_raid_pages_against_independent_slot_and_class_scan(self):
         from lupa.lua51 import LuaRuntime

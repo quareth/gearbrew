@@ -81,9 +81,11 @@ class ObservedFacts(unittest.TestCase):
         doc = json.loads((folder / "observed.json").read_text())
         self.assertEqual(doc["build"], catalog.BUILD)
         live = {item["id"]: item for item in doc["items"]}
-        for i, stat in ((4746, "stamina"), (274043, "stamina"), (9646, "agility"), (13359, "spirit")):
-            self.assertTrue(live[i]["unknown"][stat])
-            self.assertNotIn(stat, live[i]["stats"])
+        for i, stat, value in ((4746, "stamina", -11), (274043, "stamina", -10),
+                               (9646, "agility", -5), (13359, "spirit", -10), (273646, "armor", 43)):
+            self.assertNotIn(stat, live[i].get("unknown", {}))
+            self.assertEqual(live[i]["stats"][stat], value)
+        self.assertEqual(live[18807]["class"], "SHAMAN")
         self.assertEqual(live[14146]["classes"], {"MAGE": True, "PRIEST": True, "WARLOCK": True})
         self.assertEqual(live[14152]["profession"], "Tailoring")
         self.assertEqual(live[22383]["stats"]["spellDamage"], 94)

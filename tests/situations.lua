@@ -99,9 +99,16 @@ close(forest.Beasts.after,40*gear(11628).interval/14)
 close(forest.Other.after,28*gear(11628).interval/14)
 assert(compare("Attack power").Other.after==0)
 st.result.equipment[16]=gear(278222)
-assert(compare("Main-hand hit").Beasts.after==nil and compare("Attack power").Beasts.delta==nil)
+assert(compare("Main-hand hit").Beasts.after and compare("Attack power").Beasts.after==36)
+assert(not browse({situation="Winged"})[278461]) -- a Paladin cannot use this dagger
+s.class,s.proficiencies.Daggers="ROGUE",true
+assert(browse({situation="Winged"})[278461] and browse({situation="Dragonkin"})[278461])
+s.class,s.proficiencies.Daggers="PALADIN",nil
+assert(gear(278461).situations.Winged.note==gear(278461).situations.Dragonkin.note)
+assert(gear(278611).situations.Snow.note=="Item crit doubles from 1% to 2%")
+assert(gear(18469).situations.Caverns.spirit==16 and gear(18470).situations["Forest / grassland"].spirit==16)
 assert(compare("Spell damage").Beasts.after==0 and compare("Main-hand hit").Undead.after==0)
--- The 71427 raid bonuses apply only against the named creature type.
+-- The raid bonuses apply only against the named creature type.
 st.result={equipment={[6]=gear(278659),[13]=gear(291869),[16]=gear(278668)}}
 local spell=compare("Spell damage")
 assert(spell.Beasts.after==28+53+19 and spell.Giants.after==0 and spell.Other.after==0)

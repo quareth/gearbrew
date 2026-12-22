@@ -9,15 +9,15 @@ S.areas = {"Forest / grassland","Mountains","Snow","Desert","Swamp","Wasteland",
     "Caverns","Volcanic","Cities / strongholds","Day","Night","Water","Spring","Summer","Autumn","Winter"}
 S.metrics = {"Main-hand hit","Ranged hit","Raw swing estimate","Attack power","Spell damage","Damage %"}
 S.families = {"Naga","Satyrs","Aquatic","Earth elementals","Fire elementals","Mountain giants","Swine",
-    "Plants","Trolls","Orcs","Ogres","Wolves","Worgen","Murlocs","Furbolgs","Dwarves","Dinosaurs","Serpentine","Elves"}
+    "Plants","Trolls","Orcs","Ogres","Wolves","Worgen","Murlocs","Furbolgs","Dwarves","Dinosaurs","Serpentine","Elves","Winged"}
 S.keys={}
 for _,group in ipairs({S.targets,S.areas,S.families}) do
     for _,key in ipairs(group) do S.keys[key]=true end
 end
 local other = "Other"
 local labels = {ap=" AP",spell=" spell damage",healing=" healing",mp5=" MP5",
-    blockRating=" block rating",critRating=" crit rating",spellPenetration=" spell penetration",pct="% damage"}
-local fields = {"ap","spell","pct","healing","mp5","blockRating","critRating","spellPenetration"}
+    strength=" Strength",spirit=" Spirit",resist=" resist (5 schools)",blockRating=" block rating",critRating=" crit rating",spellPenetration=" spell penetration",pct="% damage"}
+local fields = {"ap","spell","pct","healing","mp5","blockRating","critRating","spellPenetration","strength","spirit","resist"}
 
 function S.describe(row,compact,individual)
     local parts={}

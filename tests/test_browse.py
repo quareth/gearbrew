@@ -56,6 +56,34 @@ class BrowseFacts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Review situational stats"):
             situations.facts(1, phase, check)
 
+    def test_unit_stats_vectors_preserve_targets_and_keep_areas_conditional(self):
+        def read(bonus):
+            base = {"mobTypeStats": [{"mobTypes": [1, 8], **bonus}],
+                    "areaStats": [{"areaType": 2, "unitStats": {"stats": [6]}},
+                                  {"areaType": 1, "unitStats": {"stats": [0]*32 + [7]*5}}]}
+            return situations.facts(1, {"scalingOptions": {"0": base}}, {})
+        row = read({"unitStats": {"stats": [0]*14 + [24, 24]}})
+        self.assertEqual(row, read({"stats": {"14": 24, "15": 24}}))
+        self.assertEqual(row["situations"], {"Beasts": {"ap": 24}, "Undead": {"ap": 24},
+                                             "Mountains": {"strength": 6}, "Forest / grassland": {"resist": 7}})
+        for bonus in ({"stats": {"14": 10}, "unitStats": {"stats": [6]}},
+                      {"unitStats": {"stats": [0]*14 + [24, 20]}},
+                      {"unitStats": {"stats": [0]*32 + [7]}},
+                      {"unitStats": {"stats": [False]}}, {"unitStats": {"newFormat": [6]}},
+                      {"unitStats": {"pseudoStats": [1]}}, {"unitStats": {}}, {}):
+            with self.subTest(bonus=bonus), self.assertRaisesRegex(ValueError, "Review situational stats"):
+                read(bonus)
+
+    def test_snow_crit_does_not_stack_attack_channels(self):
+        values = [0]*14 + [1, 1] + [0]*9 + [1]
+        effect = {"areaType": 3, "unitStats": {"pseudoStats": values}}
+        phase = {"scalingOptions": {"0": {"areaStats": [effect]}}}
+        fact = situations.facts(278611, phase, {})
+        self.assertEqual(fact, {"situations": {"Snow": {"note": "Item crit doubles from 1% to 2%"}}})
+        values[15] = 2
+        with self.assertRaisesRegex(ValueError, "Review situational stats"):
+            situations.facts(278611, phase, {})
+
     def test_reject_bad_situational_facts(self):
         for bad in ({"ap": -5}, {"pct": True}, {"unknownAP": True, "ap": 45}, {"need": 4},
                     {"group": 163, "need": 2, "setAP": 300}, {"note": "|Tfake:12|t"}):

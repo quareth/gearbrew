@@ -1,4 +1,10 @@
-# Gearbrew 1.14.0 beta
+# Gearbrew 1.14.1 beta
+
+- Find 615 more pieces on Forever build 71542. Pit Lord Pauldrons and Armplates of Dominion now show Umbrinoth in Barrow Deeps as a reported source.
+- Search for Winged bonuses alongside Dragonkin. Previews now include 13 confirmed stat penalties. Sonya’s Darkened Glaive keeps a question mark for Stamina until the game can confirm the amount.
+- Players on build 71427 keep the previous catalog. Saved builds and wishlists need no conversion.
+
+## Also included from 1.14.0
 
 - Click **Spell damage**, **Spell crit**, **Spell hit** or **Healing** on Overview for any role. Choose **Overview → Spell** for damage by school, spell haste, penetration and mana regeneration.
 - Filter by **Cloth**, **Leather**, **Mail** or **Plate** in Equipment and Discover. Your choice follows you between armor slots and pauses on other slots.

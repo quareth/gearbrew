@@ -4,7 +4,7 @@
 
 The [71542 UI export](https://github.com/Gethe/wow-ui-source/commit/d3c9f5a2632e742b0314bd01ac547abf30d4b8f5) changes language settings and subscription UI. The exported character sheet, item APIs and protection checks are unchanged from 71427.
 
-The client version selects a catalog revision. Forever 1.60.0 and 1.60.1 builds earlier than 71542 use the 71427 base. Build 71542 and later 1.60.x clients use the corrected item data when available. Only the matching 1.60.1 builds count as reviewed. The addon manifest retains the last reviewed interface number, 16001. WoW controls whether an out-of-date addon can load.
+The client version selects a catalog revision. Forever 1.60.0 and 1.60.1 builds earlier than 71542 use the preserved 71427 snapshot. Build 71542 and later 1.60.x clients use the full 71542 catalog. Only the matching 1.60.1 builds count as reviewed. The addon manifest retains the last reviewed interface number, 16001. WoW controls whether an out-of-date addon can load.
 
 On other compatible builds, the controller checks the selected pieces against cached item data. Each explicit live stat takes precedence over its catalog value. Conflicting client tokens still leave that field unknown. The search indexes and saved plans remain unchanged. The sheet marks estimated changes with **~**. An estimated goal match can guide sorting without being certified. The live ground speed remains available, permanent speed is unverified and numeric hints on external tooltips are withheld.
 

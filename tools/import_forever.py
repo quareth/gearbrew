@@ -23,11 +23,10 @@ FILES = {
        for path, pin in eg.sources.TARGET["sources"]["spyglass"]["files"].items()},
 }
 RAIDS = {2981: "Hyjal Summit", 3052: "Barrow Deeps", 249: "Onyxia's Lair"}
-# V21. Newly observed 71427 identities reviewed against the Dec 16 hotfix
+# V21. Newly observed 71542 identities reviewed against the Dec 22 hotfix
 # snapshot and both gear references. None establishes a raid or a boss.
 REVIEWED_UNPLACED = {
-    "1.60.1.71427": {269027, 278556, 278665, 278965, 278966, 278971, 278976, 278978,
-                     278979, 278980, 278981, 279498, 279499, 279503},
+    "1.60.1.71542": {278948, 278989, 286014},
 }
 # WoWSims uses zone IDs. LibForeverLoot and EG encounter observations use map IDs.
 ZONES = {16597: 2981, 16871: 3052, 2159: 249, 1583: 229, 1584: 230, 2557: 429,
@@ -301,6 +300,13 @@ def generate(db, loot, checks, hotfixes, existing, tiers, explain=None, reports=
                 raise ValueError(f"Existing item {k} was withdrawn")
             if w.get("phase") == 1 and k not in sources and not reserved[k].get("sources"):
                 clues = list(instance_clues(w, instances[k]))
+                # A player observation can establish the item but miss its
+                # source. Apply the same identity and route checks as for
+                # new gear before filling a gap. Never replace a known clue.
+                if not clues:
+                    candidate, _ = select(w, checks.get(str(k)), hotfix, [])
+                    if candidate:
+                        clues = candidate.get("sources", [])
                 if clues:
                     additions.append(dict(id=k, sources=clues))
         else:

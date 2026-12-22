@@ -27,7 +27,7 @@ A green dot means Gearbrew found a matching item ID. Hover for details. Open you
 
 This beta targets **WoW Forever 1.60.x** at level 60. It includes reviewed data for builds 71427 and 71542. Other compatible builds show estimated gear changes. The English interface uses native WoW icons, links, tooltips and localized names where available.
 
-The catalog includes 4,434 pieces of equipment, including 424 raid items, and 27 enchant choices. Coverage is partial. Some sources, set effects, conversions and movement bonuses still need confirmation. A question mark means the value is unknown. Treat estimates as approximate.
+The 71542 catalog includes 5,049 pieces of equipment, including 460 raid items, and 27 enchant choices. Coverage is partial. Some sources, set effects, conversions and movement bonuses still need confirmation. A question mark means the value is unknown. Treat estimates as approximate.
 
 Install both **Gearbrew** and **Gearbrew_Catalog** together. The catalog loads when you first open Gearbrew. No other addon or account is required. Settings stay on your character, and you choose whether to copy a share code. Gearbrew never equips gear or sends telemetry. Comparisons pause in combat or when the game restricts access.
 

@@ -143,7 +143,7 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual((root / "Gearbrew_Catalog/Data.lua").read_text(), catalog.emit(data, coverage))
 
     def test_real_crit_search(self):
-        """V01, V31, V40. Reviewed 71427 craft and quest matches across both inputs."""
+        """V01, V31, V40. Reviewed 71542 craft and quest matches across both inputs."""
         from lupa.lua51 import LuaRuntime
 
         root = Path(__file__).resolve().parents[1]
@@ -201,7 +201,7 @@ class CatalogTests(unittest.TestCase):
             assert(found[275648].source:find("92533"))
             assert(not found[13959] and not found[18366], "plate reached Mage")
             assert(found[13965].source:find("5102"))
-            local alliance={275648,12548,13217,13965,15411,18369,260214,12752,18403,260219,270276}
+            local alliance={275648,12548,13217,13965,15411,18369,260214,12752,18403,260219,270276,276786}
             if alliancePendant then
                 assert(found[18404].route.questID==7496 and found[18404].route.faction=="Alliance")
                 table.insert(alliance,18404)
@@ -211,7 +211,7 @@ class CatalogTests(unittest.TestCase):
             found = pages()
             assert(found[13965].source:find("4974"))
             assert(found[18404].route.questID==7491 and found[18404].route.faction=="Horde")
-            exact({275648,12110,13217,13965,15411,18369,18404,260214,270119,12752,18403,260219,270225})
+            exact({275648,12110,13217,13965,15411,18369,18404,260214,270119,12752,18403,260219,270225,276786})
         """, namespace, alliance_pendant)
 
 

@@ -39,7 +39,7 @@ A manual rehearsal never reads the token or validates the account. No GitHub per
 
    | Example heading | Example tag | CurseForge channel |
    | --- | --- | --- |
-   | `# Gearbrew 1.14.0 beta` | `v1.14.0` | Beta |
+   | `# Gearbrew 1.14.1 beta` | `v1.14.1` | Beta |
    | `# Gearbrew 1.15.0 release` | `v1.15.0` | Release |
 
 2. Merge the reviewed version into `main`. Rehearse it and verify the build, channel and project ID. The [publisher](../tools/curseforge.py) uses the [WoW packager’s Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) and requests the exact patch from `tools/forever.json`. A missing or ambiguous match stops submission.
@@ -64,11 +64,11 @@ A manual rehearsal never reads the token or validates the account. No GitHub per
 | Project | Gearbrew |
 | Summary | Try gear on your WoW Forever character, compare stats, find item sources and share builds without changing your equipment. |
 | Game | World of Warcraft, Forever 1.60.x, level 60 (reviewed builds 71427 and 71542) |
-| File | `dist/Gearbrew-1.14.0.zip` |
-| Display name and channel | Gearbrew 1.14.0, Beta |
+| File | `dist/Gearbrew-1.14.1.zip` |
+| Display name and channel | Gearbrew 1.14.1, Beta |
 | Suggested categories | Bags & Inventory, Character Advancement or Equipment Sets, as offered for this game |
 | Project image | [Original flask emblem](../release/Gearbrew.png), 512 × 512 PNG |
-| Description and file notes | [Project description](../release/description.md) · [1.14.0 changelog](../release/changelog.md) |
+| Description and file notes | [Project description](../release/description.md) · [1.14.1 changelog](../release/changelog.md) |
 | External dependencies | None. Gearbrew_Catalog is included in the same file and loads on demand. |
 | License selection | [MIT License](../LICENSE) for Gearbrew’s original code. Keep the [artwork, data and third-party notices](credits.md) with the download. |
 

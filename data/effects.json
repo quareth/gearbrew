@@ -1,5 +1,5 @@
 {
-  "build": "1.60.1.71427",
+  "build": "1.60.1.71542",
   "provenance": {
     "owner": "Gearbrew contributors",
     "url": "https://github.com/JIVESCORP/eg-link-output-wowf/tree/4b50025901f5978b3316423de0987830645e38ad/data/wowf",
@@ -7,7 +7,7 @@
     "date": "2026-12-15",
     "license": "Original annotations of individual facts. Efficient Games observations under CC BY 4.0.",
     "attribution": "Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). References include https://github.com/wowsims/forever, https://github.com/KennoBe/Zenial-Gear-Data and https://github.com/Spotnick2/LibForeverRecipes.",
-    "transformations": "Selected game-mechanic facts, grouped by equipped slots, triggers and set sizes. Original explanatory and source clues. See docs/effects.md.",
+    "transformations": "Original 71427 annotations retained after 71542 identity and level checks. Selected game-mechanic facts, grouped by equipped slots, triggers and set sizes. Original explanatory and source clues. See docs/effects.md.",
     "fields": "Selected item, set and enchant IDs, effects, requirements, printed stats and source clues.",
     "units": "Flat values, percentage points, raw ratings and seconds. No uptime forecasts.",
     "restrictions": "Individual observations and cross-checks only. No upstream software, lists, art or game text. Net run-speed stacking remains unresolved."

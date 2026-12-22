@@ -126,6 +126,23 @@ def acquisitions(raw):
     for item, count in raw["loot"]["sources"]["npc:10184|group"]["items"].items():
         if count["drops"] and not count.get("quest"):
             add(int(item), "Raid", "Onyxia's Lair → Onyxia")
+    # Preserve reviewed rewards missing from the newer observation sample.
+    # Require the old reward identity and a current item record. A historic
+    # clue must never override a withdrawal or a current quest change.
+    for quest, rewards in ((1370, (3463,)), (92873, (271796, 271797))):
+        if str(quest) not in raw["quests.enUS"]["quests"]:
+            for item in rewards:
+                if str(item) in raw.get("zen", {}).get("items", {}):
+                    add(item, "Quest", f"Quest reward → #{quest} (seen 71427)", questID=quest)
+    # Quest 286 is absent from the latest observations. Its two 71427
+    # rewards still match the Alliance quest in the current comparison.
+    zen = raw.get("zen", {})
+    if ("286" not in raw["quests.enUS"]["quests"]
+            and zen.get("quests", {}).get("286", {}).get("f") == "A"):
+        for item in (2949, 2950):
+            check = zen["items"].get(str(item), {})
+            if any(r.get("t") == "quest" and r.get("id") == 286 for r in check.get("src", [])):
+                add(item, "Quest", "Alliance quest → #286 (seen 71427)", faction="Alliance", questID=286)
     # Two separately reviewed BoE craft routes. See docs/evidence.md.
     add(7348, "Craft", "Leatherworking → recipe #9145", recipeID=9145)
     add(3854, "Craft", "Blacksmithing → recipe #3497", recipeID=3497)
@@ -251,7 +268,8 @@ def equipment(raw, routes):
         stats, unknown = properties(o, check)
         # Reviewed caster weapons with omitted spell fields in the
         # comparison file use import_observed's scan/simulator agreement.
-        if not stats or i in {20647, 20724, 275647, 275648, 275698}:
+        # Rock Pulverizer also needs the ranged portion of its AP bonus.
+        if not stats or i in {4983, 20647, 20724, 275647, 275648, 275698}:
             continue
         item.update(id=i, key=f"item:{i}", name=f"Item #{i}", status="verified",
                     level=o["minLevel"], quality=o["quality"], stats=stats)
@@ -279,7 +297,7 @@ def generate(raw):
                     owner="Efficient Games", url=f"https://github.com/{EG}/tree/{COMMIT}/data/wowf",
                     version=REVISION, date=sources.DATE, license="CC BY 4.0",
                     attribution="Data from Efficient Games (https://efficient.games), licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
-                    transformations="Selected numeric player observations from 71139 corroborated against 71427. Joined 71427 routes, added original labels. No copied tooltip text or names.",
+                    transformations="Selected numeric player observations from 71139 corroborated against the target build. Joined current routes, added original labels. No copied tooltip text or names.",
                     fields="Item identity, slot, requirements, selected printed properties and route IDs. See docs/evidence.md.",
                     units="Flat values, displayed percentage points, UI map coordinates in percent. Rates omitted.",
                     restrictions="CC BY covers contributor observations only. Blizzard owns game content. See docs/evidence.md."),

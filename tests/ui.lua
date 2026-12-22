@@ -1617,8 +1617,8 @@ C_Timer={NewTimer=function(_,fn)
 end}
 C_AddOns={LoadAddOn=function(name)
     assert(name=="Gearbrew_Catalog")
-    catalog.build="1.60.1.71427"
-    catalog.apply71542=function(self) assert(self==catalog) end
+    catalog.build="1.60.1.71542"
+    catalog.apply71427=function(self) assert(self==catalog) end
     GearbrewCatalog=catalog
     loads=loads+1
 end}

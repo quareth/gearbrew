@@ -100,23 +100,21 @@ local function catalog()
         if load then pcall(load,"Gearbrew_Catalog") end
     end
     local c = GearbrewCatalog
-    if type(c) ~= "table" or c.build ~= "1.60.1.71427" or type(c.index) ~= "table" or
+    if type(c) ~= "table" or c.build ~= "1.60.1.71542" or type(c.index) ~= "table" or
         type(c.items) ~= "table" or type(c.index.all) ~= "table" then return end
-    -- One client build per session. Use the reviewed numeric corrections
-    -- once, leaving the acquisition snapshot and its provenance untouched.
+    -- Current clients can use the live catalog directly. Only older
+    -- clients restore the frozen snapshot, once per session.
     if not c.clientBuild then
         local safe,_,build,version=G.Client.safe()
         if not safe then return end
         local revision=G.Client.catalogBuild(build,version)
         if not revision then return end
-        if revision=="71542" and c.apply71542 then
-            c:apply71542()
-            c.dataBuild="71542"
-        else
-            c.dataBuild="71427"
+        if revision=="71427" then
+            if not c.apply71427 then return end
+            c:apply71427()
         end
-        c.clientBuild=build
-        c.apply71542=nil
+        c.dataBuild,c.clientBuild=revision,build
+        c.apply71427=nil
     end
     return c
 end

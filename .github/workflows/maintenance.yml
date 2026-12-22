@@ -118,7 +118,7 @@ jobs:
             echo 'Base advanced. Recheck against the new default branch.' >&2
             exit 1
           fi
-          files=(tools/forever.json docs/credits.md Gearbrew_Catalog/Data.lua data/{eg-link,routes,observed,forever,browse,coverage}.json)
+          files=(tools/forever.json tools/legacy71427.json docs/credits.md Gearbrew_Catalog/Data.lua data/{eg-link,routes,observed,forever,browse,coverage}.json)
           for file in "${files[@]}"; do
             cp "$RUNNER_TEMP/candidate/review/$file" "$file"
           done

@@ -445,12 +445,12 @@ def emit(catalog, report):
         record = lua(fields)[:-1] + refs + ",sources=" + source + "}"
         output.append(f"    [{lua(key)}]={record},")
     output += ["  },", "  sourcesById = {", *ids, "  },", "}"]
-    if catalog["build"] == "1.60.1.71427" and "forever" in report["sources"]:
+    if catalog["build"] == "1.60.1.71542" and "forever" in report["sources"]:
         if __package__:
-            from . import patch71542
+            from . import legacy
         else:
-            import patch71542
-        output.extend(patch71542.emit(catalog, lua, indexes, properties))
+            import legacy
+        output.extend(legacy.emit(catalog))
     return "\n".join(output) + "\n"
 
 
