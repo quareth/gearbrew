@@ -2,7 +2,7 @@
 
 ## Install or update
 
-Exit the game. Extract the [GitHub ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip) and open `gearbrew-main`, or extract the packaged `Gearbrew-1.14.1.zip`. Copy only `Gearbrew` and `Gearbrew_Catalog` into the Forever installation's `Interface/AddOns` directory. Check that each folder directly contains its matching `.toc` file. Enable both addons on the character screen. For updates, replace the two addon folders together. Keep your per-character settings.
+In the CurseForge app, select your Forever installation and the **Release** channel for Gearbrew. For a manual install, exit the game. Extract the [GitHub ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip) and open `gearbrew-main`, or extract the packaged `Gearbrew-1.14.2.zip`. Copy only `Gearbrew` and `Gearbrew_Catalog` into the Forever installation's `Interface/AddOns` directory. Check that each folder directly contains its matching `.toc` file. Enable both addons on the character screen. For updates, replace the two addon folders together. Keep your per-character settings.
 
 Gearbrew targets level 60 on WoW Forever 1.60.x. After a routine update, open **/gc** as usual. If WoW marks Gearbrew out of date, the character selection screen may offer **Load out of date AddOns**. This option affects other enabled addons too.
 
@@ -192,6 +192,10 @@ Close with Escape, the close button or the same command. If the window is off sc
 Report problems through the [Gearbrew issue tracker](https://github.com/quareth/gearbrew/issues/new/choose). Include the addon version, game build, class, selected role, relevant item IDs, filters, expected result and observed behavior. Omit character names, accounts and personal saved files.
 
 See the [credits](credits.md) for data sources, changes and license notices.
+
+## Changes in 1.14.2
+
+The same CurseForge Release supports Forever 1.60.1 and 1.60.2. On 1.60.2, Gearbrew compares your live character sheet with the 71542 catalog and marks estimated changes with **~**.
 
 ## Changes in 1.14.1
 

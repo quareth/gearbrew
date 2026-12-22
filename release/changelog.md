@@ -1,5 +1,7 @@
-# Gearbrew 1.14.1 beta
+# Gearbrew 1.14.2 release
 
+- One Release download now covers WoW Forever 1.60.1 and 1.60.2. Install both Gearbrew folders together. Your builds and wishlist carry over.
+- On 1.60.2, Gearbrew uses your live character sheet and the 71542 item catalog. A `~` marks estimated changes.
 - Find 615 more pieces on Forever build 71542. Pit Lord Pauldrons and Armplates of Dominion now show Umbrinoth in Barrow Deeps as a reported source.
 - Search for Winged bonuses alongside Dragonkin. Previews now include 13 confirmed stat penalties. Sonya’s Darkened Glaive keeps a question mark for Stamina until the game can confirm the amount.
 - Players on build 71427 keep the previous catalog. Saved builds and wishlists need no conversion.

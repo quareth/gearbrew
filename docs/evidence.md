@@ -2,7 +2,7 @@
 
 ## What the catalog establishes
 
-Gearbrew 1.14.1 targets WoW Forever **1.60.x** with reviewed item data for builds **71427 and 71542**. The 71542 catalog includes 5,049 equipment records, 27 enchant choices by slot, and seven thresholds for four sets. The supplemental acquisition index covers 4,195 distinct IDs including non-equipment. These counts overlap. A matching ID can give an owned item a source clue without establishing its properties.
+Gearbrew 1.14.2 targets WoW Forever **1.60.x** with reviewed item data for builds **71427 and 71542**. The 71542 catalog includes 5,049 equipment records, 27 enchant choices by slot, and seven thresholds for four sets. The supplemental acquisition index covers 4,195 distinct IDs including non-equipment. These counts overlap. A matching ID can give an owned item a source clue without establishing its properties.
 
 | Input | Scope and checks |
 | --- | --- |

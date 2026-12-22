@@ -23,6 +23,20 @@ def main_version(base, number):
     return f"{base}.{number}"
 
 
+def manifest_patches(lines, target):
+    """The TOCs declare compatibility. The source lock identifies the catalog snapshot."""
+    declarations = [line.partition(":")[2].strip() for line in lines if line.startswith("## Interface:")]
+    if len(declarations) != 1 or not re.fullmatch(r"160[0-9]{2}(?:, *160[0-9]{2})*", declarations[0]):
+        raise ValueError("Expected one list of Forever 1.60.x interfaces")
+    interfaces = [int(value) for value in declarations[0].split(",")]
+    if len(set(interfaces)) != len(interfaces):
+        raise ValueError("Duplicate Forever interface")
+    if (target["project"] != 18 or target["interface"] not in interfaces
+            or target["build"].rsplit(".", 1)[0] != f"1.60.{target['interface'] - 16000}"):
+        raise ValueError("The manifest must include the Forever catalog interface")
+    return tuple(f"1.60.{number - 16000}" for number in sorted(interfaces, reverse=True))
+
+
 def review(root, env):
     notes = (root / "release/changelog.md").read_text(encoding="utf-8").strip()
     title, _, changes = notes.partition("\n")
@@ -50,25 +64,31 @@ def review(root, env):
         raise ValueError("Review the Forever target before publishing")
     filename = f"Gearbrew-{version}.zip"
     data = (root / "dist" / filename).read_bytes()
+    patches = None
     with ZipFile(BytesIO(data)) as archive:
         for folder in ("Gearbrew", "Gearbrew_Catalog"):
             toc = archive.read(f"{folder}/{folder}.toc").decode().splitlines()
-            if f"## Version: {version}" not in toc or f"## Interface: {target['interface']}" not in toc:
+            supported = manifest_patches(toc, target)
+            if f"## Version: {version}" not in toc or (patches is not None and patches != supported):
                 raise ValueError(f"Unexpected version or interface in {folder}")
+            patches = supported
     metadata = dict(displayName=f"Gearbrew {version} {channel.title()}", releaseType=channel,
                     changelog=notes, changelogType="markdown")
-    return filename, data, build, metadata
+    return filename, data, patches, metadata
 
 
-def game_version(versions, build):
-    patch = build.rsplit(".", 1)[0]
+def game_versions(versions, patches):
+    """Require one distinct CurseForge ID per supported patch before sending any bytes."""
     if not isinstance(versions, list):
         raise ValueError("Unexpected CurseForge version list. No file sent.")
-    matches = [row.get("id") for row in versions if isinstance(row, dict)
-               and row.get("gameVersionTypeID") == FOREVER_TYPE and row.get("name") == patch]
-    if len(matches) != 1 or type(matches[0]) is not int or matches[0] <= 0:
-        raise ValueError(f"Expected one CurseForge game version for Forever {patch}. No file sent.")
-    return matches[0]
+    ids = []
+    for patch in patches:
+        matches = [row.get("id") for row in versions if isinstance(row, dict)
+                   and row.get("gameVersionTypeID") == FOREVER_TYPE and row.get("name") == patch]
+        if len(matches) != 1 or type(matches[0]) is not int or matches[0] <= 0 or matches[0] in ids:
+            raise ValueError(f"Expected one unique CurseForge game version for Forever {patch}. No file sent.")
+        ids.append(matches[0])
+    return ids
 
 
 def request(method, path, token, body=None, content_type=None):
@@ -89,7 +109,7 @@ def request(method, path, token, body=None, content_type=None):
         connection.close()
 
 
-def submit(env, filename, data, build, metadata):
+def submit(env, filename, data, patches, metadata):
     version = filename.removeprefix("Gearbrew-").removesuffix(".zip")
     ref, mode = env.get("GITHUB_REF"), env.get("CURSEFORGE_PUBLISH")
     # Keep the original 'true' setting tag-only. Switching existing installations
@@ -110,7 +130,7 @@ def submit(env, filename, data, build, metadata):
     if not re.fullmatch(r"[!-~]+", token):
         raise ValueError("Check the CF_API_KEY environment secret")
     versions = request("GET", "/api/game/wow/versions", token)
-    payload = dict(metadata, gameVersions=[game_version(versions, build)])
+    payload = dict(metadata, gameVersions=game_versions(versions, patches))
     boundary = token_hex(24)
     body = (f'--{boundary}\r\nContent-Disposition: form-data; name="metadata"\r\n'
             f'Content-Type: application/json\r\n\r\n{json.dumps(payload)}\r\n'
@@ -128,11 +148,13 @@ def main():
     parser.add_argument("--upload", action="store_true", help="Submit the verified GitHub Actions artifact")
     args = parser.parse_args()
     env = os.environ
-    filename, data, build, metadata = review(ROOT, env)
+    filename, data, patches, metadata = review(ROOT, env)
     digest = sha256(data).hexdigest()
-    message = f"{metadata['displayName']} · Forever {build} · {filename}\n\nSHA-256 {digest}"
+    description = f"{metadata['displayName']} · Forever {', '.join(patches)}"
+    message = f"{description} · {filename}\n\nSHA-256 {digest}"
     if args.upload:
-        file_id = submit(env, filename, data, build, metadata)
+        file_id = submit(env, filename, data, patches, metadata)
+        print(f"::notice title=CurseForge submission::{description} · File {file_id}")
         message += f"\n\nSubmitted CurseForge file {file_id}. Check moderation status in Files."
     else:
         message += "\n\nPackage checked offline. Only an enabled push has a separate upload job."

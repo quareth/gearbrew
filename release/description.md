@@ -25,7 +25,7 @@ A green dot means Gearbrew found a matching item ID. Hover for details. Open you
 
 ## Compatibility and limits
 
-This beta targets **WoW Forever 1.60.x** at level 60. It includes reviewed data for builds 71427 and 71542. Other compatible builds show estimated gear changes. The English interface uses native WoW icons, links, tooltips and localized names where available.
+This release supports **WoW Forever 1.60.1 and 1.60.2** at level 60. It includes reviewed data for builds 71427 and 71542. Other compatible builds show estimated gear changes. The English interface uses native WoW icons, links, tooltips and localized names where available.
 
 The 71542 catalog includes 5,049 pieces of equipment, including 460 raid items, and 27 enchant choices. Coverage is partial. Some sources, set effects, conversions and movement bonuses still need confirmation. A question mark means the value is unknown. Treat estimates as approximate.
 

@@ -21,9 +21,9 @@ Pull requests, feature branches, forced pushes, deletions, manual runs and rerun
 
 ## How updates work
 
-- **Versioning.** The two source TOCs and [changelog](../release/changelog.md) share a base version. For `main`, GitHub appends its workflow run number to the ZIP name, both packaged TOCs and the CurseForge display name. For example, run 42 on 1.14.1 produces **Gearbrew 1.14.1.42**. No tag, version commit or manual bump is needed per push. The source and manual builds keep their base version.
-- **Channel.** The first line of the changelog selects `beta` or `release`. Keep the current notes accurate. Automatic file notes include a link to the pushed commit. For the current **Beta**, select the Forever installation in the CurseForge app and allow Beta files for Gearbrew to receive updates. Players can then use **Update** or enable automatic updates.
-- **Compatibility.** The [publisher](../tools/curseforge.py) uses the [Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) and requests the exact patch from [the source lock](../tools/forever.json). Missing or ambiguous Forever versions stop submission. Never substitute Retail or Classic.
+- **Versioning.** The two source TOCs and [changelog](../release/changelog.md) share a base version. For `main`, GitHub appends its workflow run number to the ZIP name, both packaged TOCs and the CurseForge display name. For example, run 42 on 1.14.2 produces **Gearbrew 1.14.2.42**. No tag, version commit or manual bump is needed per push. The source and manual builds keep their base version.
+- **Channel.** The first line of the changelog selects `beta` or `release`. Keep the current notes accurate. Automatic file notes include a link to the pushed commit. The current **Release** is eligible for the default Release channel on compatible Forever installations after approval. Players can then use **Update** or enable automatic updates.
+- **Compatibility.** The [publisher](../tools/curseforge.py) uses the [Forever mapping](https://github.com/BigWigsMods/packager/blob/8b152ed271e91433e57db540a0a333c818b18402/release.sh#L2896-L2916) to look up every patch declared by [Gearbrew](../Gearbrew/Gearbrew.toc) and [Gearbrew_Catalog](../Gearbrew_Catalog/Gearbrew_Catalog.toc). Both manifests must agree. Their current interfaces, 16001 and 16002, produce one ZIP for Forever 1.60.1 and 1.60.2. A missing, duplicated or ambiguous ID stops submission. The [source lock](../tools/forever.json) identifies the item data build. To add a compatible patch, check the client APIs and add a bootstrap fixture and its interface number in both TOCs. Future versions require review before distribution.
 - **Cost and integrity.** The [workflow](../.github/workflows/curseforge.yml) uses one package job per push. Rapid pushes queue on the same branch. Only the upload job receives the secret. It downloads the tested ZIP, checks the SHA-256 and submits it once. GitHub needs read access to repository contents and the official `actions/*` actions.
 
 **To pause**, set `CURSEFORGE_PUBLISH` to `false` and cancel pending runs. If an upload times out, check the project’s **Files** first. There are no automatic retries. If no file exists, fix the problem and push a new commit. Revoke exposed author tokens and replace the environment secret.
@@ -39,11 +39,11 @@ For manual release timing, switch the environment deployment rule to **Tag** `v*
 | Project | Gearbrew |
 | Summary | Try gear on your WoW Forever character, compare stats, find item sources and share builds without changing your equipment. |
 | Game | World of Warcraft, Forever 1.60.x, level 60 (reviewed builds 71427 and 71542) |
-| File | `dist/Gearbrew-1.14.1.zip` |
-| Display name and channel | Gearbrew 1.14.1, Beta |
+| File | `dist/Gearbrew-1.14.2.zip` |
+| Display name and channel | Gearbrew 1.14.2, Release |
 | Suggested categories | Bags & Inventory, Character Advancement or Equipment Sets, as offered for this game |
 | Project image | [Original flask emblem](../release/Gearbrew.png), 512 × 512 PNG |
-| Description and file notes | [Project description](../release/description.md) · [1.14.1 changelog](../release/changelog.md) |
+| Description and file notes | [Project description](../release/description.md) · [1.14.2 changelog](../release/changelog.md) |
 | External dependencies | None. Gearbrew_Catalog is included in the same file and loads on demand. |
 | License selection | [MIT License](../LICENSE) for Gearbrew’s original code. Keep the [artwork, data and third-party notices](credits.md) with the download. |
 
@@ -66,5 +66,5 @@ The artwork, description and notes are for the project dashboard. The install ZI
 
 1. Run `python3 tools/check.py --package` from the source root, then `python3 tools/bench.py`. Record the SHA-256 printed by the package command. Build from the reviewed source with matching versions in both TOCs, guide, release notes and listing. Confirm the intended author credit and distribution terms.
 2. Complete the [live checks](acceptance.md#outstanding-live-checks) on the target client. At minimum, check clean install and upgrade with a backed-up profile, reload, the icon, an item swap and Undo, Eye of Rend on an eligible character, bank and wishlist persistence, build export/import and combat pause. Confirm actual frame times and compatibility before advertising a stable release.
-3. Verify the current [CurseForge support guidance](https://support.curseforge.com/) and [Blizzard UI Add-On Development Policy](https://us.forums.blizzard.com/en/wow/t/ui-add-on-development-policy/24534). The support pages were inaccessible during the offline review. Confirm the game version, accepted categories, image requirements, license and project availability in the actual dashboard. Select only the verified Forever version. If no corresponding version exists, hold the file. Interface 16001 and WoW project 18 identify the client. The CurseForge dashboard supplies its own version IDs.
+3. Verify the current [CurseForge support guidance](https://support.curseforge.com/) and [Blizzard UI Add-On Development Policy](https://us.forums.blizzard.com/en/wow/t/ui-add-on-development-policy/24534). The support pages were inaccessible during the offline review. Confirm the game version, accepted categories, image requirements, license and project availability in the actual dashboard. Check every target version against Forever project 18. If a target is missing, hold the file. The CurseForge dashboard supplies its own version IDs.
 4. Check that the issue tracker or project comments are accessible to players. Review the listing preview, dependencies and release channel. Use real client screenshots with personal information removed if adding screenshots. A project ID can be recorded after the owner has created a project. No project ID or upload token is required by the local build.

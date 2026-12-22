@@ -1,7 +1,7 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Gearbrew - Catalog
 ## Notes: Gearbrew's equipment and source data. Keep enabled. Loads on demand.
 ## Author: Gearbrew contributors
-## Version: 1.14.1
+## Version: 1.14.2
 ## LoadOnDemand: 1
 Data.lua

@@ -30,7 +30,7 @@ class CurseForgeTests(unittest.TestCase):
         self.zip = self.root / "dist/Gearbrew-2.0.1.zip"
         with ZipFile(self.zip, "w") as archive:
             for name in ("Gearbrew", "Gearbrew_Catalog"):
-                archive.writestr(f"{name}/{name}.toc", "## Version: 2.0.1\n## Interface: 16001\n")
+                archive.writestr(f"{name}/{name}.toc", "## Version: 2.0.1\n## Interface: 16001, 16002\n")
         self.env = dict(GITHUB_ACTIONS="true", GITHUB_EVENT_NAME="push", GITHUB_RUN_ATTEMPT="1",
                         GITHUB_REF="refs/tags/v2.0.1", CURSEFORGE_PUBLISH="true",
                         CURSEFORGE_PROJECT_ID="123", CF_API_KEY="test-key",
@@ -45,6 +45,9 @@ class CurseForgeTests(unittest.TestCase):
             dict(id=11, gameVersionTypeID=517, name="1.60.1"),
             dict(id=12, gameVersionTypeID=88568, name="1.60.2"),
             dict(id=13, gameVersionTypeID=88568, name="1.60.1"),
+            dict(id=14, gameVersionTypeID=517, name="1.60.2"),
+            dict(id=15, gameVersionTypeID=88568, name="1.61.0"),
+            dict(id=16, gameVersionTypeID=88568, name="1.60.3"),
         ]
 
     def test_manual_check_never_connects_even_with_upload_configuration(self):
@@ -140,16 +143,52 @@ class CurseForgeTests(unittest.TestCase):
                 cf.submit(self.env | {key: value}, *reviewed)
         self.http.assert_not_called()
 
+    def test_reject_partial_or_mixed_manifest_compatibility(self):
+        for interfaces in ("16001", "16002", "16001, 16001", "16001, 11507", "16001, 16100", "16001,"):
+            with ZipFile(self.zip, "w") as archive:
+                for folder, versions in (("Gearbrew", "16001, 16002"), ("Gearbrew_Catalog", interfaces)):
+                    archive.writestr(f"{folder}/{folder}.toc", f"## Version: 2.0.1\n## Interface: {versions}\n")
+            with self.subTest(interfaces=interfaces), self.assertRaises(ValueError):
+                cf.review(self.root, self.env)
+        self.http.assert_not_called()
+
+    def test_all_declared_forever_versions_follow_the_manifests(self):
+        target = dict(build="1.60.1.71542", interface=16001, project=18)
+        patches = cf.manifest_patches(["## Interface: 16002, 16001, 16003"], target)
+        self.assertEqual(patches, ("1.60.3", "1.60.2", "1.60.1"))
+        self.assertEqual(cf.game_versions(self.versions[::-1], patches), [16, 12, 13])
+        self.assertEqual(cf.game_versions(self.versions, ("1.60.1",)), [13])
+
     def test_no_fallback_to_retail_nearby_or_ambiguous_patch(self):
-        for invalid in (self.versions[:2], self.versions * 2, [], [self.versions[2] | dict(id=0)]):
+        two, one = self.versions[1:3]
+        for invalid in (self.versions[:2], self.versions[2:], self.versions * 2, [],
+                        [one, two | dict(id=0)], [one, two | dict(id=True)],
+                        [one, two | dict(id=one["id"])], [two, one, one]):
             self.connection.reset_mock()
             self.response.read.return_value = json.dumps(invalid).encode()
-            with self.assertRaisesRegex(ValueError, "Forever 1.60.1"):
+            with self.assertRaisesRegex(ValueError, r"Forever 1\.60\.[12]"):
                 cf.submit(self.env, *cf.review(self.root, self.env))
             self.assertEqual(self.connection.request.call_count, 1)
             self.assertEqual(self.connection.request.call_args.args[0], "GET")
 
-    def test_upload_uses_exact_artifact_and_only_the_forever_patch_id(self):
+    def test_main_release_submits_one_zip_for_both_patches(self):
+        self.notes.write_text("# Gearbrew 2.0.1 release\n\nBoth Forever patches.\n")
+        env, reviewed = self.main_build()
+        self.response.read.side_effect = [json.dumps(self.versions).encode(), b'{"id": 459}']
+        with patch.object(cf, "ROOT", self.root), patch.dict(os.environ, env, clear=True), \
+                patch.object(sys, "argv", ["curseforge.py", "--upload"]), redirect_stdout(StringIO()) as log:
+            cf.main()
+        self.assertIn("Gearbrew 2.0.1.42 Release · Forever 1.60.2, 1.60.1 · File 459", log.getvalue())
+        self.assertNotIn("test-key", log.getvalue())
+        lookup, upload = self.connection.request.call_args_list
+        self.assertEqual(lookup.args[0], "GET")
+        self.assertEqual(upload.args[0], "POST")
+        self.assertIn(b'"releaseType": "release"', upload.kwargs["body"])
+        self.assertIn(b'"gameVersions": [12, 13]', upload.kwargs["body"])
+        self.assertIn(b'Gearbrew 2.0.1.42 Release', upload.kwargs["body"])
+        self.assertIn(reviewed[1], upload.kwargs["body"])
+
+    def test_upload_uses_exact_artifact_and_only_the_forever_patch_ids(self):
         self.response.read.side_effect = [json.dumps(self.versions).encode(), b'{"id": 345}']
         self.assertEqual(cf.submit(self.env, *cf.review(self.root, self.env)), 345)
         lookup, upload = self.connection.request.call_args_list
@@ -168,7 +207,7 @@ class CurseForgeTests(unittest.TestCase):
         self.assertEqual(fields["file"].get_payload(decode=True), self.zip.read_bytes())
         metadata = json.loads(fields["metadata"].get_payload(decode=True))
         self.assertEqual(metadata, dict(displayName="Gearbrew 2.0.1 Beta", releaseType="beta",
-                                        gameVersions=[13], changelogType="markdown",
+                                        gameVersions=[12, 13], changelogType="markdown",
                                         changelog=self.notes.read_text().strip()))
 
     def test_reject_redirects_and_do_not_repeat_uncertain_upload(self):

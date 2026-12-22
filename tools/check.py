@@ -12,10 +12,10 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from lupa.lua51 import LuaRuntime
 
 if __package__:
-    from .curseforge import main_version
+    from .curseforge import main_version, manifest_patches
     from .sources import TARGET
 else:
-    from curseforge import main_version
+    from curseforge import main_version, manifest_patches
     from sources import TARGET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -36,12 +36,15 @@ def manifests():
     require(runtime.eval("_VERSION") == "Lua 5.1", "Requires Lua 5.1")
     files = []
     version = None
+    patches = None
     for folder in ("Gearbrew", "Gearbrew_Catalog"):
         base = ROOT / folder
         toc = base / (folder + ".toc")
         lines = toc.read_text().splitlines()
         meta = dict(line[3:].split(": ", 1) for line in lines if line.startswith("## "))
-        require(meta["Interface"] == str(TARGET["interface"]), f"{folder}: review interface and build checks")
+        supported = manifest_patches(lines, TARGET)
+        require(patches is None or patches == supported, f"{folder}: mismatched Forever interfaces")
+        patches = supported
         version = version or meta["Version"]
         require(meta["Version"] == version and re.fullmatch(r"\d+\.\d+\.\d+", version), "Version mismatch")
         require(meta.get("Author") and meta.get("Title") and meta.get("Notes"), f"{folder}: missing metadata")

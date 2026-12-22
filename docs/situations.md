@@ -2,7 +2,7 @@
 
 Use **Discover → Creatures & areas** to find items across slots. Use the **Targets** and **Areas & time** rows beside your stats to compare outfits and filter the current slot. The [player guide](player.md#compare-target-bonuses) covers the controls.
 
-## Coverage in 1.14.1
+## Coverage in 1.14.2
 
 Build 71542 has **273 distinct items** across 44 filters in the [coverage report](../data/coverage.json). Before eligibility checks there are 34 Beast items, one Giant item, 46 Undead items, one Winged item and 11 Forest / grassland items. Counts overlap. A set member, a proc or a narrow restriction can qualify for discovery. Only supported passive damage modifiers enter the hit calculation.
 

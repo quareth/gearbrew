@@ -14,9 +14,11 @@ Try on gear you don’t own, compare stats and find where items drop in **World 
 
 ## Install
 
-**1.14.1 beta** supports all nine classes at level 60 on WoW Forever 1.60.x. No other addons are required.
+**1.14.2** supports all nine classes at level 60 on WoW Forever 1.60.1 and 1.60.2. No other addons are required.
 
-1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.14.1.zip`, extract it directly.
+Install the [CurseForge Release](https://www.curseforge.com/wow/addons/gearbrew/files/all) for Forever, or install manually.
+
+1. Exit WoW. [Download the ZIP](https://github.com/quareth/gearbrew/archive/refs/heads/main.zip), extract it and open `gearbrew-main`. If you already have `Gearbrew-1.14.2.zip`, extract it directly.
 2. Copy just **Gearbrew** and **Gearbrew_Catalog** into your Forever installation’s `Interface/AddOns/` folder. Replace both folders when updating.
 3. Enable both addons at character selection. Outside combat, click the minimap flask or type `/gc`.
 
